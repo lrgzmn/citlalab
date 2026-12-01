@@ -2,9 +2,39 @@
 var AC = null;
 function ac() {
   if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
-  if (AC && AC.state === 'suspended') { try { AC.resume(); } catch (e) {} }
+  /* En iPhone el estado puede ser "interrupted" además de "suspended": se reanuda en cualquier caso distinto de "running" */
+  if (AC && AC.state !== 'running') { try { var pr = AC.resume(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
   return AC;
 }
+/* DESBLOQUEO PARA iPHONE Y iPAD
+   Safari solo deja sonar el audio si el contexto se crea o se reanuda dentro de un toque, y además (en versiones anteriores a iOS 16.4)
+   deja mudo el audio generado por código cuando el interruptor lateral está en silencio. Por eso, en cada toque: se reanuda el contexto,
+   se reproduce un instante de silencio y se pide la categoría de audio "playback". Si el sistema no la ofrece, se usa un audio
+   silencioso en bucle, que es el truco conocido para que suene aunque el interruptor esté en silencio. No usa permisos ni micrófono. */
+var SIL = null;
+function silencioWav() {
+  var n = 800, b = new Uint8Array(44 + n), v = new DataView(b.buffer);
+  function t(o, x) { for (var i = 0; i < x.length; i++) b[o + i] = x.charCodeAt(i); }
+  t(0, 'RIFF'); v.setUint32(4, 36 + n, true); t(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); t(36, 'data'); v.setUint32(40, n, true);
+  for (var i = 0; i < n; i++) b[44 + i] = 128;
+  return new Blob([b], { type: 'audio/wav' });
+}
+function desbloquear() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  var a = ac();
+  if (a) { try { var bf = a.createBuffer(1, 1, 22050), so = a.createBufferSource(); so.buffer = bf; so.connect(a.destination); so.start(0); } catch (e) {} }
+  if (!navigator.audioSession && /iP(hone|ad|od)/.test(navigator.userAgent)) {
+    try {
+      if (!SIL) { SIL = document.createElement('audio'); SIL.src = URL.createObjectURL(silencioWav()); SIL.loop = true; SIL.setAttribute('playsinline', ''); SIL.setAttribute('aria-hidden', 'true'); }
+      var pp = SIL.play(); if (pp && pp.catch) pp.catch(function () {});
+    } catch (e) {}
+  }
+}
+function pausaSilencio() { try { if (SIL) SIL.pause(); } catch (e) {} }
+['touchend', 'pointerup', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { if (!AC || AC.state !== 'running' || (SIL && SIL.paused)) desbloquear(); }, { passive: true, capture: true }); });
+document.addEventListener('visibilitychange', function () { if (document.hidden) pausaSilencio(); });
+
 /* Bus con un eco suave (como un cuarto pequeño) para que todo suene redondo y no seco */
 var BUS = null;
 function bus() {

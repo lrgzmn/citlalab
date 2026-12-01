@@ -859,7 +859,7 @@ function aplicaSueno() {
 function silenciarTodo() {
   clearInterval(zzzT);
   if (dormido) despertarYa(true);
-  try { if (AC && AC.close) AC.close(); } catch (e) {} AC = null;
+  try { if (AC && AC.close) AC.close(); } catch (e) {} AC = null; try { pausaSilencio(); } catch (e) {}
   try { callar(); } catch (e) {}
 }
 function despertarYa(silencio) {
@@ -1101,6 +1101,7 @@ function renderPerfiles() {
   });
   var ios = /iP(hone|ad|od)/.test(navigator.userAgent) && !navigator.standalone && !(window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   $('ios-aviso').hidden = !ios;
+  $('ios-snd').hidden = !/iP(hone|ad|od)/.test(navigator.userAgent);
   var instalada = !!navigator.standalone || !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   $('and-aviso').hidden = instalada || /iP(hone|ad|od)/.test(navigator.userAgent);
 }

@@ -6,7 +6,7 @@
 <title>Citlalab · Cuida, Aprende, Crece</title>
 <meta name="author" content="Uriel Lara Guzmán, docente de Ciencias">
 <meta name="description" content="Repasa Biología, Física y Química cuidando a tu mascota. Sin cuentas, sin anuncios y sin compras.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'; media-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'; media-src blob:">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#faf8f3">
 <script>
@@ -319,6 +319,7 @@
     <section class="setc">
       <div class="setc-h"><span class="setc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><span><b>Sonido y movimiento</b><small>Cómo se oye y se mueve la app</small></span></div>
       <div class="row2"><span>Sonidos<small>Efectos suaves al acertar y al comer</small></span><button class="tog" id="t-snd" role="switch" aria-checked="false" aria-label="Sonidos"></button></div>
+      <p class="aviso" id="ios-snd" hidden>En iPhone o iPad: si no oyes nada, sube el volumen y revisa que el interruptor lateral no esté en silencio. Toca la pantalla una vez y vuelve a intentarlo.</p>
       <div class="row2"><span>Vibración<small>Solo en celulares que la tengan</small></span><button class="tog" id="t-vib" role="switch" aria-checked="false" aria-label="Vibración"></button></div>
       <div class="row2"><span>Menos movimiento<small>Quita animaciones y confeti</small></span><button class="tog" id="t-mov" role="switch" aria-checked="false" aria-label="Menos movimiento"></button></div>
     </section>
