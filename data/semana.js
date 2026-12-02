@@ -4,6 +4,6 @@
    Ejemplo: fisica: 'f7.t3'  (ficha 7, tema t3 = Rutherford y el núcleo) */
 REPASO.semana({
   fisica: 'f7.t3',
-  biologia: null,
-  quimica: null
+  biologia: 'b11.t1',
+  quimica: 'q8.t2'
 });

@@ -20,6 +20,10 @@ No tiene cuentas, anuncios, compras ni rastreadores. Funciona sin internet despu
 
 Las fichas nuevas aparecen solas en el repaso, en el progreso de cada estudiante y con su propio reto final. Si cambias las preguntas de una ficha, el avance de los estudiantes se conserva.
 
+## Duelo (versión 9-17)
+
+En **Jugar → Duelo** hay dos modos, sin internet y sin cuentas. **Dos jugadores, un celular**: los dos contestan la misma pregunta por turnos (en rondas alternas empieza el otro) y no se dice quién acertó hasta que contestan los dos; esta partida no cambia el avance de nadie. **Reto por código**: una persona crea un reto y le dice el código a su rival (por ejemplo `B 11 4821 37`: letra de la materia, número de ficha o 00 si es toda la materia, número del reto y un dígito de control). Las dos apps arman las mismas 8 preguntas a partir del código; cada quien juega en su celular (aquí sí suman puntos y repaso) y al final se intercambian el código de resultado para ver quién ganó (primero aciertos, luego tiempo). Si las apps tienen contenidos distintos, el control avisa que hay que actualizar. El código de una materia solo se acepta en la mascota de esa materia. Archivo: `js/duelo.js`.
+
 ## Tema de la semana
 
 En `data/semana.js` pones, para cada materia, el tema que vieron en clase esta semana (por ejemplo `fisica: 'f7.t3'`). Ese tema vale puntos dobles. Para quitarlo, déjalo en `null`.
@@ -55,6 +59,8 @@ En **Ajustes → ¿Quién está usando la app?** se pueden agregar varios perfil
 ## Explicaciones por opción incorrecta
 
 Cuando un estudiante se equivoca, además de la respuesta correcta puede ver por qué su opción no era. Se escribe en un archivo aparte (`data/fisica/ficha7_porque.js` es el ejemplo) y es opcional.
+
+Desde la versión 9-19 todas las preguntas de opción tienen esa explicación: Biología fichas 1 a 11 (`data/biologia/porque.js`), Física fichas 1 a 6 y 8 a 10 (`data/fisica/porque2.js`), Física ficha 7 (`data/fisica/ficha7_porque.js` y `ficha7_porque2.js`) y Química fichas 1 a 10 (`data/quimica/porque.js`). También hay una lectura científica por cada ficha de las tres materias (`data/*/lecturas2.js`, además de `lecturas.js` y `ficha7_lecturas.js`).
 
 ## Corrige a tu mascota
 

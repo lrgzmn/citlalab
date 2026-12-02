@@ -399,7 +399,7 @@ textarea#rs{margin:4px 18px;width:calc(100% - 36px);border:2px solid var(--line)
 .big small,.big .sub2{color:#fff}
 
 .name input{min-height:44px}
-.qhead .link,#l-exit,#q-exit,#c-exit,#ll-exit,#vs-exit,#at-exit,#bq-exit{min-height:44px !important;min-width:44px;padding:0 8px}
+.qhead .link,#l-exit,#q-exit,#c-exit,#ll-exit,#vs-exit,#at-exit,#bq-exit,#du-exit{min-height:44px !important;min-width:44px;padding:0 8px}
 .voz{min-height:44px}
 main{display:contents}
 .qtext:focus,#bq-text:focus{outline:none}
@@ -898,3 +898,16 @@ html[data-tema=noche] .metacard.listo{background:linear-gradient(180deg,var(--su
 
 .upd{position:fixed;z-index:95;left:12px;right:12px;bottom:78px;display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;border-radius:14px;background:var(--ink);color:var(--surf);font-size:.85rem;box-shadow:0 8px 24px rgba(20,30,60,.3)}
 .upd button{min-height:40px;padding:4px 14px;border:0;border-radius:999px;background:var(--surf);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+
+/* Duelo */
+.du-big{font-size:1.7rem;font-weight:900;text-align:center;margin:26px 18px 8px;color:var(--brand-d);line-height:1.2}
+.du-code{margin:8px 18px 12px;padding:16px 10px;border-radius:18px;border:3px dashed var(--brand);background:var(--brand-soft);color:var(--brand-d);text-align:center;font-weight:900;font-size:2rem;letter-spacing:.14em;font-variant-numeric:tabular-nums;word-break:break-all}
+.du-cinp{text-transform:uppercase;letter-spacing:.1em;text-align:center;font-weight:800}
+.du-marc{font-weight:800;color:var(--ink);margin-top:12px}
+.du-si{color:var(--ok-ink);font-weight:900}.du-no{color:var(--bad-ink);font-weight:900}
+.du-out{margin:4px 18px 8px;padding:12px 14px;border-radius:16px;font-weight:700;background:var(--surf2);border:1px solid var(--line)}
+.du-out:empty{display:none}
+.du-out.bien{background:var(--ok-bg);border-color:var(--okb);color:var(--ok-ink)}
+.du-out.mal{background:var(--bad-bg);border-color:var(--badb);color:var(--bad-ink)}
+#du-body{display:flex;flex-direction:column;flex:1}
+#du-body .qsheet{display:flex;flex-direction:column}

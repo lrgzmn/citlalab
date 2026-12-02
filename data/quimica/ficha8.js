@@ -61,6 +61,15 @@ REPASO.agregar({
     VF("q8-31", "t2", "El porcentaje en masa usa la masa del soluto y la masa de la disolución.", true, "Verdadero. Porcentaje en masa = (masa del soluto ÷ masa de la disolución) × 100.", "Ficha 8, p. 49"),
     VF("q8-32", "t3", "El 5 % en volumen de 200 mL son 20 mL.", false, "Falso. El 5 % de 200 mL es 0.05 × 200 = 10 mL, no 20 mL.", "Ficha 8, p. 49"),
     VF("q8-33", "t2", "El suero fisiológico al 0.9 % tiene 9 g de NaCl en 100 mL.", false, "Falso. El suero al 0.9 % tiene 0.9 g de NaCl en 100 mL de disolución.", "Ficha 8, p. 48"),
-    VF("q8-34", "t2", "Según la ficha, una pasta con 0.00032 % de fluoruro cumple el rango de 0.1 % a 0.145 % para niños de 3 a 6 años.", false, "Falso. 0.00032 % está muy por debajo del rango de 0.1 % a 0.145 %, así que no lo cumple.", "Ficha 8, p. 51")
+    VF("q8-34", "t2", "Según la ficha, una pasta con 0.00032 % de fluoruro cumple el rango de 0.1 % a 0.145 % para niños de 3 a 6 años.", false, "Falso. 0.00032 % está muy por debajo del rango de 0.1 % a 0.145 %, así que no lo cumple.", "Ficha 8, p. 51"),
+
+    /* t5 · Problemas de la vida diaria (cuentas verificadas: 20/200, 30/300, 0.70 x 250, 35/330 x 100, 52/0.5, 0.009 x 500) */
+    O("q8-35", "t5", "Una cocinera disuelve 20 g de sal en 180 g de agua. ¿Qué porcentaje en masa de sal tiene la salmuera?", ["10 %", "11.1 %", "20 %", "9 %"], "Masa de la disolución = 20 + 180 = 200 g. 20 ÷ 200 × 100 = 10 %. Dividir entre solo 180 g daría 11.1 %, que no es correcto.", "Ficha 8, p. 49"),
+    O("q8-36", "t5", "Una limonada se prepara con 30 g de azúcar y 270 g de agua. ¿Qué porcentaje en masa de azúcar tiene?", ["10 %", "11.1 %", "30 %", "9 %"], "30 + 270 = 300 g de disolución. 30 ÷ 300 × 100 = 10 %.", "Ficha 8, p. 50"),
+    O("q8-37", "t5", "Un frasco de 250 mL de alcohol al 70 % en volumen. ¿Cuántos mililitros de alcohol puro contiene?", ["175 mL", "70 mL", "17.5 mL", "250 mL"], "70 % de 250 mL = 0.70 × 250 = 175 mL.", "Ficha 8, p. 50"),
+    O("q8-38", "t5", "Una bolsa de suero fisiológico de 500 mL al 0.9 % (g por cada 100 mL). ¿Cuántos gramos de NaCl contiene?", ["4.5 g", "0.9 g", "45 g", "0.45 g"], "Son cinco porciones de 100 mL: 0.9 × 5 = 4.5 g.", "Ficha 8, p. 48"),
+    O("q8-39", "t5", "Una cola normal de 500 mL tiene 52 g de azúcar y una light tiene 0.5 g. ¿Cuántas veces más azúcar tiene la normal?", ["104 veces", "10.4 veces", "52 veces", "0.5 veces"], "52 ÷ 0.5 = 104. Por eso conviene leer la etiqueta.", "Ficha 8, p. 50"),
+    CM("q8-40", "t5", "Si a una disolución le agrego más agua sin agregar soluto, su concentración aumenta", ["Disminuye: la misma cantidad de soluto queda repartida en más disolución","Aumenta, porque hay más líquido","No cambia nunca","Se vuelve cero de inmediato"], "Concentración = soluto ÷ disolución. Si el soluto no cambia y la disolución crece, el cociente baja.", "Ficha 8, p. 47"),
+    VF("q8-41", "t5", "Dos vasos de 100 mL: uno con 5 g de azúcar y otro con 10 g. El segundo está el doble de concentrado.", true, "Verdadero. Con el mismo volumen, el doble de soluto da el doble de concentración.", "Ficha 8, p. 47"),
   ]
 });
