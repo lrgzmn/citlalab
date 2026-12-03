@@ -187,6 +187,25 @@
     <button class="cta" id="dar-next" hidden>Siguiente</button>
   </section>
 
+  <!-- Carrera de mascotas -->
+  <section class="view" id="v-carrera" aria-label="Carrera de mascotas">
+    <div class="qhead"><button class="link" id="ca-exit" style="margin:0;min-height:36px;font-size:.85rem">Salir</button><span class="pr"><i id="ca-pr"></i></span><span class="cnt" id="ca-cnt"></span></div>
+    <div class="cartrack" id="ca-pista" aria-hidden="true"></div>
+    <p class="carpos" id="ca-pos" role="status" aria-live="polite"></p>
+    <div class="qtag" id="ca-tag"></div>
+    <div class="qtext" id="ca-q"></div>
+    <button class="esc-btn" id="ca-voz" type="button" hidden>Escuchar la pregunta</button>
+    <div class="opts" id="ca-opts"></div>
+    <div class="fb" id="ca-fb" hidden role="status"></div>
+    <button class="cta" id="ca-next" hidden>Siguiente</button>
+  </section>
+
+  <!-- Laboratorio de bolsillo (sensores) -->
+  <section class="view" id="v-sens" aria-label="Laboratorio de bolsillo">
+    <div class="qhead"><button class="link" id="se-exit" style="margin:0;min-height:36px;font-size:.85rem">Salir</button><span class="cnt" id="se-tit"></span></div>
+    <div class="labbox" id="se-body"></div>
+  </section>
+
   <!-- Mini laboratorio (idea 4) -->
   <section class="view" id="v-lab" aria-label="Mini laboratorio">
     <div class="qhead"><button class="link" id="lab-exit" style="margin:0;min-height:36px;font-size:.85rem">Salir</button><span class="cnt" id="lab-tit"></span></div>
@@ -392,7 +411,7 @@
     </section>
     <details class="otra" id="fam-det"><summary>Información para familias</summary>
       <p class="p" style="text-align:left;margin-top:8px"><b>Qué guarda la app:</b> el nombre que se escriba (puede ser un apodo), la mascota y el avance de repaso. Todo se queda únicamente en este celular o tablet.</p>
-      <p class="p" style="text-align:left"><b>Qué no hace:</b> no pide cuentas, correo, teléfono, ubicación, cámara ni micrófono, y no accede a tus fotos, videos ni archivos (solo guarda o lee el respaldo cuando tú lo pides y eliges el archivo); no tiene anuncios, compras, chats ni enlaces a otros sitios; no usa rastreadores y no envía tu información a ningún servidor. La página la aloja GitHub, que, como cualquier sitio web, puede registrar visitas técnicas (por ejemplo, la dirección IP), pero no ve nombres, avance ni mascotas.</p>
+      <p class="p" style="text-align:left"><b>Qué no hace:</b> no pide cuentas, correo, teléfono, ubicación, cámara ni micrófono, y no accede a tus fotos, videos ni archivos (solo guarda o lee el respaldo cuando tú lo pides y eliges el archivo); no tiene anuncios, compras, chats ni enlaces a otros sitios; no usa rastreadores y no envía tu información a ningún servidor. La única excepción es el Laboratorio de bolsillo (en Jugar): solo si tocas "Activar sensor", tu celular puede pedir permiso para leer sus sensores de movimiento (acelerómetro y giroscopio); los datos se muestran al momento, no se guardan ni se envían, y se apagan al salir de esa pantalla. Nunca se usa el micrófono. La página la aloja GitHub, que, como cualquier sitio web, puede registrar visitas técnicas (por ejemplo, la dirección IP), pero no ve nombres, avance ni mascotas.</p>
       <p class="p" style="text-align:left"><b>Qué se comparte y con quién:</b> nada se envía solo. El reporte de la familia solo se copia si la persona que usa la app lo pide, y es su familia quien decide si se lo manda al docente.</p>
       <p class="p" style="text-align:left" id="quien"><b>Quién la hizo:</b> <span id="quien-t"></span></p>
       <p class="p" style="text-align:left"><b>Cómo borrar todo:</b> con el botón "Borrar mi progreso", o borrando los datos del sitio en el navegador.</p>
@@ -565,6 +584,8 @@
 <script src="js/juegos4.js"></script>
 <script src="js/album.js"></script>
 <script src="js/duelo.js"></script>
+<script src="js/carrera.js"></script>
+<script src="js/sensores.js"></script>
 <script src="js/cielo.js"></script>
 <script src="js/grupo.js"></script>
 <script src="js/recorrido.js"></script>

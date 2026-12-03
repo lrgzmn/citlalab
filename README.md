@@ -102,10 +102,10 @@ En Ajustes, "Descargar mi respaldo" baja un archivo `.json` a **tu propio dispos
 - La app **no se conecta a internet para nada**: la política de seguridad del navegador (`Content-Security-Policy`, en `index.html` y `maestro.html`) bloquea cualquier conexión externa (`connect-src 'none'`), formularios, marcos y objetos incrustados.
 - **Respaldo y archivos**: la app solo guarda un archivo de respaldo (.json) o lee uno que el estudiante elige. Antes de leerlo comprueba que sea .json o .txt y de menos de 1 MB; fotos, videos, audios u otros tipos se rechazan sin abrirse, y la app no puede ver ningún otro archivo del dispositivo.
 - **Quién aloja la página**: GitHub Pages. La app no envía datos a nadie, pero GitHub, como cualquier sitio web, puede registrar visitas técnicas (como la dirección IP); no ve nombres ni avance.
-- **No pide permisos**: no usa ubicación, cámara, micrófono, notificaciones, contactos, sensores, portapapeles de lectura ni almacenamiento persistente. Solo guarda el avance en el propio navegador (`localStorage`). El único acceso a archivos es el que el estudiante inicia al elegir "Restaurar desde archivo".
+- **No pide permisos por sí sola**: no usa ubicación, cámara, micrófono, notificaciones, contactos, portapapeles de lectura ni almacenamiento persistente. **Única excepción (desde la versión 9-20)**: el *Laboratorio de bolsillo* (Jugar) puede leer el acelerómetro y el giroscopio (sensores de movimiento; nunca el micrófono), pero solo después de que la persona toca "Activar sensor" y acepta el permiso de su celular. Los datos se muestran al instante, no se guardan ni se envían, y los sensores se apagan al salir de esa pantalla, al tocar "Detener" o al cambiar de app. Si se rechaza el permiso, todo lo demás funciona igual. Solo guarda el avance en el propio navegador (`localStorage`). El único acceso a archivos es el que el estudiante inicia al elegir "Restaurar desde archivo".
 - La lectura en voz alta usa únicamente voces en español que están instaladas en el propio dispositivo; las voces que funcionan en línea se descartan y, si no hay una local, los botones de escuchar no aparecen.
 - Los datos viven solo en el dispositivo. El nombre del estudiante es opcional y solo aparece en el reporte que la familia decide compartir.
-- Revisión automática: una prueba recorre la app registrando cualquier llamada a ubicación, cámara, micrófono, permisos, notificaciones, almacenamiento persistente, portapapeles, red o cookies. En la última revisión hubo cero.
+- Revisión automática: una prueba recorre la app registrando cualquier llamada a ubicación, micrófono, cámara, permisos, notificaciones, almacenamiento persistente, portapapeles, red o cookies. En la revisión de la versión 9-19 hubo cero; desde la 9-20 se esperan únicamente las lecturas de los sensores de movimiento del Laboratorio de bolsillo, y solo después de tocar "Activar sensor".
 - Esto no sustituye el aviso de privacidad de tu escuela; si tu escuela lo pide, la información de arriba sirve para redactarlo.
 
 ## Juegos
@@ -117,7 +117,11 @@ Cada materia tiene su lista de juegos en la pestaña **Jugar**. No necesitan dat
 - **Armar el átomo**: se configura en `data/fisica/juegos.js`.
 - **Dónde está la mascota** y **Hora de dormir**: juegos de descanso que funcionan siempre, incluso antes de que haya fichas. Solo dan felicidad, no puntos de nivel.
 
-Ningún juego usa cámara, micrófono ni ubicación: todo se juega tocando la pantalla.
+- **Alimenta a tu mascota**: arrastra la respuesta correcta hasta la boca (o tócala). Desde la 9-20 la mascota se queda fija arriba mientras se baja a ver las respuestas.
+- **Carrera de mascotas** (9-20): cada pregunta del repaso es un tramo de pista contra las mascotas de las otras dos materias. Acertar avanza un tramo completo, tres seguidas dan turbo, y fallar avanza menos pero nunca retrocede. No hay cronómetro. Archivo: `js/carrera.js`.
+- **Laboratorio de bolsillo** (9-20, `js/sensores.js`): acelerómetro, ¿cuánto salto?, giro y contador de pasos, con retos y gráfica en vivo. Se activa con un toque y pide permiso al celular (ver Privacidad). Funciona sin internet. La altura del salto se calcula con h = g·t²/8 a partir del tiempo en el aire.
+
+Ningún juego usa la cámara, el micrófono ni la ubicación. Todos se juegan tocando la pantalla, salvo el Laboratorio de bolsillo, que además lee el movimiento del celular si la persona lo permite.
 
 ## Probar la app (para ti)
 
@@ -134,6 +138,8 @@ js/catalogo.js        materias, ropa, colores, cuarto, desbloqueos y ritmo de pu
 js/art.js             dibujo de las mascotas, su forma inicial y el cuarto (todo vectorial)
 js/store.js           guardado del avance, dominio de temas y racha
 js/app.js             pantallas y juegos (lluvia, vasos, dormir, tarjetas, átomo y reto final)
+js/carrera.js         juego de carreras de mascotas
+js/sensores.js        laboratorio de bolsillo (acelerómetro, salto, giro y pasos)
 js/lectura.js         lecturas científicas (texto, preguntas, voz)
 js/extras.js          panel de pruebas, revisión de fichas y resumen para docentes
 data/lista.js         lista de fichas que se cargan

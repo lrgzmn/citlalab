@@ -724,16 +724,20 @@ function preparaLluvia() {
   $('ll-cnt').textContent = (ll.i + 1) + '/' + ll.qs.length; $('ll-pr').style.width = (ll.i / ll.qs.length * 100) + '%';
   $('ll-tag').textContent = temaNombre(q.tema); $('ll-q').textContent = q.q; $('ll-hint').textContent = ST.cfg.lento ? 'Toca la burbuja con la respuesta correcta. Se mueven despacio.' : 'Arrastra a tu mascota (o toca una burbuja) para atrapar la respuesta correcta.';
   $('ll-voz').hidden = !hayVozEs(); if (ST.cfg.voz && hayVozEs()) setTimeout(function () { if (vistaActual === 'lluvia' && ll && ll.qs[ll.i] === q && !ll.hecho) $('ll-voz').click(); }, 400); $('ll-voz').onclick = function () { hablar([q.q].concat(ll.b.map(function (o, i) { return 'Opción ' + (i + 1) + ': ' + o.t; }))); }; $('ll-fb').hidden = true; $('ll-next').hidden = true;
-  var W = area.clientWidth, H = area.clientHeight, bw = Math.floor(W * .47);
-  ll.W = W; ll.H = H; ll.hecho = false; ll.fallo = false; ll.cycle = H + 460;
+  var W = area.clientWidth, H = area.clientHeight, bw = Math.floor(W * .42);   /* burbujas más angostas: entre las dos columnas queda un carril libre donde la mascota espera sin chocar */
+  ll.W = W; ll.H = H; ll.hecho = false; ll.fallo = false;
   var pet = el('div', 'llpet'); pet.innerHTML = miniPet(92); area.appendChild(pet);
   ll.pet = pet; ll.px = (W - 92) / 2; ll.tx = ll.px;
   ll.b = mezclar(q.o).map(function (t, k) {
     var b = el('button', 'bub', t); b.style.width = bw + 'px';
-    var o = { el: b, t: t, ok: t === q.o[0], x: k % 2 ? W - bw - 6 : 6, y: -60 - k * 110, w: bw, gone: false, fast: false };
+    var o = { el: b, t: t, ok: t === q.o[0], x: k % 2 ? W - bw - 6 : 6, y: -50, w: bw, gone: false, fast: false };
     b.onclick = function () { if (ll.hecho || o.gone) return; if (ST.cfg.lento) { atrapa(o); return; } ll.tx = Math.max(0, Math.min(W - 92, o.x + bw / 2 - 46)); o.fast = true; };
-    area.appendChild(b); return o;
+    area.appendChild(b); o.h = b.offsetHeight || 52; return o;
   });
+  /* separación vertical entre respuestas: mayor que la zona de captura (alto de la burbuja + mascota) para que solo una pase frente a la mascota a la vez */
+  var maxH = Math.max.apply(null, ll.b.map(function (o) { return o.h; })), SEP = Math.max(150, maxH + 90);
+  ll.b.forEach(function (o, k) { o.y = -o.h - 10 - k * SEP; });
+  ll.cycle = H + ll.b.length * SEP + 40;
   function mueve(e) { if (ll.hecho) return; var r = area.getBoundingClientRect(); ll.tx = Math.max(0, Math.min(W - 92, e.clientX - r.left - 46)); }
   area.onpointerdown = function (e) { if (e.target.closest('.bub')) return; ll.drag = true; mueve(e); };
   area.onpointermove = function (e) { if (ll.drag) mueve(e); };
@@ -744,9 +748,9 @@ function preparaLluvia() {
     ll.px += (ll.tx - ll.px) * Math.min(1, dt * 9); pet.style.transform = 'translateX(' + ll.px.toFixed(1) + 'px)';
     ll.b.forEach(function (o) {
       if (o.gone) return;
-      if (!ll.hecho) { o.y += (o.fast ? 100 : 26) * (ST.cfg.lento ? .45 : 1) * dt; if (o.y > H) { o.y -= ll.cycle; o.fast = false; } }
+      if (!ll.hecho) { o.y += (o.fast ? 100 : 30) * (ST.cfg.lento ? .45 : 1) * dt; if (o.y > H) { o.y -= ll.cycle; o.fast = false; } }
       o.el.style.transform = 'translate(' + o.x + 'px,' + o.y.toFixed(1) + 'px)';
-      if (!ll.hecho && o.y + 52 > H - 84 && o.y < H - 8 && Math.abs(o.x + o.w / 2 - (ll.px + 46)) < o.w / 2 + 22) atrapa(o);
+      if (!ll.hecho && o.y + o.h > H - 84 && o.y < H - 8 && Math.abs(o.x + o.w / 2 - (ll.px + 46)) < o.w / 2 + 6) atrapa(o);
     });
     ll.raf = requestAnimationFrame(tick);
   }

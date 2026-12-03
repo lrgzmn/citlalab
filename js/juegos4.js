@@ -1,6 +1,6 @@
 /* JUEGOS NUEVOS: Alimentar arrastrando y Mini laboratorio (uno por materia). */
 PTS.dar = 2;
-VISTAS.dar = { rt: 1, stage: 'm' }; VISTAS.lab = { rt: 1 }; VISTAS.album = { rt: 1 };
+VISTAS.dar = { rt: 1, stage: 's' }; VISTAS.lab = { rt: 1 }; VISTAS.album = { rt: 1 };
 
 /* los juegos nuevos entran a la lista de Jugar de cada materia */
 (function () {
