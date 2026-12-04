@@ -147,7 +147,7 @@ Cada materia tiene su lista de juegos en la pestaña **Jugar**. No necesitan dat
 
 Ningún juego usa la cámara, el micrófono ni la ubicación. Todos se juegan tocando la pantalla, salvo el Laboratorio de bolsillo, que además lee el movimiento del celular si la persona lo permite.
 
-## Identidad, personajes y ambientes (versión 9-31)
+## Identidad, personajes y ambientes (versión 9-32)
 
 - **Nombre y estrella**: el nombre "Citlalab" lleva una estrella dorada como punto de la i y titila suavemente. Al abrir la app sale una pantalla de inicio breve (unos 3 segundos) con el nombre, la estrella destellando y "citlali · звезда" (citlali significa "estrella" en náhuatl y звезда, en ruso). Se salta tocando la pantalla, y con "Reducir movimiento" no hay destellos. Esa pantalla se oculta sola aunque falle el JavaScript.
 - **Personajes** (pestaña Personalizar → Personaje, `js/personajes.js`): Nerd, Detective, DJ, Lucha libre y Ushanka (gorro ruso con bufanda) están libres. Capa y antifaz se desbloquea con racha de 3 días; Ciencia loca, Cosmonauta y Chef con 1, 2 y 3 temas dominados. Mientras un personaje está puesto, la ropa se oculta. Se dibujan con código para las tres mascotas y todas sus etapas. El cosmonauta lleva casco de vidrio, cuello naranja con una estrella roja (guiño a la carrera espacial; la nota para familias está en Ajustes → Información para familias) y el "Поехали!" de Gagarin. Ciencia loca lleva googles de laboratorio de latón, sin nada encima de la cabeza.
