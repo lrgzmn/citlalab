@@ -32,7 +32,7 @@ function nuevoMat(id, g) {
 function normalizar(s) {
   if (!s || typeof s !== 'object' || s.v !== 1) s = { v: 1, genero: null, activa: 'fisica', racha: 0, ultimo: '', dias: [], cfg: {}, m: {} };
   var reduce = false; try { reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
-  s.cfg = Object.assign({ snd: true, vib: true, mov: reduce, grande: false, conf: true, contraste: false, fuente: 'normal', tema: 'auto', voz: false, lento: false, elegir: false, dib: true }, s.cfg || {});
+  var cfg0 = s.cfg || {}; s.cfg = Object.assign({ snd: true, mus: true, musv: 50, vib: true, mov: reduce, grande: false, conf: true, contraste: false, fuente: 'normal', tema: 'auto', voz: false, lento: false, elegir: false, dib: true }, s.cfg || {}); if (cfg0.mus === undefined && cfg0.snd === false) s.cfg.mus = false;
   if (['normal', 'facil', 'dislexia'].indexOf(s.cfg.fuente) < 0) s.cfg.fuente = 'normal';
   if (['auto', 'neutro', 'claro', 'noche'].indexOf(s.cfg.tema) < 0) s.cfg.tema = 'auto';   /* si el dispositivo pide menos movimiento, se respeta desde el inicio */
   var bb = (s.banco && typeof s.banco === 'object') ? s.banco : {};
@@ -70,7 +70,6 @@ function borrarTodo() {
 }
 /* Respaldo: guarda el avance de TODOS los perfiles de este dispositivo en un archivo (o en un código de texto) y lo restaura.
    No se envía a ningún lado: el archivo se descarga a tu propio dispositivo y tú decides qué hacer con él. */
-function exportarCodigo() { return btoa(unescape(encodeURIComponent(JSON.stringify(ST)))); }
 function exportarTodo() {
   guardar();
   var m = leerMeta(), o = { app: 'repaso', tipo: 'respaldo', v: 2, fecha: fechaHoy(), meta: m, perfiles: {} };
@@ -103,7 +102,6 @@ function aplicarRespaldo(r) {
     guardarMeta(m); cargarEstado(); return true;
   } catch (e) { return false; }
 }
-function importarCodigo(c) { var r = leerRespaldo(c); return !!r && aplicarRespaldo(r); }
 
 function cur() { return ST.m[ST.activa]; }
 function tieneMascotas() { return !!(ST && ST.genero && ST.m.fisica); }

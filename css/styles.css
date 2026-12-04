@@ -10,7 +10,7 @@
   --ok-bg:#e9f8f0; --ok-line:#bfe8d3; --ok-ink:#14724a; --bad-bg:#fdecec; --bad-line:#e6b3b3; --bad-ink:#b42323;
   --tap:#f0ede4; --tap-h:#e6e1d2; --hl:#ffe27a; --hl-bad:#fbd3d3; --hl-say:#d9f0ff; --pas-bg:#fffdf6; --pas-line:#f1e4bd;
   --ready-bg:#fffaf0; --ready-ring:#fff0bf; --boss-a:#efe6ff; --boss-b:#f8f4ff; --boss-ink:#5b2d9c; --boss-hp:#e0d3f5;
-  --tog:#c9cfdd; --combo:#d97706; --err-ink:#b45309; --bubble:rgba(255,255,255,.88); --sombra:var(--sombra);
+  --tog:#c9cfdd; --combo:#d97706; --err-ink:#b45309; --sombra:var(--sombra);
 }
 /* tema CLARO (el blanco azulado de antes) */
 html[data-tema=claro]{--bg:#eef2f9; --card:#fff; --surf2:#f6f8fd; --track:#edf1f8; --seg:#f1f4fb; --input:#fafcff; --ink:#1d2433; --soft:#5d6b82; --line:#e1e7f2; --tap:#f3f6fd; --tap-h:#dfe9ff; --tog:#cfd6e6}
@@ -23,7 +23,7 @@ html[data-tema=noche]{color-scheme:dark;
   --ok-bg:#12372a; --ok-line:#256b4f; --ok-ink:#6ee0aa; --bad-bg:#3d1c26; --bad-line:#7a3340; --bad-ink:#ff9a9a;
   --tap:#262d5c; --tap-h:#323b78; --hl:#5c4d12; --hl-bad:#5a2430; --hl-say:#1f4a63; --pas-bg:#1b2146; --pas-line:#4a4220;
   --ready-bg:#2c2a18; --ready-ring:#5a4a10; --boss-a:#2b2155; --boss-b:#241c49; --boss-ink:#d6c2ff; --boss-hp:#3a3070;
-  --tog:#4a5384; --combo:#ffb347; --err-ink:#ffc27a; --bubble:rgba(34,40,80,.92); --sombra:rgba(0,0,0,.4)}
+  --tog:#4a5384; --combo:#ffb347; --err-ink:#ffc27a; --sombra:rgba(0,0,0,.4)}
 html[data-tema=noche] #phone{--acc:var(--brand-d)}
 html[data-tema=noche] .mat b{color:color-mix(in srgb,var(--c) 45%,#fff)}
 html[data-tema=noche] .cta.sec,html[data-tema=noche] .voz,html[data-tema=noche] .esc-btn{border-color:var(--brand-d)}
@@ -336,13 +336,7 @@ textarea#bk{margin:4px 18px;width:calc(100% - 36px);border:2px solid var(--line)
 .squish{transform-origin:100px 176px}
 
 /* ===== juegos extra ===== */
-.llarea{position:relative;height:340px;margin:4px 14px 0;border-radius:22px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;border:2px solid var(--line)}
-.bub{position:absolute;top:0;left:0;border:2px solid var(--surf);background:var(--bubble);box-shadow:0 4px 14px var(--sombra),inset 0 0 0 2px var(--brand-line);border-radius:26px;padding:9px 12px;min-height:50px;font-weight:700;font-size:.9rem;line-height:1.2;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;will-change:transform}
-.bub.ok{background:var(--ok-bg);box-shadow:0 0 0 3px var(--okb)}
-.bub.bad{background:var(--bad-bg);box-shadow:0 0 0 3px var(--badb);opacity:.6}
-.bub.off{opacity:.18;pointer-events:none}
-.llpet{position:absolute;bottom:2px;left:0;width:92px;height:92px;pointer-events:none;will-change:transform}
-.llpet svg,.cuppet svg{width:100%;height:100%;display:block}
+.cuppet svg{width:100%;height:100%;display:block}
 .vsarea{position:relative;height:250px;margin:10px 14px 0}
 .cupw{position:absolute;top:70px;width:31%;height:150px;border:0;background:none;padding:0;cursor:pointer;transition:left .38s ease-in-out}
 .cupw:disabled{cursor:default}
@@ -399,7 +393,7 @@ textarea#rs{margin:4px 18px;width:calc(100% - 36px);border:2px solid var(--line)
 .big small,.big .sub2{color:#fff}
 
 .name input{min-height:44px}
-.qhead .link,#l-exit,#q-exit,#c-exit,#ll-exit,#vs-exit,#at-exit,#bq-exit,#du-exit{min-height:44px !important;min-width:44px;padding:0 8px}
+.qhead .link,#l-exit,#q-exit,#c-exit,#vs-exit,#at-exit,#bq-exit,#du-exit{min-height:44px !important;min-width:44px;padding:0 8px}
 .voz{min-height:44px}
 main{display:contents}
 .qtext:focus,#bq-text:focus{outline:none}
@@ -461,7 +455,7 @@ html.f-dis .opt,html.f-dis .chip2{font-size:.9rem}
 .esc-btn{border:2px solid var(--brand);background:var(--surf);color:var(--brand-d);border-radius:999px;min-height:44px;padding:6px 16px;font-weight:800;font-size:.9rem;cursor:pointer}
 .esc-btn::before{content:"";display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-4px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233a54d6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9z'/%3E%3Cpath d='M16.5 8.5a5 5 0 0 1 0 7'/%3E%3C/svg%3E")}
 .fb .esc-btn{display:block;margin:10px 0 0}
-#c-voz,#ll-voz{display:block;margin:6px auto 0}
+#c-voz{display:block;margin:6px auto 0}
 .idl{display:flex;flex-direction:column;gap:8px}
 .idea{border:2px solid var(--line);background:var(--surf);border-radius:14px;min-height:54px;padding:10px 14px;text-align:left;font-weight:600;color:var(--ink);cursor:pointer;font-size:.98rem}
 .idea.sel{border-color:var(--brand);background:var(--brand-soft)}
@@ -920,21 +914,9 @@ html[data-tema=noche] .metacard.listo{background:linear-gradient(180deg,var(--su
 #du-body .qsheet{display:flex;flex-direction:column}
 
 /* ===== Carrera de mascotas ===== */
-.cartrack{position:relative;margin:6px 18px 4px;padding:8px 8px 8px 8px;border-radius:22px;background:var(--surf);border:2px solid var(--line);display:flex;flex-direction:column;gap:6px;overflow:hidden}
-.carlane{position:relative;height:50px;border-radius:14px;background:repeating-linear-gradient(90deg,var(--brand-soft) 0 22px,transparent 22px 44px),var(--card);border:1px solid var(--line)}
-.carlane.mia{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand-line)}
-.carrun{position:absolute;top:2px;left:calc(var(--p,0) * (100% - 48px));width:46px;height:46px;transition:left .9s cubic-bezier(.3,.8,.3,1);display:flex;align-items:center;justify-content:center}
-.carrun svg{width:100%;height:100%;display:block}
-.carrun.turbo::before{content:"";position:absolute;right:100%;top:30%;width:34px;height:40%;border-radius:999px;background:linear-gradient(270deg,#ffb020,rgba(255,176,32,0));animation:carTurbo .5s ease-in-out infinite alternate}
 @keyframes carTurbo{from{opacity:.55;transform:scaleX(.7)}to{opacity:1;transform:scaleX(1.1)}}
-.carmeta{position:absolute;top:8px;bottom:8px;right:8px;width:14px;border-radius:4px;background:repeating-conic-gradient(var(--ink) 0 25%,#fff 0 50%) 0 0/7px 7px;opacity:.85;pointer-events:none}
 .carpos{margin:2px 18px 6px;text-align:center;color:var(--soft);font-size:.9rem;font-weight:700}
 /* la pista se queda fija arriba para ver la carrera mientras se contesta */
-.phone[data-view=carrera] .cartrack{position:sticky;top:var(--topH,60px);z-index:20;margin-top:0;border-radius:0 0 22px 22px;border-top:0;gap:4px;padding:6px 8px;box-shadow:0 6px 12px -8px rgba(30,40,80,.35)}
-.phone[data-view=carrera] .carlane{height:40px}
-.phone[data-view=carrera] .carrun{top:1px;width:38px;height:38px;left:calc(var(--p,0) * (100% - 40px))}
-.phone[data-view=carrera] .carmeta{top:6px;bottom:6px}
-@media (prefers-reduced-motion:reduce){.carrun{transition:none}.carrun.turbo::before{animation:none}}
 
 /* ===== Laboratorio de bolsillo (sensores) ===== */
 .secv{display:block;width:100%;height:210px;border:2px solid var(--line);border-radius:18px;background:var(--surf)}
@@ -971,3 +953,98 @@ section.gcard{width:auto}
 }
 @media (max-width:300px){.nav button{font-size:.56rem}}
 .bar>:first-child{min-width:0;overflow-wrap:anywhere;line-height:1.15}
+
+/* ===== Gran premio de mascotas (kart visto desde arriba) ===== */
+.cartrack{position:relative;margin:6px 18px 4px;border-radius:22px;background:#2c7a4d;border:2px solid var(--line);overflow:hidden}
+.carmapa{position:relative;width:100%;aspect-ratio:340/130}
+.carsvg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cagrass{fill:#2c7a4d}.cagrass2{fill:#25693f}.catree{fill:#1d5a37}
+.carkart{position:absolute;width:10.2%;aspect-ratio:30/20;transform:translate(-50%,-50%);z-index:2;will-change:left,top}
+.carkart.mio{z-index:3}
+.carkart .kro{position:absolute;inset:0}
+.carkart .kro svg{width:100%;height:100%;display:block;overflow:visible}
+.carkart.mio .kro svg{filter:drop-shadow(0 0 2.5px #fff)}
+.carkart .kbadge{position:absolute;left:52%;top:46%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:2px solid var(--kc,#444);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.carkart .kbadge svg{width:100%;height:100%;display:block}
+.kflama{position:absolute;right:88%;top:26%;width:95%;height:48%;border-radius:999px;background:linear-gradient(270deg,#ffd23f,#ff5a1f 60%,rgba(255,90,31,0));opacity:0}
+.carkart.turbo .kflama{opacity:1;animation:carTurbo .45s ease-in-out infinite alternate}
+.carkart.mal .kbadge{animation:carMal .5s}
+.carcaja{position:absolute;width:4.6%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(45deg);border-radius:20%;background:linear-gradient(135deg,#ffcf3f,#ff7a59 55%,#7b61ff);border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;z-index:1;animation:carCaja 1s ease-in-out infinite alternate}
+.carcaja b{display:block;transform:rotate(-45deg);color:#fff;font-weight:900;font-size:.62rem;line-height:1}
+.carcaja.pop{animation:carPop .45s forwards}
+.carhud{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;pointer-events:none;z-index:1}
+.carpuesto{min-width:44px;height:32px;padding:0 8px;border-radius:12px;background:#f5b800;color:#2a2200;font-weight:900;font-size:1.15rem;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.carpuesto.p2{background:#d2d7e3}.carpuesto.p3{background:#d08a4a;color:#fff}
+.carvuelta{color:#fff;font-weight:800;font-size:.62rem;letter-spacing:.06em;line-height:1.1;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.carvuelta b{font-size:.95rem;letter-spacing:0}
+.carsem{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:rgba(8,12,30,.9);z-index:40;cursor:pointer;color:#fff}
+.carsem .luces{display:flex;gap:8px;background:#10142e;border-radius:999px;padding:5px 10px}
+.carsem .luces i{width:15px;height:15px;border-radius:50%;background:#3a3f55;border:2px solid #fff}
+.carsem .luces i.on{background:#ff3b3b}.carsem .luces i.v.on{background:#2fd16b}
+.carsem b{font-size:1.9rem;font-weight:900;line-height:1.1}
+.carsem small{font-size:.7rem;opacity:.85}
+.carpos{margin:2px 18px 6px;text-align:center;color:var(--soft);font-size:.9rem;font-weight:700}
+.phone[data-view=carrera] .cartrack{position:sticky;top:var(--topH,60px);z-index:20;margin-top:0;border-radius:0 0 22px 22px;border-top:0;box-shadow:0 6px 12px -8px rgba(30,40,80,.45)}
+@keyframes carCaja{from{transform:translate(-50%,-50%) rotate(45deg) scale(.9)}to{transform:translate(-50%,-50%) rotate(45deg) scale(1.08)}}
+@keyframes carPop{to{transform:translate(-50%,-50%) rotate(45deg) scale(2.2);opacity:0}}
+@keyframes carMal{0%,100%{transform:translate(-50%,-50%)}25%{transform:translate(-62%,-50%)}75%{transform:translate(-38%,-50%)}}
+@media (prefers-reduced-motion:reduce){.carcaja,.carkart.turbo .kflama,.carkart.mal .kbadge{animation:none}}
+
+/* ===== Gran premio: vista POV (detrás del kart) ===== */
+.carmapa.pov{aspect-ratio:340/190;max-height:38vh;background:#7cc4ff}
+.carcv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.carmapa.pov .carhud{left:8px;top:8px;transform:none;gap:6px}
+.carmapa.pov .carpuesto{min-width:38px;height:28px;font-size:1rem;border-radius:10px}
+.carmapa.pov .carvuelta{font-size:.56rem}.carmapa.pov .carvuelta b{font-size:.85rem}
+.carorden{position:absolute;right:6px;top:6px;display:flex;flex-direction:column;gap:3px;z-index:3;pointer-events:none}
+.carorden span{display:flex;align-items:center;gap:4px;background:rgba(16,20,46,.72);border-radius:999px;padding:2px 6px 2px 3px;border:2px solid transparent}
+.carorden span.mio{border-color:#ffd23f}
+.carorden em{font-style:normal;font-weight:900;font-size:.62rem;color:#fff;min-width:11px;text-align:center}
+.carorden svg{width:18px;height:18px;background:#fff;border-radius:50%;padding:1px;border:1.5px solid var(--kc,#444)}
+.povmio,.povr{position:absolute;width:22%;aspect-ratio:60/40}
+.povmio{left:50%;bottom:7%;transform:translateX(-50%);z-index:30;animation:povRebote .9s ease-in-out infinite alternate}
+.povr{transform-origin:50% 100%;will-change:left,top,transform}
+.povmio .kro,.povr .kro{position:absolute;inset:0}
+.povmio .kro svg,.povr .kro svg{width:100%;height:100%;display:block;overflow:visible}
+.povmio .kro svg{filter:drop-shadow(0 0 2px #fff)}
+.povmio .kbadge,.povr .kbadge{position:absolute;left:50%;top:27%;width:40%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:2px solid var(--kc,#444);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.povmio .kbadge svg,.povr .kbadge svg{width:100%;height:100%;display:block}
+.povmio .kflama{left:50%;right:auto;top:70%;width:22%;height:62%;transform:translateX(-50%);border-radius:0;background:radial-gradient(ellipse 50% 58% at 50% 16%,#fff3b0 0,#ffe27a 22%,#ff5a1f 62%,rgba(255,90,31,0) 90%);opacity:0}
+.povmio.turbo .kflama{opacity:1;animation:povLlama .3s ease-in-out infinite alternate}
+.povmio.mal{animation:povMal .5s}
+.carcaja.pv{width:10%;border-radius:22%;animation:none;transform-origin:50% 100%;will-change:left,top,transform}
+.carcaja.pv b{transform:none;font-size:.9rem}
+.carcaja.pv.pop{animation:carPopPov .45s forwards}
+@keyframes carPopPov{to{opacity:0;filter:brightness(2)}}
+@keyframes povRebote{from{transform:translateX(-50%) translateY(0)}to{transform:translateX(-50%) translateY(-2px)}}
+@keyframes povLlama{from{transform:translateX(-50%) scaleY(.75)}to{transform:translateX(-50%) scaleY(1.1)}}
+@keyframes povMal{0%,100%{transform:translateX(-50%)}25%{transform:translateX(-62%) rotate(-4deg)}75%{transform:translateX(-38%) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.povmio,.povmio.turbo .kflama,.povmio.mal{animation:none}}
+@media (max-height:520px){.carmapa.pov{max-height:70vh}}
+
+.povmio .kdrv,.povr .kdrv{position:absolute;left:50%;top:-50%;width:62%;aspect-ratio:40/36;transform:translateX(-50%)}
+.povmio .kdrv svg,.povr .kdrv svg{width:100%;height:100%;display:block;overflow:visible}
+.povmio,.povr{width:26%}
+.povmio .kflama{top:72%}
+
+.povmio,.povr,.carkart,.carcaja,.carhud,.carorden{pointer-events:none}
+
+.cta.premio{background:#b45309;color:#fff}
+html.contraste .cta.premio{background:#7a3300;color:#fff}
+
+/* música y silencio rápido (9-28) */
+#b-mute.off{color:var(--soft);opacity:.75}
+#b-mute svg{width:20px;height:20px}
+.row2.rng{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 16px}
+.row2.rng label{font-weight:800;font-size:.9rem;flex:1 1 100%}
+.row2.rng input[type=range]{flex:1 1 140px;min-width:0;accent-color:var(--brand);height:32px}
+.row2.rng output{min-width:3.2em;text-align:right;font-weight:800;font-size:.85rem;color:var(--soft)}
+
+/* en pantallas bajas (celular vertical) los dos botones principales quedan siempre a la vista, justo encima del menú (9-28) */
+@media (max-height:740px) and (orientation:portrait){
+  #v-home{padding-bottom:78px}
+  #v-home .actions{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--navh,64px) + 4px);width:min(100%,440px);box-sizing:border-box;z-index:4;gap:8px;margin:0;padding:10px 14px 6px;background:linear-gradient(180deg,rgba(0,0,0,0),var(--card) 28%)}
+  #v-home .actions .big{flex-direction:row;gap:8px;min-height:54px;padding:6px 8px;border-radius:16px;font-size:.98rem}
+  #v-home .actions .big small{display:none}
+  #v-home .actions .big .bic{margin:0;width:24px;height:24px}
+}

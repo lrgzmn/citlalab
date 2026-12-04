@@ -32,7 +32,7 @@ function mcResponde(o, b) {
 function mcSigue() {
   if (mc.i < mc.pasos.length - 1) { mc.i++; mcPinta(); return; }
   var perf = mc.ok === mc.pasos.length;
-  fin({ titulo: perf ? '¡Todo correcto!' : mc.titulo, et0: mc.et0, festejo: perf, filas: [['Respuestas correctas', mc.ok + ' de ' + mc.pasos.length], ['Puntos ganados', '+' + mc.xp + ' XP']] });
+  fin({ perfecto: perf, titulo: perf ? '¡Todo correcto!' : mc.titulo, et0: mc.et0, festejo: perf, filas: [['Respuestas correctas', mc.ok + ' de ' + mc.pasos.length], ['Puntos ganados', '+' + mc.xp + ' XP']] });
 }
 $('conv-next').onclick = mcSigue; $('est-next').onclick = mcSigue;
 $('conv-exit').onclick = function () { go('home'); }; $('est-exit').onclick = function () { go('home'); };
@@ -197,7 +197,7 @@ function eligeHito(i, b) {
     SFX.ok(); vibra(20); cierra2(); if (x) flotar('+' + x + ' XP'); tl.k++; pintaLinea();
     if (tl.k === HITOS.length) {
       var perf = tl.ok === HITOS.length; confeti(perf ? 40 : 18);
-      setTimeout(function () { fin({ titulo: perf ? '¡Línea perfecta!' : '¡Línea completa!', et0: tl.et0, festejo: perf, filas: [['Colocados a la primera', tl.ok + ' de ' + HITOS.length], ['Puntos ganados', '+' + tl.xp + ' XP']] }); }, 900);
+      setTimeout(function () { fin({ perfecto: perf, titulo: perf ? '¡Línea perfecta!' : '¡Línea completa!', et0: tl.et0, festejo: perf, filas: [['Colocados a la primera', tl.ok + ' de ' + HITOS.length], ['Puntos ganados', '+' + tl.xp + ' XP']] }); }, 900);
     }
   } else {
     tl.fallos[tl.k] = 1; SFX.no(); vibra(30); sacude2(b);

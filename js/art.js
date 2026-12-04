@@ -1,5 +1,4 @@
 /* DIBUJO: mascotas, su forma inicial, cuarto, jefe e iconos (todo vectorial, sin imágenes). */
-function shade(hex,f){ var h=hex.replace('#',''); var r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16); function m(x){return Math.round(x*(1-f)+30*f);} return 'rgb('+m(r)+','+m(g)+','+m(b)+')'; }
 function ojosMarkup(id){
   if(id==='redondos') return '<g class="blink"><ellipse cx="82" cy="102" rx="8" ry="10" fill="#232a40"/><ellipse cx="118" cy="102" rx="8" ry="10" fill="#232a40"/><circle cx="85" cy="98" r="3" fill="#fff"/><circle cx="121" cy="98" r="3" fill="#fff"/></g>';
   if(id==='felices') return '<path d="M72 106 Q82 94 92 106" fill="none" stroke="#232a40" stroke-width="5" stroke-linecap="round"/><path d="M108 106 Q118 94 128 106" fill="none" stroke="#232a40" stroke-width="5" stroke-linecap="round"/>';

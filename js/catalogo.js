@@ -23,7 +23,7 @@ var ETAPAS = ['Origen', 'Brote', 'Joven', 'Sabiduría'];   // la etapa 0 de cada
    XP_DIA_MAX = tope de puntos por materia y por día (evita que se "cultive" puntos repitiendo preguntas). */
 var XP_ETAPA = [0, 15, 300, 1200];
 var XP_DIA_MAX = 150;
-var PTS = { acierto: 5, carta: 3, atomo: 10, jefe: 30, cofre: 8, lluvia: 4, lectura: 3, ruta: 10, plato: 2, pmenu: 4, nparte: 3, nsyn: 8, sep: 4, dis: 8, conv: 3, est: 3, tl: 3 };   // puntos por tipo de actividad
+var PTS = { acierto: 5, carta: 3, atomo: 10, jefe: 30, cofre: 8, lectura: 3, ruta: 10, plato: 2, pmenu: 4, nparte: 3, nsyn: 8, sep: 4, dis: 8, conv: 3, est: 3, tl: 3 };   // puntos por tipo de actividad
 var DOMINIO_MIN = 0.8;                  // un tema cuenta como dominado cuando se domina el 80 % de sus preguntas
 var HAMBRE_MIN = 35, FELIZ_MIN = 40;    // la mascota nunca baja de estos valores (nunca se enferma ni muere)
 var DIAS_GRACIA = 2;                    // la racha aguanta 1 día sin entrar (2 = hoy y ayer o antes de ayer)
@@ -97,7 +97,7 @@ function cofrePool(mat) {
   return r;
 }
 
-var APP_VERSION = '9-22';   /* debe coincidir con VERSION de sw.js; se muestra en Ajustes para saber qué versión se está usando */
+var APP_VERSION = '9-28';   /* debe coincidir con VERSION de sw.js; se muestra en Ajustes para saber qué versión se está usando */
 
 /* CRÉDITOS (se editan aquí, en un solo lugar).
    equipo: una persona por renglón, en el orden en que aparecen.

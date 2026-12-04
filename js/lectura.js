@@ -48,15 +48,17 @@ try { if (TTS && speechSynthesis.addEventListener) speechSynthesis.addEventListe
 function callar() {
   if (!TTS) return;
   try { speechSynthesis.cancel(); } catch (e) {}
+  if (window.musDuck) musDuck(false);
   var b = $('l-voz-t'); if (b) b.setAttribute('aria-pressed', 'false');
   document.querySelectorAll('.pasaje .or.say').forEach(function (x) { x.classList.remove('say'); });
 }
 function hablar(frases, marcar, fin) {
   callar(); var vz = TTS ? vozLocal() : null; if (!vz) return;
+  if (window.musDuck) musDuck(true);
   frases.forEach(function (t, i) {
     var u = new SpeechSynthesisUtterance(t); u.voice = vz; u.lang = vz.lang; u.rate = (typeof ST !== 'undefined' && ST.cfg && ST.cfg.lento) ? .8 : .92;
     u.onstart = function () { if (marcar) { document.querySelectorAll('.pasaje .or.say').forEach(function (x) { x.classList.remove('say'); }); var o = document.querySelector('.pasaje .or[data-i="' + i + '"]'); if (o) o.classList.add('say'); } };
-    if (i === frases.length - 1) u.onend = function () { if (marcar) callar(); if (fin) fin(); };
+    if (i === frases.length - 1) u.onend = function () { if (window.musDuck) musDuck(false); if (marcar) callar(); if (fin) fin(); };
     try { speechSynthesis.speak(u); } catch (e) {}
   });
 }
@@ -160,7 +162,7 @@ function terminarLectura() {
   HAB_ORDEN.forEach(function (h) { if (lc.hab[h]) filas.push([HAB[h], lc.hab[h].c + ' de ' + lc.hab[h].n]); });
   if (ex) filas.push(['Ideas de tu explicación', ex[0] + ' de ' + ex[1]]);
   var perfecto = lc.ok === tot;
-  fin({ titulo: perfecto ? '¡Lectura perfecta!' : lc.ok >= tot / 2 ? '¡Buena lectura!' : 'Vuelve a leer con calma', et0: lc.et0, festejo: perfecto, filas: filas });
+  fin({ perfecto: perfecto, titulo: perfecto ? '¡Lectura perfecta!' : lc.ok >= tot / 2 ? '¡Buena lectura!' : 'Vuelve a leer con calma', et0: lc.et0, festejo: perfecto, filas: filas });
 }
 
 /* ---------- Explícalo con tus palabras (paso final opcional) ----------

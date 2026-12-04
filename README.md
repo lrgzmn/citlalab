@@ -76,7 +76,7 @@ La app se revisó con la herramienta automática axe-core en todas sus pantallas
 - **Alto contraste**: texto negro sobre blanco, bordes marcados y un azul fuerte para todas las materias (cumple el contraste reforzado 7:1 en las pantallas principales).
 - **Tipo de letra**: Normal, "Fácil de leer" (Atkinson Hyperlegible, pensada para que cada letra se distinga de las demás, útil para baja visión o lectura cansada, con más espacio entre letras y palabras) y "Dislexia" (OpenDyslexic, con más espacio). La evidencia sobre las letras especiales es mixta; lo que más ayuda es el espacio, y por eso las dos opciones lo aumentan. Las fuentes van dentro de la app (`fonts/`, licencia SIL Open Font) y funcionan sin internet.
 - **Leer preguntas en voz alta**: botón "Escuchar la pregunta" y "Escuchar la explicación", y un ajuste para que se lean solas. Solo se usan voces en español que ya viven en el dispositivo (nada se manda a ningún servidor); si no hay una, los botones no aparecen.
-- **Juegos tranquilos**: en "Lluvia de respuestas" todo va más lento y se elige tocando; en "Dónde está la mascota" hay menos cambios y más despacio. La voz también habla más lento.
+- **Juegos tranquilos**: en el premio "Dónde está la mascota" hay menos cambios y los vasos van más despacio. La voz también habla más lento.
 - **Elegir en vez de escribir**: en "Explícalo con tus palabras" el estudiante puede tocar las ideas correctas (entre ideas falsas) en lugar de teclear. Siempre hay un enlace para cambiar de modo. Requiere agregar `falsas` en cada lectura (ver `data/PLANTILLA_lectura.js`).
 - **Dibujos en las preguntas**: cada tema puede llevar un dibujo (`icono` en la plantilla de ficha). Son decorativos: la pregunta se entiende solo con el texto. Se pueden quitar en Ajustes.
 - El acierto y el error nunca dependen solo del color (llevan ✓/✗ y texto).
@@ -108,17 +108,39 @@ En Ajustes, "Descargar mi respaldo" baja un archivo `.json` a **tu propio dispos
 - Revisión automática: una prueba recorre la app registrando cualquier llamada a ubicación, micrófono, cámara, permisos, notificaciones, almacenamiento persistente, portapapeles, red o cookies. En la revisión de la versión 9-19 hubo cero; desde la 9-20 se esperan únicamente las lecturas de los sensores de movimiento del Laboratorio de bolsillo, y solo después de tocar "Activar sensor".
 - Esto no sustituye el aviso de privacidad de tu escuela; si tu escuela lo pide, la información de arriba sirve para redactarlo.
 
+## Música y sonidos (9-28)
+
+La app tiene música tranquila de fondo y sonidos suaves, todo generado con código dentro del teléfono (`js/musica.js` y `js/sfx.js`): no hay archivos de audio, no usa internet y funciona en modo avión. Cada materia tiene su propio ambiente: Biología cálida, Física luminosa y Química misteriosa. La música nunca se repite igual.
+
+- **Botón de bocina** (arriba, junto a Ajustes): silencia sonidos y música a la vez; al tocarlo de nuevo vuelve a lo que estaba antes.
+- **Ajustes → Sonido y movimiento**: "Sonidos" y "Música tranquila" se activan por separado y la música tiene volumen propio.
+- La música no suena hasta el primer toque (los navegadores no lo permiten antes), se detiene al salir de la app o cuando la mascota duerme, baja de volumen mientras se contestan preguntas y casi se apaga mientras la app lee en voz alta.
+- Para quien quiere escuchar su propia música: con sonidos y música apagados, la app no toca el audio del teléfono, así no interrumpe lo que esté sonando.
+- Quien ya tenía los sonidos apagados antes de esta versión no estrena la música encendida.
+
+## Otras adecuaciones de 9-28
+
+- Los dos botones principales del inicio ("Repasar para crecer" y "Jugar") quedan fijos encima del menú en celulares de pantalla baja, para no tener que bajar a buscarlos.
+- La etiqueta "Nuevo" de los juegos desaparece cuando la persona ya lo jugó.
+- Nuevo apartado **Ajustes → Para familias y docentes** (privacidad, contenido y convivencia, tiempo de uso y cómo conocer el avance de un estudiante).
+- Recordatorio amable de descanso al terminar una actividad cuando llevan más de 25 minutos usando la app (como máximo uno cada 25 minutos).
+
 ## Juegos
 
 Cada materia tiene su lista de juegos en la pestaña **Jugar**. No necesitan datos extra, salvo "Armar el átomo":
 
 - **Verdadero o falso** (tarjetas que se arrastran): usa las preguntas de verdadero o falso de las fichas.
-- **Lluvia de respuestas**: el estudiante mueve a su mascota para atrapar la respuesta correcta de las preguntas de opción. Nadie pierde: si la burbuja baja sin atraparse, vuelve a subir.
 - **Armar el átomo**: se configura en `data/fisica/juegos.js`.
-- **Dónde está la mascota** y **Hora de dormir**: juegos de descanso que funcionan siempre, incluso antes de que haya fichas. Solo dan felicidad, no puntos de nivel.
+- **Corrige a tu mascota**: la mascota "se equivocó" y el estudiante la ayuda a corregirse (preguntas marcadas como error común).
+- **Plato del Bien Comer** (Biología), **Neurona y sinapsis** (Biología), **Separar la mezcla** y **Preparar la disolución** (Química), **Convierte la unidad**, **Cambios de estado** y **Línea del tiempo del átomo** (Física): juegos de simulación de cada materia; se configuran en `data/<materia>/juegos.js`.
+- **Mini laboratorio**: una simulación para experimentar con la materia.
+- **Álbum de cartas**: una carta con dato curioso por cada ficha repasada.
+- **Duelo**: reta a un compañero, por turnos en un celular o con un código.
+- **Hora de dormir**: se abre desde el botón "Dormir" de la mascota; funciona siempre, incluso antes de que haya fichas. Solo da felicidad, no puntos de nivel.
+- **Premio: Dónde está la mascota** (9-27): ya no está en la lista de juegos. Aparece como botón "Premio" en la pantalla de resultados cuando una ronda de preguntas sale perfecta (repaso, ruta, verdadero o falso, alimenta a tu mascota, plato, neurona, separar, disolución, conversiones, línea del tiempo, lectura, átomo o carrera). Son 3 rondas siguiendo los vasos; solo da felicidad, no puntos, y no hay nada que perder. La "Lluvia de respuestas" se quitó en 9-27.
 
 - **Alimenta a tu mascota**: arrastra la respuesta correcta hasta la boca (o tócala). Desde la 9-20 la mascota se queda fija arriba mientras se baja a ver las respuestas.
-- **Carrera de mascotas** (9-20): cada pregunta del repaso es un tramo de pista contra las mascotas de las otras dos materias. Acertar avanza un tramo completo, tres seguidas dan turbo, y fallar avanza menos pero nunca retrocede. No hay cronómetro. Archivo: `js/carrera.js`.
+- **Gran premio de mascotas** (9-23, vista POV en 9-24, piloto de espaldas en 9-25, una sola salida de fuego en el turbo en 9-26): carrera de karts vista desde arriba. Tu mascota maneja un kart por un circuito de 3 vueltas contra las mascotas de las otras dos materias, con semáforo de salida, lugar en vivo (1.º, 2.º, 3.º) y cajas sorpresa. Cada respuesta correcta acelera el kart y tres seguidas dan turbo; una incorrecta solo avanza menos (nunca retrocede, sin cronómetro). Tiene dos vistas que se cambian con un botón: desde arriba y POV (el camino en perspectiva detrás de tu kart, dibujado en un lienzo, sin imágenes ni internet); la elección se recuerda en el dispositivo. Usa las mismas preguntas del repaso y el arte es original.
 - **Laboratorio de bolsillo** (9-20, `js/sensores.js`): acelerómetro, ¿cuánto salto?, giro y contador de pasos, con retos y gráfica en vivo. Se activa con un toque y pide permiso al celular (ver Privacidad). Funciona sin internet. La altura del salto se calcula con h = g·t²/8 a partir del tiempo en el aire.
 
 Ningún juego usa la cámara, el micrófono ni la ubicación. Todos se juegan tocando la pantalla, salvo el Laboratorio de bolsillo, que además lee el movimiento del celular si la persona lo permite.
@@ -137,8 +159,8 @@ js/core.js            registro de fichas y lecturas (REPASO.agregar, REPASO.lect
 js/catalogo.js        materias, ropa, colores, cuarto, desbloqueos y ritmo de puntos
 js/art.js             dibujo de las mascotas, su forma inicial y el cuarto (todo vectorial)
 js/store.js           guardado del avance, dominio de temas y racha
-js/app.js             pantallas y juegos (lluvia, vasos, dormir, tarjetas, átomo y reto final)
-js/carrera.js         juego de carreras de mascotas
+js/app.js             pantallas y juegos (premio de vasos, dormir, tarjetas, átomo y reto final)
+js/carrera.js         gran premio de mascotas (carrera de karts)
 js/sensores.js        laboratorio de bolsillo (acelerómetro, salto, giro y pasos)
 js/lectura.js         lecturas científicas (texto, preguntas, voz)
 js/extras.js          panel de pruebas, revisión de fichas y resumen para docentes

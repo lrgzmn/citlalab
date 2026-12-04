@@ -93,7 +93,7 @@ function finPasoPlato() {
 $('pl-next').onclick = function () {
   if (pl.i < pl.pasos.length - 1) { pl.i++; pintaPlato(); return; }
   var perf = pl.okA === pl.nA && pl.okM === pl.nM;
-  fin({ titulo: perf ? '¡Plato perfecto!' : '¡Buen plato!', et0: pl.et0, festejo: perf,
+  fin({ perfecto: perf, titulo: perf ? '¡Plato perfecto!' : '¡Buen plato!', et0: pl.et0, festejo: perf,
     filas: [['Alimentos bien clasificados', pl.okA + ' de ' + pl.nA], ['Menús bien revisados', pl.okM + ' de ' + pl.nM], ['Puntos ganados', '+' + pl.xp + ' XP']] });
 };
 $('pl-exit').onclick = function () { go('home'); };
@@ -230,7 +230,7 @@ $('nu-next').onclick = function () {
   else if (nu.fase === 'B') { nu.fase = 'C'; pintaNeurona(); }
   else {
     var perf = nu.okA === nu.orden.length && nu.errR === 0 && nu.errS === 0;
-    fin({ titulo: perf ? '¡Neurona perfecta!' : '¡Mensaje entregado!', et0: nu.et0, festejo: perf,
+    fin({ perfecto: perf, titulo: perf ? '¡Neurona perfecta!' : '¡Mensaje entregado!', et0: nu.et0, festejo: perf,
       filas: [['Partes a la primera', nu.okA + ' de ' + nu.orden.length], ['Recorrido del impulso', nu.errR === 0 ? 'Sin errores' : nu.errR + (nu.errR === 1 ? ' error' : ' errores')], ['Pasos de la sinapsis', nu.errS === 0 ? 'Sin errores' : nu.errS + (nu.errS === 1 ? ' error' : ' errores')], ['Puntos ganados', '+' + nu.xp + ' XP']] });
   }
 };
@@ -318,7 +318,7 @@ function respondeSep(t) {
 $('sp-next').onclick = function () {
   if (sp.i < sp.qs.length - 1) { sp.i++; pintaSep(); return; }
   var perf = sp.ok === sp.qs.length;
-  fin({ titulo: perf ? '¡Mezclas separadas!' : '¡Buen trabajo en el laboratorio!', et0: sp.et0, festejo: sp.ok >= sp.qs.length - 1,
+  fin({ perfecto: perf, titulo: perf ? '¡Mezclas separadas!' : '¡Buen trabajo en el laboratorio!', et0: sp.et0, festejo: sp.ok >= sp.qs.length - 1,
     filas: [['Métodos correctos', sp.ok + ' de ' + sp.qs.length], ['Puntos ganados', '+' + sp.xp + ' XP']] });
 };
 $('sp-exit').onclick = function () { go('home'); };
@@ -395,7 +395,7 @@ $('ds-check').onclick = function () {
 };
 $('ds-next').onclick = function () {
   if (ds.i < ds.qs.length - 1) { ds.i++; pintaDis(); return; }
-  fin({ titulo: ds.ok === ds.qs.length ? '¡Disoluciones perfectas!' : '¡Disoluciones listas!', et0: ds.et0, festejo: ds.ok >= ds.qs.length - 1,
+  fin({ perfecto: ds.ok === ds.qs.length, titulo: ds.ok === ds.qs.length ? '¡Disoluciones perfectas!' : '¡Disoluciones listas!', et0: ds.et0, festejo: ds.ok >= ds.qs.length - 1,
     filas: [['Disoluciones a la primera', ds.ok + ' de ' + ds.qs.length], ['Puntos ganados', '+' + ds.xp + ' XP']] });
 };
 $('ds-exit').onclick = function () { go('home'); };

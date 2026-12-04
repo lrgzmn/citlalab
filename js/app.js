@@ -145,12 +145,12 @@ var VISTAS = {
   ob0: {}, home: { rt: 1, pills: 1, stage: 'l', name: 1, lvl: 1, say: 1, nav: 1 }, room: { rt: 1, pills: 1, stage: 'm', nav: 1 },
   custom: { rt: 1, pills: 1, stage: 'm', name: 1, nav: 1 }, prog: { rt: 1, pills: 1, stage: 's', nav: 1 }, set: {},
   quiz: { rt: 1, stage: 's' }, res: { rt: 1, stage: 'm' }, games: { rt: 1 }, cards: { rt: 1, stage: 's' }, atom: { rt: 1 }, boss: { rt: 1, stage: 's' },
-  lecturas: { rt: 1 }, fichas: { rt: 1 }, lect: { rt: 1 }, lluvia: { rt: 1 }, vasos: { rt: 1 }, sleep: { rt: 1, stage: 'l', say: 1 }
+  lecturas: { rt: 1 }, fichas: { rt: 1 }, lect: { rt: 1 }, vasos: { rt: 1 }, sleep: { rt: 1, stage: 'l', say: 1 }
 };
 var vistaActual = 'home';
 function go(v) {
   var c = VISTAS[v], ph = $('phone');
-  if (v !== 'lluvia') pararLluvia(); if (v !== 'vasos' && vs) vs.token++; if (v !== 'sleep') finDormir(); callar();
+  if (v !== 'vasos' && vs) vs.token++; if (v !== 'sleep') finDormir(); callar();
   vistaActual = v;
   ['rt', 'pills', 'stage', 'name', 'lvl', 'say', 'nav'].forEach(function (id) { $(id).hidden = !c[id]; });
   ph.setAttribute('data-size', c.stage || 'l'); ph.setAttribute('data-view', v);
@@ -472,17 +472,18 @@ $('q-next').onclick = function () {
     var s0 = cur(), h0 = fechaHoy();
     if (s0.ruta.d !== h0) { s0.ruta.d = h0; s0.ruta.veces++; bono = darXP(s0, PTS.ruta, true); quiz.xp += bono; guardar(); }
     var man = quiz.qs.filter(function (q) { return s0.due[q.id] && s0.due[q.id] <= fechaMas(h0, 1); }).length;
-    fin({ titulo: perfecto ? '¡Ruta de hoy perfecta!' : '¡Ruta de hoy completa!', festejo: perfecto,
+    fin({ perfecto: perfecto, titulo: perfecto ? '¡Ruta de hoy perfecta!' : '¡Ruta de hoy completa!', festejo: perfecto,
       filas: [['Aciertos', quiz.ok + ' de ' + quiz.qs.length], ['Puntos ganados', '+' + quiz.xp + ' XP' + (bono ? ' (incluye +' + bono + ' por completar la ruta)' : '')]].concat(man ? [['Para volver a ver mañana', man]] : [['Próxima ruta', 'mañana o cuando toque']]) });
     return;
   }
-  fin({ titulo: quiz.corrige ? (perfecto ? '¡Le enseñaste muy bien a ' + cur().name + '!' : quiz.ok ? cur().name + ' aprendió contigo' : cur().name + ' sigue con dudas. ¡Intenta otra vez!') : perfecto ? '¡Repaso perfecto!' : quiz.ok ? '¡Buen repaso!' : 'Hoy toca repasar otra vez', et0: quiz.et0, festejo: perfecto,
+  fin({ perfecto: perfecto, titulo: quiz.corrige ? (perfecto ? '¡Le enseñaste muy bien a ' + cur().name + '!' : quiz.ok ? cur().name + ' aprendió contigo' : cur().name + ' sigue con dudas. ¡Intenta otra vez!') : perfecto ? '¡Repaso perfecto!' : quiz.ok ? '¡Buen repaso!' : 'Hoy toca repasar otra vez', et0: quiz.et0, festejo: perfecto,
     filas: [[quiz.corrige ? 'Correcciones acertadas' : 'Aciertos', quiz.ok + ' de ' + quiz.qs.length], ['Puntos ganados', '+' + quiz.xp + ' XP']] });
 };
 $('q-exit').onclick = function () { go('home'); renderPet(); };
 $('a-feed').onclick = function () { iniciarRuta(); };
 
 /* ============ RESULTADOS ============ */
+var DESCANSO = { t: Date.now() };   /* el recordatorio de descanso es amable y aparece como máximo cada 25 minutos, solo al terminar una actividad */
 function fin(o) {
   var s = cur(), et1 = etapa(s), nuevos = sincronizar(s, ST.activa), antes = s.vis, tit0 = tituloDe(s), sel = sincronizarSellos(s, ST.activa), tit1 = tituloDe(s);
   actualizarTiempo(s); guardar();
@@ -500,6 +501,7 @@ function fin(o) {
     partes.push('<b>¡Ganaste el sello de la ' + esc(nsel) + '!</b> Ya dominas lo principal de esa ficha.');
     if (tit1.n !== tit0.n) partes.push('Nuevo título: <b>' + esc(tit1.n) + '</b>.');
   }
+  if (Date.now() - DESCANSO.t > 25 * 60000 && !document.hidden) { DESCANSO.t = Date.now(); partes.push('Llevas un buen rato repasando. Estira las piernas y toma agua: tu mascota también descansa mejor así.'); }
   if (partes.length) {
     u.hidden = false; u.innerHTML = partes.join('<br>');
     c.hidden = false;
@@ -509,6 +511,7 @@ function fin(o) {
   } else { u.hidden = true; c.hidden = true; }
   if (antes === 0 && et1 >= 1) { petKey = ''; $('pet').innerHTML = origenMk(MAT[ST.activa].creature, 1); petKey = 'egg|ceremonia'; renderEscena(); } else renderPet();
   renderTop(); go('res');
+  var pr = $('r-premio'); pr.hidden = !o.perfecto; if (o.perfecto) pr.onclick = function () { iniciarVasos(); };
   if (et1 > s.vis) { if (s.vis === 0) eclosion(); else evolucionar(); }
   else if (sel.length) { confeti(80); SFX.up(); }
   else if (o.festejo) { confeti(60); SFX.ok(); }
@@ -519,17 +522,13 @@ $('r-home').onclick = function () { go('home'); };
 function juegosDe(mat) {
   var r = [];
   if (preguntasDe(mat).filter(function (q) { return q.k === 'vf'; }).length >= 4) r.push({ tipo: 'cartas' });
-  if (preguntasDe(mat).filter(function (q) { return q.k === 'opcion' && !q.m && q.o.length >= 3; }).length >= 4) r.push({ tipo: 'lluvia' });
   if (preguntasDe(mat).filter(function (q) { return q.m; }).length >= 4) r.push({ tipo: 'corrige' });
   (REPASO.juegos[mat] || []).forEach(function (j) { if (JUEGOS[j.tipo]) r.push(j); });
-  r.push({ tipo: 'vasos' });
   return r;
 }
 var JUEGOS = {
   corrige: { titulo: 'Corrige a tu mascota', sub: 'Tu mascota se equivocó. Ayúdala a corregirse.', iniciar: function () { iniciarQuiz({ corrige: true }); },
     ico: '<svg viewBox="0 0 48 48"><path d="M6 8 H34 A4 4 0 0 1 38 12 V26 A4 4 0 0 1 34 30 H18 L10 38 V30 H10 A4 4 0 0 1 6 26 Z" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 18 L18 22 L26 14" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="38" r="7" fill="#ffd84d" stroke="#e6a400" stroke-width="2.5"/></svg>' },
-  lluvia: { titulo: 'Lluvia de respuestas', sub: 'Mueve a tu mascota para atrapar la respuesta correcta.', iniciar: function () { iniciarLluvia(); },
-    ico: '<svg viewBox="0 0 48 48"><circle cx="14" cy="12" r="7" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="2.5"/><circle cx="33" cy="20" r="7" fill="#e9f8f0" stroke="var(--ok)" stroke-width="2.5"/><circle cx="21" cy="30" r="4" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="2"/><path d="M8 44 Q24 36 40 44" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round"/></svg>' },
   vasos: { titulo: 'Dónde está la mascota', sub: 'Sigue los vasos y adivina dónde se escondió.', iniciar: function () { iniciarVasos(); },
     ico: '<svg viewBox="0 0 48 48"><path d="M8 40 L12 14 H26 L30 40 Z" fill="var(--brand)" /><path d="M22 40 L25 22 H37 L40 40 Z" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="2.5"/><circle cx="31" cy="12" r="5" fill="#ffd84d"/></svg>' },
   sleep: { titulo: 'Hora de dormir', sub: 'Apaga la luz y deja que tu mascota descanse.', iniciar: function () { iniciarDormir(); },
@@ -543,8 +542,8 @@ var NUEVOS_J = { plato: 1, neurona: 1, separar: 1, disolucion: 1, conv: 1, estad
 function renderGames() {
   var c = $('gcards'); c.innerHTML = '';
   juegosDe(ST.activa).forEach(function (j) {
-    var d = JUEGOS[j.tipo], b = el('button', 'gcard' + (NUEVOS_J[j.tipo] ? ' nuevo' : '')); b.innerHTML = '<span class="ico">' + d.ico + '</span><span><b>' + esc(j.titulo || d.titulo) + '</b><small>' + d.sub + '</small></span>';
-    b.onclick = function () { d.iniciar(j); }; c.appendChild(b);
+    var d = JUEGOS[j.tipo], b = el('button', 'gcard' + (NUEVOS_J[j.tipo] && !(ST.jug && ST.jug[j.tipo]) ? ' nuevo' : '')); b.innerHTML = '<span class="ico">' + d.ico + '</span><span><b>' + esc(j.titulo || d.titulo) + '</b><small>' + d.sub + '</small></span>';
+    b.onclick = function () { if (!ST.jug) ST.jug = {}; if (!ST.jug[j.tipo]) { ST.jug[j.tipo] = 1; guardar(); } d.iniciar(j); }; c.appendChild(b);
   });
 }
 $('a-play').onclick = function () { go('games'); };
@@ -634,7 +633,7 @@ function responderCarta(valor) {
 }
 function sigCarta() {
   $('c-fb').hidden = true; $('c-ok').hidden = true; cg.lock = false; cg.i++;
-  if (cg.i >= cg.qs.length) { fin({ titulo: cg.ok === cg.qs.length ? '¡Todas bien!' : '¡Buena partida!', et0: cg.et0, festejo: cg.ok >= 6, filas: [['Aciertos', cg.ok + ' de ' + cg.qs.length], ['Mejor racha', cg.best], ['Puntos ganados', '+' + cg.xp + ' XP']] }); return; }
+  if (cg.i >= cg.qs.length) { fin({ perfecto: cg.ok === cg.qs.length, titulo: cg.ok === cg.qs.length ? '¡Todas bien!' : '¡Buena partida!', et0: cg.et0, festejo: cg.ok >= 6, filas: [['Aciertos', cg.ok + ' de ' + cg.qs.length], ['Mejor racha', cg.best], ['Puntos ganados', '+' + cg.xp + ' XP']] }); return; }
   dibujaDeck(); infoCartas();
 }
 $('c-ok').onclick = sigCarta;
@@ -648,7 +647,7 @@ document.addEventListener('keydown', function (e) {
 /* ---- Armar el átomo (mismo molde sirve después para célula o ecuaciones) ---- */
 var at = null, ELEMS = [];
 function iniciarAtomo(j) {
-  ELEMS = mezclar(j.elementos).slice(0, 5); at = { i: 0, p: 0, n: 0, e: 0, ok: 0, xp: 0, et0: etapa(cur()) }; go('atom'); pintaAtomo();
+  ELEMS = mezclar(j.elementos).slice(0, 5); at = { i: 0, p: 0, n: 0, e: 0, ok: 0, err: 0, xp: 0, et0: etapa(cur()) }; go('atom'); pintaAtomo();
 }
 function pintaAtomo() {
   var e = ELEMS[at.i];
@@ -689,16 +688,16 @@ function dibujaAtomo() {
 }
 $('at-check').onclick = function () {
   var e = ELEMS[at.i], fb = $('at-fb');
-  if (at.p !== e.Z) { fb.className = 'atfb'; fb.textContent = 'Los protones son el número atómico: ' + e.Z + '. Revisa cuántos pusiste.'; SFX.no(); vibra(30); return; }
-  if (at.n !== e.A - e.Z) { fb.className = 'atfb'; fb.textContent = 'Neutrones = masa atómica − protones. ¿Cuánto es ' + e.A + ' − ' + e.Z + '?'; SFX.no(); vibra(30); return; }
-  if (at.e !== e.Z) { fb.className = 'atfb'; fb.textContent = 'Un átomo neutro tiene tantos electrones como protones.'; SFX.no(); vibra(30); return; }
+  if (at.p !== e.Z) { fb.className = 'atfb'; fb.textContent = 'Los protones son el número atómico: ' + e.Z + '. Revisa cuántos pusiste.'; at.err++; SFX.no(); vibra(30); return; }
+  if (at.n !== e.A - e.Z) { fb.className = 'atfb'; fb.textContent = 'Neutrones = masa atómica − protones. ¿Cuánto es ' + e.A + ' − ' + e.Z + '?'; at.err++; SFX.no(); vibra(30); return; }
+  if (at.e !== e.Z) { fb.className = 'atfb'; fb.textContent = 'Un átomo neutro tiene tantos electrones como protones.'; at.err++; SFX.no(); vibra(30); return; }
   fb.className = 'atfb good'; fb.textContent = '¡Perfecto! ' + e.n + ' tiene ' + e.Z + ' protones, ' + (e.A - e.Z) + ' neutrones y ' + e.Z + ' electrones.'; SFX.ok(); vibra(25); confeti(28);
   at.ok++; var s = cur(); marcarDia(); actualizarTiempo(s); var ka = 'atomo|' + e.n; if (s.ult[ka] !== fechaHoy()) { s.ult[ka] = fechaHoy(); at.xp += darXP(s, PTS.atomo); } s.feli = Math.min(100, s.feli + 5); guardar(); renderPet();
   $('at-check').hidden = true; $('at-next').hidden = false; $('at-next').textContent = at.i === ELEMS.length - 1 ? 'Ver resultado' : 'Siguiente átomo';
 };
 $('at-next').onclick = function () {
   if (at.i < ELEMS.length - 1) { at.i++; at.p = 0; at.n = 0; at.e = 0; pintaAtomo(); }
-  else fin({ titulo: '¡Átomos armados!', et0: at.et0, festejo: true, filas: [['Átomos correctos', at.ok + ' de ' + ELEMS.length], ['Puntos ganados', '+' + at.xp + ' XP']] });
+  else fin({ perfecto: at.err === 0, titulo: '¡Átomos armados!', et0: at.et0, festejo: true, filas: [['Átomos correctos', at.ok + ' de ' + ELEMS.length], ['Puntos ganados', '+' + at.xp + ' XP']] });
 };
 $('at-exit').onclick = function () { go('home'); };
 
@@ -709,77 +708,11 @@ function miniPet(px) {
   return '<svg viewBox="22 36 156 156" width="' + px + '" height="' + px + '" style="--bc:' + $('pet').style.getPropertyValue('--bc') + '" aria-hidden="true">' + m + '</svg>';
 }
 
-/* ============ LLUVIA DE RESPUESTAS ============ */
-var ll = null;
-function pararLluvia() { if (ll && ll.raf) { cancelAnimationFrame(ll.raf); ll.raf = 0; } }
-function iniciarLluvia() {
-  var s = cur(), pool = preguntasDe(ST.activa).filter(function (q) { return q.k === 'opcion' && !q.m && q.o.length >= 3; });
-  ll = { qs: elegir(pool, s, 6), i: 0, ok: 0, xp: 0, et0: etapa(s), raf: 0 };
-  go('lluvia'); preparaLluvia();
-}
-function preparaLluvia() {
-  pararLluvia();
-  var q = ll.qs[ll.i], s = cur(), area = $('ll-area'), w = cuartoCol(paredDe(s.pared));
-  area.innerHTML = ''; area.style.background = 'linear-gradient(180deg,' + w.a + ',' + w.b + ')';
-  $('ll-cnt').textContent = (ll.i + 1) + '/' + ll.qs.length; $('ll-pr').style.width = (ll.i / ll.qs.length * 100) + '%';
-  $('ll-tag').textContent = temaNombre(q.tema); $('ll-q').textContent = q.q; $('ll-hint').textContent = ST.cfg.lento ? 'Toca la burbuja con la respuesta correcta. Se mueven despacio.' : 'Arrastra a tu mascota (o toca una burbuja) para atrapar la respuesta correcta.';
-  $('ll-voz').hidden = !hayVozEs(); if (ST.cfg.voz && hayVozEs()) setTimeout(function () { if (vistaActual === 'lluvia' && ll && ll.qs[ll.i] === q && !ll.hecho) $('ll-voz').click(); }, 400); $('ll-voz').onclick = function () { hablar([q.q].concat(ll.b.map(function (o, i) { return 'Opción ' + (i + 1) + ': ' + o.t; }))); }; $('ll-fb').hidden = true; $('ll-next').hidden = true;
-  var W = area.clientWidth, H = area.clientHeight, bw = Math.floor(W * .42);   /* burbujas más angostas: entre las dos columnas queda un carril libre donde la mascota espera sin chocar */
-  ll.W = W; ll.H = H; ll.hecho = false; ll.fallo = false;
-  var pet = el('div', 'llpet'); pet.innerHTML = miniPet(92); area.appendChild(pet);
-  ll.pet = pet; ll.px = (W - 92) / 2; ll.tx = ll.px;
-  ll.b = mezclar(q.o).map(function (t, k) {
-    var b = el('button', 'bub', t); b.style.width = bw + 'px';
-    var o = { el: b, t: t, ok: t === q.o[0], x: k % 2 ? W - bw - 6 : 6, y: -50, w: bw, gone: false, fast: false };
-    b.onclick = function () { if (ll.hecho || o.gone) return; if (ST.cfg.lento) { atrapa(o); return; } ll.tx = Math.max(0, Math.min(W - 92, o.x + bw / 2 - 46)); o.fast = true; };
-    area.appendChild(b); o.h = b.offsetHeight || 52; return o;
-  });
-  /* separación vertical entre respuestas: mayor que la zona de captura (alto de la burbuja + mascota) para que solo una pase frente a la mascota a la vez */
-  var maxH = Math.max.apply(null, ll.b.map(function (o) { return o.h; })), SEP = Math.max(150, maxH + 90);
-  ll.b.forEach(function (o, k) { o.y = -o.h - 10 - k * SEP; });
-  ll.cycle = H + ll.b.length * SEP + 40;
-  function mueve(e) { if (ll.hecho) return; var r = area.getBoundingClientRect(); ll.tx = Math.max(0, Math.min(W - 92, e.clientX - r.left - 46)); }
-  area.onpointerdown = function (e) { if (e.target.closest('.bub')) return; ll.drag = true; mueve(e); };
-  area.onpointermove = function (e) { if (ll.drag) mueve(e); };
-  area.onpointerup = area.onpointercancel = function () { ll.drag = false; };
-  var last = 0;
-  function tick(t) {
-    var dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
-    ll.px += (ll.tx - ll.px) * Math.min(1, dt * 9); pet.style.transform = 'translateX(' + ll.px.toFixed(1) + 'px)';
-    ll.b.forEach(function (o) {
-      if (o.gone) return;
-      if (!ll.hecho) { o.y += (o.fast ? 100 : 30) * (ST.cfg.lento ? .45 : 1) * dt; if (o.y > H) { o.y -= ll.cycle; o.fast = false; } }
-      o.el.style.transform = 'translate(' + o.x + 'px,' + o.y.toFixed(1) + 'px)';
-      if (!ll.hecho && o.y + o.h > H - 84 && o.y < H - 8 && Math.abs(o.x + o.w / 2 - (ll.px + 46)) < o.w / 2 + 6) atrapa(o);
-    });
-    ll.raf = requestAnimationFrame(tick);
-  }
-  ll.raf = requestAnimationFrame(tick);
-}
-function atrapa(o) {
-  var q = ll.qs[ll.i];
-  if (!o.ok) { o.gone = true; o.el.classList.add('bad'); SFX.no(); vibra(30); ll.fallo = true; setTimeout(function () { o.el.remove(); }, 650); return; }
-  ll.hecho = true; var bien = !ll.fallo, g = bien ? PTS.lluvia : 0;
-  o.el.classList.add('ok'); ll.b.forEach(function (x) { if (x !== o) x.el.classList.add('off'); });
-  o.el.style.transition = 'transform .45s ease'; o.x = (ll.W - o.w) / 2; o.y = ll.H * .3;   /* la respuesta correcta sube al centro para leerla completa */
-  var got = registrar(q, bien, g); feedback($('ll-fb'), q, bien);
-  if (bien) { ll.ok++; ll.xp += got; SFX.ok(); vibra(25); confeti(18); flotar(got ? '+' + got + ' XP' : '¡Bien!'); renderPet(); } else SFX.pop();
-  var n = $('ll-next'); n.hidden = false; n.textContent = ll.i === ll.qs.length - 1 ? 'Ver resultado' : 'Siguiente'; n.scrollIntoView({ block: 'nearest' });
-}
-$('ll-next').onclick = function () {
-  if (ll.i < ll.qs.length - 1) { ll.i++; preparaLluvia(); return; }
-  pararLluvia(); fin({ titulo: ll.ok === ll.qs.length ? '¡Lluvia perfecta!' : '¡Buena lluvia!', et0: ll.et0, festejo: ll.ok >= 5, filas: [['Atrapadas a la primera', ll.ok + ' de ' + ll.qs.length], ['Puntos ganados', '+' + ll.xp + ' XP']] });
-};
-$('ll-exit').onclick = function () { go('home'); };
-document.addEventListener('keydown', function (e) {
-  if (vistaActual !== 'lluvia' || !ll || ll.hecho) return;
-  if (e.key === 'ArrowLeft') ll.tx = Math.max(0, ll.tx - 70); if (e.key === 'ArrowRight') ll.tx = Math.min(ll.W - 92, ll.tx + 70);
-});
-
-/* ============ DÓNDE ESTÁ LA MASCOTA ============ */
+/* ============ PREMIO: DÓNDE ESTÁ LA MASCOTA ============
+   Ya no está en la lista de juegos: aparece como premio en la pantalla de resultados cuando una ronda de preguntas sale perfecta. */
 var vs = null;
 var CUP_SVG = '<svg viewBox="0 0 100 120" aria-hidden="true"><path d="M14 112 L26 12 H74 L86 112 Z" fill="var(--brand)"/><path d="M14 112 L26 12 H74 L86 112 Z" fill="url(#cupSh)"/><rect x="20" y="4" width="60" height="14" rx="7" fill="var(--brand-d)"/><path d="M34 30 L30 96" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".35"/></svg>';
-function iniciarVasos() { vs = { r: 0, total: 5, ok: 0, token: 0, et0: etapa(cur()) }; go('vasos'); rondaVasos(); }
+function iniciarVasos() { vs = { r: 0, total: 3, ok: 0, token: 0, et0: etapa(cur()) }; go('vasos'); rondaVasos(); }
 function rondaVasos() {
   var tok = ++vs.token, area = $('vs-area'); area.innerHTML = '';
   $('vs-cnt').textContent = (vs.r + 1) + '/' + vs.total; $('vs-pr').style.width = (vs.r / vs.total * 100) + '%';
@@ -818,7 +751,7 @@ function elige(i) {
   setTimeout(function () {
     if (!vs || vs.token !== tok || vistaActual !== 'vasos') return;
     vs.r++;
-    if (vs.r >= vs.total) fin({ titulo: vs.ok >= 4 ? '¡Qué ojo tienes!' : '¡Buena partida!', et0: vs.et0, festejo: vs.ok >= 4, filas: [['Aciertos', vs.ok + ' de ' + vs.total], ['Felicidad', vs.ok ? 'Tu mascota se divirtió' : 'Intenta otra vez']] });
+    if (vs.r >= vs.total) fin({ titulo: vs.ok >= 2 ? '¡Qué ojo tienes!' : '¡Buen premio!', et0: vs.et0, festejo: vs.ok >= 2, filas: [['Aciertos', vs.ok + ' de ' + vs.total], ['Felicidad', vs.ok ? 'Tu mascota se divirtió' : 'Intenta otra vez']] });
     else rondaVasos();
   }, 1700);
 }
@@ -1119,25 +1052,31 @@ $('pf-nuevo').onclick = function () { guardar(); crearPerfil(); petKey = ''; apl
 function renderSet() {
   renderPerfiles();
   $('al-nombre').value = ST.alumno || ''; $('rs').hidden = true; $('rs-msg').textContent = '';
-  [['t-snd', 'snd'], ['t-vib', 'vib'], ['t-mov', 'mov'], ['t-big', 'grande'], ['t-conf', 'conf'], ['t-contraste', 'contraste'], ['t-voz', 'voz'], ['t-lento', 'lento'], ['t-elegir', 'elegir'], ['t-dib', 'dib']].forEach(function (p) { $(p[0]).setAttribute('aria-checked', ST.cfg[p[1]] ? 'true' : 'false'); });
+  [['t-snd', 'snd'], ['t-mus', 'mus'], ['t-vib', 'vib'], ['t-mov', 'mov'], ['t-big', 'grande'], ['t-conf', 'conf'], ['t-contraste', 'contraste'], ['t-voz', 'voz'], ['t-lento', 'lento'], ['t-elegir', 'elegir'], ['t-dib', 'dib']].forEach(function (p) { $(p[0]).setAttribute('aria-checked', ST.cfg[p[1]] ? 'true' : 'false'); });
   [['f-normal', 'normal'], ['f-facil', 'facil'], ['f-dis', 'dislexia']].forEach(function (p) { $(p[0]).setAttribute('aria-checked', ST.cfg.fuente === p[1] ? 'true' : 'false'); });
   [['th-auto', 'auto'], ['th-neutro', 'neutro'], ['th-claro', 'claro'], ['th-noche', 'noche']].forEach(function (p) { $(p[0]).setAttribute('aria-checked', ST.cfg.tema === p[1] ? 'true' : 'false'); });
   hintTema();
+  var rm = $('r-musv'); if (rm) { rm.value = typeof ST.cfg.musv === 'number' ? ST.cfg.musv : 50; $('musv-n').textContent = rm.value + ' %'; }
   var vz = hayVozEs(); $('t-voz').disabled = !vz; $('voz-nota').hidden = vz;
   $('set-aviso').hidden = guardadoOK; $('bk-msg').textContent = ''; $('bk-conf').hidden = true; if (window.ultimoRespaldo) window.ultimoRespaldo(); $('bk-borrar').textContent = 'Borrar mi progreso'; $('bk-borrar').dataset.seguro = '';
 }
+function mideNav() { var n = document.querySelector('.nav'); if (n && n.offsetHeight > 0) document.documentElement.style.setProperty('--navh', n.offsetHeight + 'px'); }
+window.addEventListener('resize', mideNav); window.addEventListener('orientationchange', mideNav);
+try { if (window.ResizeObserver && document.querySelector('.nav')) new ResizeObserver(mideNav).observe(document.querySelector('.nav')); } catch (e) {}
 function aplicarCfg() {
   var h = document.documentElement.classList;
   h.toggle('grande', !!ST.cfg.grande); h.toggle('contraste', !!ST.cfg.contraste);
   h.toggle('f-facil', ST.cfg.fuente === 'facil'); h.toggle('f-dis', ST.cfg.fuente === 'dislexia');
   aplicarModo(); hintTema();
   $('phone').classList.toggle('noanim', !!ST.cfg.mov);
+  if (window.muteIcono) muteIcono();
+  mideNav(); setTimeout(mideNav, 300);
 }
 function tog(id, key) {
-  $(id).onclick = function () { ST.cfg[key] = !ST.cfg[key]; this.setAttribute('aria-checked', ST.cfg[key] ? 'true' : 'false'); aplicarCfg(); guardar(); if (key === 'snd' || key === 'vib') { SFX.ok(); if (key === 'vib') vibra(30); } if (key === 'voz' && ST.cfg.voz) hablar(['Ahora leeré las preguntas en voz alta.']); };
+  $(id).onclick = function () { ST.cfg[key] = !ST.cfg[key]; this.setAttribute('aria-checked', ST.cfg[key] ? 'true' : 'false'); aplicarCfg(); guardar(); if (key === 'snd' || key === 'mus') { if (window.muteIcono) muteIcono(); if (window.musicaSync) musicaSync(); } if (key === 'snd' || key === 'vib') { SFX.ok(); if (key === 'vib') vibra(30); } if (key === 'voz' && ST.cfg.voz) hablar(['Ahora leeré las preguntas en voz alta.']); };
 }
 function iniciaAjustes() {
-  tog('t-snd', 'snd'); tog('t-vib', 'vib'); tog('t-mov', 'mov'); tog('t-big', 'grande'); tog('t-conf', 'conf');
+  tog('t-snd', 'snd'); tog('t-mus', 'mus'); tog('t-vib', 'vib'); tog('t-mov', 'mov'); tog('t-big', 'grande'); tog('t-conf', 'conf');
   tog('t-contraste', 'contraste'); tog('t-voz', 'voz'); tog('t-lento', 'lento'); tog('t-elegir', 'elegir'); tog('t-dib', 'dib');
   [['f-normal', 'normal'], ['f-facil', 'facil'], ['f-dis', 'dislexia']].forEach(function (p) {
     $(p[0]).onclick = function () { ST.cfg.fuente = p[1]; aplicarCfg(); guardar(); renderSet(); };
@@ -1290,7 +1229,6 @@ var ICO_CRED = {
   codigo: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="4" fill="#4a67ee"/><path d="M12 12l-4 4 4 4M20 12l4 4-4 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 11l-3 10" stroke="#ffd54a" stroke-width="2" stroke-linecap="round"/></svg>',
   estrella: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l3.6 7.6 8.2 1-6 5.7 1.6 8.2L16 22.4 8.6 26.5l1.6-8.2-6-5.7 8.2-1z" fill="#ffb830" stroke="#d68a00" stroke-width="1.5" stroke-linejoin="round"/></svg>'
 };
-function unir(l) { return l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1]; }
 function pintarCreditos() {
   var C = window.CREDITOS || {}, eq = (C.equipo || []).filter(function (p) { return p && p.nombre; });
   var btn = $('creditos'), q = $('quien-t'), vr = $('ver-app'); if (vr && typeof APP_VERSION !== 'undefined') vr.textContent = 'Citlalab · versión ' + APP_VERSION;

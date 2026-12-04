@@ -20,8 +20,15 @@ function silencioWav() {
   for (var i = 0; i < n; i++) b[44 + i] = 128;
   return new Blob([b], { type: 'audio/wav' });
 }
+/* Si sonidos y música están apagados, la app no toca el audio del teléfono: así la persona puede escuchar su propia música sin que se interrumpa.
+   Con solo sonidos (sin música) se usa la categoría "ambient", que se mezcla con lo que ya suena; con música propia de la app, "playback". */
+function audioApagado() { return !!(typeof ST !== 'undefined' && ST && ST.cfg && !ST.cfg.snd && !ST.cfg.mus); }
+function silenciarSesion() {
+  if (audioApagado()) { pausaSilencio(); try { if (navigator.audioSession) navigator.audioSession.type = 'auto'; } catch (e) {} }
+}
 function desbloquear() {
-  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  if (audioApagado()) return;
+  try { if (navigator.audioSession) navigator.audioSession.type = (ST && ST.cfg && ST.cfg.mus) ? 'playback' : 'ambient'; } catch (e) {}
   var a = ac();
   if (a) { try { var bf = a.createBuffer(1, 1, 22050), so = a.createBufferSource(); so.buffer = bf; so.connect(a.destination); so.start(0); } catch (e) {} }
   if (!navigator.audioSession && /iP(hone|ad|od)/.test(navigator.userAgent)) {

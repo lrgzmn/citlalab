@@ -27,6 +27,7 @@
     <button class="brand" id="brand" type="button" aria-label="Citlalab, ir al inicio"><img src="icons/icon-192.png" alt="" width="30" height="30">Citlalab</button>
     <div class="rt" id="rt">
       <span class="chip" id="c-racha"></span><span class="chip b" id="c-dom"></span>
+      <button class="gear" id="b-mute" type="button" aria-label="Silenciar sonidos y música" aria-pressed="false"></button>
       <button class="gear" id="b-set" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
   </header>
@@ -54,10 +55,11 @@
     <p class="p">Tienes tres mascotas, una por materia: un átomo, una célula madre y un matraz con un cristal. Son personajes de juego. Repasa para que se transformen, crezcan y llenen su cuarto de cosas nuevas.</p>
     <div class="obeggs" id="ob-eggs"></div>
     <p class="obsay" id="ob-say" role="status" aria-live="polite" hidden></p>
-    <div class="seglbl">Elige tu personaje para empezar</div>
+    <div class="seglbl">Elige la versión de tus mascotas: niña o niño</div>
     <div class="seg" role="radiogroup" aria-label="Personaje" id="seg0"></div>
     <button class="cta" id="ob-go" disabled>Empezar</button>
     <p class="safe">Sin cuentas, sin anuncios, sin compras y sin internet. Tu avance se guarda solo en este dispositivo.</p>
+    <p class="safe">Tiene música suave y sonidos. Si prefieres escuchar tu propia música, quítalos con la bocina de arriba.</p>
   </section>
 
   <!-- Inicio -->
@@ -187,9 +189,9 @@
     <button class="cta" id="dar-next" hidden>Siguiente</button>
   </section>
 
-  <!-- Carrera de mascotas -->
-  <section class="view" id="v-carrera" aria-label="Carrera de mascotas">
-    <div class="qhead"><button class="link" id="ca-exit" style="margin:0;min-height:36px;font-size:.85rem">Salir</button><span class="pr"><i id="ca-pr"></i></span><span class="cnt" id="ca-cnt"></span></div>
+  <!-- Gran premio de mascotas -->
+  <section class="view" id="v-carrera" aria-label="Gran premio de mascotas">
+    <div class="qhead"><button class="link" id="ca-exit" style="margin:0;min-height:36px;font-size:.85rem">Salir</button><span class="pr"><i id="ca-pr"></i></span><span class="cnt" id="ca-cnt"></span><button class="link" id="ca-vista" type="button" style="margin:0;min-height:36px;font-size:.8rem;font-weight:800"></button></div>
     <div class="cartrack" id="ca-pista" aria-hidden="true"></div>
     <p class="carpos" id="ca-pos" role="status" aria-live="polite"></p>
     <div class="qtag" id="ca-tag"></div>
@@ -253,18 +255,6 @@
     <button class="cta sec" id="ds-hint" type="button">Ver la fórmula</button>
     <button class="cta" id="ds-check">Comprobar</button>
     <button class="cta" id="ds-next" hidden>Siguiente</button>
-  </section>
-
-  <!-- Lluvia de respuestas -->
-  <section class="view" id="v-lluvia" aria-label="Lluvia de respuestas">
-    <div class="qhead"><button class="link" id="ll-exit" style="margin:0;min-height:36px;font-size:.85rem">Salir</button><span class="pr"><i id="ll-pr"></i></span><span class="cnt" id="ll-cnt"></span></div>
-    <div class="qtag" id="ll-tag"></div>
-    <div class="qtext" id="ll-q" style="font-size:1.1rem"></div>
-    <div class="llarea" id="ll-area"></div>
-    <button class="esc-btn" id="ll-voz" type="button" hidden>Escuchar la pregunta</button>
-    <p class="swipehint" id="ll-hint">Arrastra a tu mascota (o toca una burbuja) para atrapar la respuesta correcta.</p>
-    <div class="fb" id="ll-fb" hidden role="status"></div>
-    <button class="cta" id="ll-next" hidden>Siguiente</button>
   </section>
 
   <!-- Dónde está la mascota -->
@@ -338,6 +328,9 @@
     <section class="setc">
       <div class="setc-h"><span class="setc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><span><b>Sonido y movimiento</b><small>Cómo se oye y se mueve la app</small></span></div>
       <div class="row2"><span>Sonidos<small>Efectos suaves al acertar y al comer</small></span><button class="tog" id="t-snd" role="switch" aria-checked="false" aria-label="Sonidos"></button></div>
+      <div class="row2"><span>Música tranquila<small>Suena de fondo mientras usas la app</small></span><button class="tog" id="t-mus" role="switch" aria-checked="false" aria-label="Música tranquila"></button></div>
+      <div class="row2 rng"><label for="r-musv">Volumen de la música</label><input type="range" id="r-musv" min="0" max="100" step="10" value="50" aria-describedby="musv-n"><output id="musv-n">50 %</output></div>
+      <p class="p" style="text-align:left;margin:2px 16px 6px;font-size:.82rem">¿Prefieres escuchar tu propia música? Apaga aquí los sonidos y la música, o usa el botón de la bocina de arriba. Mientras estén apagados, la app no usa el audio del teléfono.</p>
       <p class="aviso" id="ios-snd" hidden>En iPhone o iPad: si no oyes nada, sube el volumen y revisa que el interruptor lateral no esté en silencio. Toca la pantalla una vez y vuelve a intentarlo.</p>
       <div class="row2"><span>Vibración<small>Solo en celulares que la tengan</small></span><button class="tog" id="t-vib" role="switch" aria-checked="false" aria-label="Vibración"></button></div>
       <div class="row2"><span>Menos movimiento<small>Quita animaciones y confeti</small></span><button class="tog" id="t-mov" role="switch" aria-checked="false" aria-label="Menos movimiento"></button></div>
@@ -345,7 +338,7 @@
     <section class="setc">
       <div class="setc-h"><span class="setc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><span><b>Cuando repaso</b><small>Cómo quieres que sean las preguntas</small></span></div>
       <div class="row2"><span>Preguntar cuánta seguridad tengo<small>Antes de ver si acertaste: lo sé, dudo o adiviné</small></span><button class="tog" id="t-conf" role="switch" aria-checked="false" aria-label="Preguntar cuánta seguridad tengo"></button></div>
-      <div class="row2"><span>Juegos tranquilos<small>Lluvia y vasos van más lento y se juegan tocando</small></span><button class="tog" id="t-lento" role="switch" aria-checked="false" aria-label="Juegos tranquilos"></button></div>
+      <div class="row2"><span>Juegos tranquilos<small>El premio de los vasos va más lento y la voz habla más despacio</small></span><button class="tog" id="t-lento" role="switch" aria-checked="false" aria-label="Juegos tranquilos"></button></div>
       <div class="row2"><span>Elegir en vez de escribir<small>En "Explícalo con tus palabras" eliges ideas en lugar de teclear</small></span><button class="tog" id="t-elegir" role="switch" aria-checked="false" aria-label="Elegir en vez de escribir"></button></div>
       <div class="row2"><span>Dibujos en las preguntas<small>Pequeñas ilustraciones que ayudan a entender</small></span><button class="tog" id="t-dib" role="switch" aria-checked="false" aria-label="Dibujos en las preguntas"></button></div>
     </section>
@@ -391,6 +384,13 @@
       <button class="cta sec" id="rs-copiar">Copiar mi reporte</button>
       <textarea id="rs" rows="7" readonly aria-label="Reporte para mi familia" hidden></textarea>
       <p class="hint" id="rs-msg" role="status"></p>
+    </section>
+    <section class="setc">
+      <div class="setc-h"><span class="setc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span><b>Para familias y docentes</b><small>Qué es Citlalab y cómo cuida a quien la usa</small></span></div>
+      <details class="otra"><summary>Privacidad</summary><p class="p" style="text-align:left;margin:4px 0 6px">Citlalab no pide cuenta, correo ni datos personales. Todo el avance se guarda solo en este dispositivo. No tiene anuncios ni compras. No usa cámara, micrófono ni ubicación. El Laboratorio de bolsillo lee el movimiento del celular solo si la persona lo permite, y no lo guarda. Los sonidos y la música se generan en el propio teléfono.</p></details>
+      <details class="otra"><summary>Contenido y convivencia</summary><p class="p" style="text-align:left;margin:4px 0 6px">Las preguntas siguen las fichas del libro de clase. Los errores se guardan en el Museo de errores como ideas que se pueden superar: nadie se queda sin puntos por equivocarse. No hay chat, ni clasificaciones públicas, ni contacto con desconocidos. El Banco del grupo y el Duelo funcionan con códigos que se copian entre compañeros.</p></details>
+      <details class="otra"><summary>Tiempo de uso</summary><p class="p" style="text-align:left;margin:4px 0 6px">Cada pregunta da puntos una vez al día y cada mascota tiene un tope diario de energía, así que la app invita a repasar un rato, no a pasar horas. Después de un rato largo, al terminar una actividad, aparece un recordatorio amable de descansar.</p></details>
+      <details class="otra"><summary>Para docentes</summary><p class="p" style="text-align:left;margin:4px 0 6px">Para conocer el avance de un estudiante, pide su reporte (Ajustes, "Reporte para mi familia"): resume lo repasado sin enviar nada por internet. Las fichas y lecturas se agregan en la carpeta data del proyecto; la guía está en el README.</p></details>
     </section>
     <section class="setc">
       <div class="setc-h"><span class="setc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1 .9-1 1.700M12 17h.01"/></svg></span><span><b>Ayuda</b><small>Si quieres recordar cómo funciona</small></span></div>
@@ -553,6 +553,7 @@
     <div class="unl" id="r-unl" hidden></div>
     <button class="cta" id="r-custom" hidden>Estrenar lo nuevo</button>
     <button class="cta sec" id="r-museo" type="button" hidden>Ver mi Museo de errores</button>
+    <button class="cta premio" id="r-premio" hidden>Premio: ¿Dónde está la mascota?</button>
     <button class="cta sec" id="r-home">Volver al inicio</button>
   </section>
 
@@ -586,6 +587,7 @@
 <script src="js/duelo.js"></script>
 <script src="js/carrera.js"></script>
 <script src="js/sensores.js"></script>
+<script src="js/musica.js"></script>
 <script src="js/cielo.js"></script>
 <script src="js/grupo.js"></script>
 <script src="js/recorrido.js"></script>

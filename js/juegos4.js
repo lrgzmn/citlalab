@@ -95,7 +95,7 @@ function darResuelve(q, primera) {
 $('dar-next').onclick = function () {
   if (dar.i < dar.qs.length - 1) { dar.i++; pintaDar(); return; }
   var perf = dar.ok === dar.qs.length;
-  fin({ titulo: perf ? '¡Mascota feliz y llena!' : '¡Buena comida!', et0: dar.et0, festejo: perf, filas: [['A la primera', dar.ok + ' de ' + dar.qs.length], ['Puntos ganados', '+' + dar.xp + ' XP']] });
+  fin({ perfecto: perf, titulo: perf ? '¡Mascota feliz y llena!' : '¡Buena comida!', et0: dar.et0, festejo: perf, filas: [['A la primera', dar.ok + ' de ' + dar.qs.length], ['Puntos ganados', '+' + dar.xp + ' XP']] });
 };
 $('dar-exit').onclick = function () { go('home'); renderPet(); };
 JUEGOS.dar = { titulo: 'Alimenta a tu mascota', sub: 'Arrastra la respuesta correcta hasta su boca.', iniciar: function () { iniciarDar(); },
