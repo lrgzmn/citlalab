@@ -12,7 +12,7 @@ function renderEscena() {
   var s = cur(), w = s.amb === 'obs' ? { a: '#0d1233', b: '#3a3c86' } : cuartoCol(paredDe(s.pared));
   $('stage').style.background = 'linear-gradient(180deg,' + w.a + ',' + w.b + ')';
   $('roomG').innerHTML = roomMk(s);
-  var tg = $('teleG'), on = typeof OBS_TELE !== 'undefined' && OBS_TELE; tg.style.display = on ? '' : 'none'; tg.tabIndex = on ? 0 : -1;
+  var tg = $('teleG'), on = s.amb === 'obs'; tg.style.display = on ? '' : 'none'; tg.tabIndex = on ? 0 : -1;
 }
 function irCieloTele() { var ph = document.querySelector('.phone'); if (ph && ph.getAttribute('data-view') !== 'home') return; try { SFX.up(); } catch (e) {} go('cielo'); }
 $('teleG').addEventListener('click', irCieloTele);
@@ -586,7 +586,7 @@ $('g-back').onclick = function () { go('home'); };
 var cg = null;
 function iniciarCartas() {
   var s = cur(), pool = preguntasDe(ST.activa).filter(function (q) { return q.k === 'vf'; });
-  cg = { qs: elegir(pool, s, 8), i: 0, xp: 0, ok: 0, combo: 0, best: 0, lock: false, et0: etapa(s) };
+  cg = { qs: elegir(pool, s, 6), i: 0, xp: 0, ok: 0, combo: 0, best: 0, lock: false, et0: etapa(s) };
   go('cards'); renderPet(); dibujaDeck(); infoCartas();
 }
 function infoCartas() {
@@ -640,7 +640,7 @@ function responderCarta(valor) {
 }
 function sigCarta() {
   $('c-fb').hidden = true; $('c-ok').hidden = true; cg.lock = false; cg.i++;
-  if (cg.i >= cg.qs.length) { fin({ perfecto: cg.ok === cg.qs.length, titulo: cg.ok === cg.qs.length ? '¡Todas bien!' : '¡Buena partida!', et0: cg.et0, festejo: cg.ok >= 6, filas: [['Aciertos', cg.ok + ' de ' + cg.qs.length], ['Mejor racha', cg.best], ['Puntos ganados', '+' + cg.xp + ' XP']] }); return; }
+  if (cg.i >= cg.qs.length) { fin({ perfecto: cg.ok === cg.qs.length, titulo: cg.ok === cg.qs.length ? '¡Todas bien!' : '¡Buena partida!', et0: cg.et0, festejo: cg.ok >= 5, filas: [['Aciertos', cg.ok + ' de ' + cg.qs.length], ['Mejor racha', cg.best], ['Puntos ganados', '+' + cg.xp + ' XP']] }); return; }
   dibujaDeck(); infoCartas();
 }
 $('c-ok').onclick = sigCarta;
@@ -972,7 +972,7 @@ function dibujaGrid() {
 /* Ambiente: dos opciones por materia, la habitación de siempre o el observatorio con las estrellas de la materia. */
 function dibujaAmbiente(g, s) {
   var w = el('div', 'amb'); w.style.gridColumn = '1/-1';
-  [['hab', 'Habitación', 'El cuarto de siempre, con su zócalo de azulejo y bordado.'], ['obs', 'Observatorio', 'Estación nocturna: tus estrellas se encienden al repasar.']].forEach(function (o) {
+  [['hab', 'Habitación', 'El cuarto de siempre, con su zócalo de azulejo y bordado.'], ['obs', 'Observatorio', 'Estación nocturna: tus estrellas se encienden al repasar. Toca el cielo para abrir tu constelación.']].forEach(function (o) {
     var on = (s.amb || 'hab') === o[0], b = el('button', 'ambc'); b.type = 'button'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', o[1] + '. ' + o[2]);
     var sv = ambMini(o[0], ST.activa), gl = glifo(MAT[ST.activa].creature).replace('<svg ', '<svg class="ambg" ');
     b.innerHTML = '<span class="ambv">' + sv + gl + '</span><b>' + o[1] + '</b><small>' + o[2] + '</small>';

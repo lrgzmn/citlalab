@@ -151,7 +151,7 @@ function qGlobo(txt, tono) {
 /* =========================================================
    6 · MASCOTA CON VIDA PROPIA: ventana con cielo según la hora, miradas, bostezos y ánimo
    ========================================================= */
-function momentoDia() { var h = new Date().getHours(); if (temaNoche() || h >= 20 || h < 6) return 'noche'; if (h >= 18) return 'tarde'; return 'dia'; }
+function momentoDia() { var h = new Date().getHours(); if (h >= 20 || h < 6) return 'noche'; if (h >= 18) return 'tarde'; return 'dia'; }
 var vida = { t: 0, ocupado: false };
 function ojosA(dx, dy) {
   ['gEyes', 'gLash', 'gBrow'].forEach(function (id) { var g = $(id); if (g) g.setAttribute('transform', 'translate(' + dx + ',' + dy + ')'); });

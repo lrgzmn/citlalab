@@ -40,7 +40,7 @@
   <div class="stage" id="stage">
     <svg id="scene" viewBox="-38 0 276 200" preserveAspectRatio="xMidYMax meet" overflow="visible">
       <g id="roomG" aria-hidden="true"></g>
-      <g id="teleG" role="button" tabindex="0" aria-label="Telescopio: abre el Cielo con la constelación de esta materia"><rect x="150" y="70" width="58" height="82" rx="8" fill="transparent"/></g>
+      <g id="teleG" role="button" tabindex="0" aria-label="Cielo: toca el cielo del observatorio o el telescopio para abrir la constelación de esta materia"><rect id="skyR" x="-38" y="0" width="276" height="150" fill="transparent"/><rect x="150" y="70" width="58" height="82" rx="8" fill="transparent"/></g>
       <svg id="pet" x="0" y="0" width="200" height="200" viewBox="0 0 200 200" overflow="visible" role="button" tabindex="0" aria-label="Tu mascota. Tócala para que reaccione"></svg>
     </svg>
     <span class="etb" id="etapaB" aria-hidden="true"></span>
@@ -391,7 +391,7 @@
     </section>
     <section class="setc">
       <div class="setc-h"><span class="setc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span><b>Para familias y docentes</b><small>Qué es Citlalab y cómo cuida a quien la usa</small></span></div>
-      <details class="otra"><summary>Privacidad</summary><p class="p" style="text-align:left;margin:4px 0 6px">Citlalab no pide cuenta, correo ni datos personales. Todo el avance se guarda solo en este dispositivo. No tiene anuncios ni compras. No usa cámara, micrófono ni ubicación. El Laboratorio de bolsillo lee el movimiento del celular solo si la persona lo permite, y no lo guarda. Los sonidos y la música se generan en el propio teléfono.</p></details>
+      <details class="otra"><summary>Privacidad</summary><p class="p" style="text-align:left;margin:4px 0 6px">Citlalab no pide cuenta, correo ni datos personales. Todo el avance se guarda solo en este dispositivo. No tiene anuncios ni compras. No usa cámara, micrófono ni ubicación. El Laboratorio de bolsillo lee el movimiento del celular solo si la persona lo permite, y no lo guarda (solo se guarda la mejor marca: un número y la fecha). Los sonidos y la música se generan en el propio teléfono.</p></details>
       <details class="otra"><summary>Contenido y convivencia</summary><p class="p" style="text-align:left;margin:4px 0 6px">Las preguntas siguen las fichas del libro de clase. Los errores se guardan en el Museo de errores como ideas que se pueden superar: nadie se queda sin puntos por equivocarse. No hay chat, ni clasificaciones públicas, ni contacto con desconocidos. El Banco del grupo y el Duelo funcionan con códigos que se copian entre compañeros.</p></details>
       <details class="otra"><summary>Tiempo de uso</summary><p class="p" style="text-align:left;margin:4px 0 6px">Cada pregunta da puntos una vez al día y cada mascota tiene un tope diario de energía, así que la app invita a repasar un rato, no a pasar horas. Después de un rato largo, al terminar una actividad, aparece un recordatorio amable de descansar.</p></details>
       <details class="otra"><summary>Para docentes</summary><p class="p" style="text-align:left;margin:4px 0 6px">Para conocer el avance de un estudiante, pide su reporte (Ajustes, "Reporte para mi familia"): resume lo repasado sin enviar nada por internet. Las fichas y lecturas se agregan en la carpeta data del proyecto; la guía está en el README.</p></details>
@@ -415,12 +415,13 @@
     </section>
     <details class="otra" id="fam-det"><summary>Información para familias</summary>
       <p class="p" style="text-align:left;margin-top:8px"><b>Qué guarda la app:</b> el nombre que se escriba (puede ser un apodo), la mascota y el avance de repaso. Todo se queda únicamente en este celular o tablet.</p>
-      <p class="p" style="text-align:left"><b>Qué no hace:</b> no pide cuentas, correo, teléfono, ubicación, cámara ni micrófono, y no accede a tus fotos, videos ni archivos (solo guarda o lee el respaldo cuando tú lo pides y eliges el archivo); no tiene anuncios, compras, chats ni enlaces a otros sitios; no usa rastreadores y no envía tu información a ningún servidor. La única excepción es el Laboratorio de bolsillo (en Jugar): solo si tocas "Activar sensor", tu celular puede pedir permiso para leer sus sensores de movimiento (acelerómetro y giroscopio); los datos se muestran al momento, no se guardan ni se envían, y se apagan al salir de esa pantalla. Nunca se usa el micrófono. La página la aloja GitHub, que, como cualquier sitio web, puede registrar visitas técnicas (por ejemplo, la dirección IP), pero no ve nombres, avance ni mascotas.</p>
+      <p class="p" style="text-align:left"><b>Qué no hace:</b> no pide cuentas, correo, teléfono, ubicación, cámara ni micrófono, y no accede a tus fotos, videos ni archivos (solo guarda o lee el respaldo cuando tú lo pides y eliges el archivo); no tiene anuncios, compras, chats ni enlaces a otros sitios; no usa rastreadores y no envía tu información a ningún servidor. La única excepción es el Laboratorio de bolsillo (en Jugar): solo si tocas "Activar sensor", tu celular puede pedir permiso para leer sus sensores de movimiento (acelerómetro y giroscopio); los datos se muestran al momento y no se envían; solo se guarda en este celular la mejor marca de cada herramienta (un número y la fecha). Los sensores se apagan al salir de esa pantalla. Nunca se usa el micrófono. La página la aloja GitHub, que, como cualquier sitio web, puede registrar visitas técnicas (por ejemplo, la dirección IP), pero no ve nombres, avance ni mascotas.</p>
       <p class="p" style="text-align:left"><b>Qué se comparte y con quién:</b> nada se envía solo. El reporte de la familia solo se copia si la persona que usa la app lo pide, y es su familia quien decide si se lo manda al docente.</p>
       <p class="p" style="text-align:left" id="quien"><b>Quién la hizo:</b> <span id="quien-t"></span></p>
       <p class="p" style="text-align:left"><b>El nombre:</b> citlali significa "estrella" en náhuatl; звезда (zvezdá), lo mismo en ruso. Citlalab es el laboratorio de las estrellas.</p>
       <p class="p" style="text-align:left" id="fam-pj"><b>Los guiños culturales:</b> la lucha libre, la talavera y el punto de cruz son un guiño a México, y el Ushanka, el Cosmonauta y el nombre en ruso (звезда, "estrella") son un guiño a la cultura rusa. Vienen de la cultura de las personas que hicimos la app y son un homenaje, nada más. Cosmonauta es la palabra rusa para astronauta; su estrella roja es un guiño a la historia de la carrera espacial, y "Поехали!" ("¡Vámonos!") es la frase que se atribuye a Yuri Gagarin, el primer ser humano en el espacio (1961). Todos son disfraces opcionales: nadie los trae puestos por defecto y no afectan el repaso.</p>
       <p class="p" style="text-align:left" id="fam-neutral"><b>Sin posturas:</b> Citlalab no promueve ninguna postura política ni religiosa. Los contenidos siguen los libros de clase, los personajes son solo juego y el propósito es llevar la ciencia a las infancias de forma libre.</p>
+      <p class="p" style="text-align:left" id="fam-cient"><b>Científicas:</b> este espacio destaca a mujeres que aparecen en los libros de clase; la ciencia es para todas las personas.</p>
       <p class="p" style="text-align:left"><b>Cómo borrar todo:</b> con el botón "Borrar mi progreso", o borrando los datos del sitio en el navegador.</p>
     </details>
     <button class="cta danger" id="bk-borrar">Borrar mi progreso</button>
@@ -598,6 +599,7 @@
 <script src="js/duelo.js"></script>
 <script src="js/paseo.js"></script>
 <script src="js/sensores.js"></script>
+<script src="js/bolsillo.js"></script>
 <script src="js/musica.js"></script>
 <script src="js/cielo.js"></script>
 <script src="js/cientificas.js"></script>

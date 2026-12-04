@@ -109,7 +109,7 @@ function cofrePool(mat) {
   return r;
 }
 
-var APP_VERSION = '9-32';   /* debe coincidir con VERSION de sw.js; se muestra en Ajustes para saber qué versión se está usando */
+var APP_VERSION = '9-37';   /* debe coincidir con VERSION de sw.js; se muestra en Ajustes para saber qué versión se está usando */
 
 /* CRÉDITOS (se editan aquí, en un solo lugar).
    equipo: una persona por renglón, en el orden en que aparecen.
@@ -122,7 +122,7 @@ var APP_VERSION = '9-32';   /* debe coincidir con VERSION de sw.js; se muestra e
 var CREDITOS = {
   titulo: 'Hecho en el laboratorio por…',
   equipo: [
-    { rol: 'Idea, concepto y texto', corto: 'la idea, el concepto y el texto', nombre: 'Soff Escalante', icono: 'idea', familias: 'Soff Escalante, biotecnóloga' },
+    { rol: 'Idea y concepto', corto: 'la idea y el concepto', nombre: 'Sofiya Escalante', icono: 'idea', familias: 'Sofiya Escalante, biotecnóloga' },
     { rol: 'Desarrollo', corto: 'el código', nombre: 'Uriel Lara', icono: 'codigo', familias: 'Uriel Lara Guzmán, docente de Ciencias' }
   ]
 };

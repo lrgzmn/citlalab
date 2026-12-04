@@ -38,6 +38,7 @@ function normalizar(s) {
   var bb = (s.banco && typeof s.banco === 'object') ? s.banco : {};
   s.banco = { id: typeof bb.id === 'string' ? bb.id.slice(0, 8) : '', mias: Array.isArray(bb.mias) ? bb.mias.slice(0, 60) : [], grupo: Array.isArray(bb.grupo) ? bb.grupo.slice(0, 120) : [], cielos: (bb.cielos && typeof bb.cielos === 'object' && !Array.isArray(bb.cielos)) ? bb.cielos : {}, sem: (bb.sem && typeof bb.sem === 'object' && typeof bb.sem.k === 'string' && bb.sem.s && typeof bb.sem.s === 'object') ? { k: bb.sem.k.slice(0, 8), s: bb.sem.s, fest: typeof bb.sem.fest === 'string' ? bb.sem.fest.slice(0, 8) : '' } : { k: '', s: {}, fest: '' } };
   s.dias = s.dias || []; s.m = s.m || {}; s.alumno = typeof s.alumno === 'string' ? s.alumno : ''; s.cien = (s.cien && typeof s.cien === 'object') ? s.cien : {};
+  s.bol = (s.bol && typeof s.bol === 'object') ? s.bol : {}; s.bol.mejor = (s.bol.mejor && typeof s.bol.mejor === 'object') ? s.bol.mejor : {}; s.bol.cal = (s.bol.cal && typeof s.bol.cal === 'object') ? s.bol.cal : {};
   ORDEN.forEach(function (id) {
     if (!s.m[id]) return;
     var d = nuevoMat(id, s.m[id].gender || 'n'), x = Object.assign(d, s.m[id]);
@@ -252,7 +253,7 @@ function dueDe(s, q) {
   return '';
 }
 /* ---------- Ruta de hoy: lo que toca recordar + un poco de lo nuevo ---------- */
-var RUTA_MAX = 12, NUEVAS_MAX = 6, NUEVAS_MIN = 4;   /* la ruta siempre deja lugar para al menos 4 preguntas nuevas, aunque haya muchas por recordar */
+var RUTA_MAX = 6, NUEVAS_MAX = 6, NUEVAS_MIN = 3;   /* la ruta es corta (hasta 6) para que sea fácil llegar a una ronda perfecta; siempre deja lugar para al menos 3 preguntas nuevas, aunque haya muchas por recordar */
 function rutaDe(s, mat) {
   var hoy = fechaHoy(), venc = [], nue = [], prox = '';
   (PREG[mat] || []).forEach(function (q) {

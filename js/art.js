@@ -214,7 +214,7 @@ function cuartoCol(w){
 /* Ventana del cuarto: muestra el cielo de la hora real (día, atardecer, noche) y, de noche, la luna de hoy con su fase.
    Ocupa la esquina superior derecha: ese lugar queda reservado para ella. Los demás lugares son de los objetos que el alumno gana. */
 function ventanaMk(){
-  var h=new Date().getHours(), noche=temaNoche()||h>=20||h<6, tarde=!noche&&h>=18, x=136, y=26, w=52, hh=48, i;
+  var h=new Date().getHours(), noche=h>=20||h<6, tarde=!noche&&h>=18, x=136, y=26, w=52, hh=48, i;
   var c1=noche?'#232a63':tarde?'#f2a77d':'#9fd6f5', c2=noche?'#4a4f94':tarde?'#f7d9b0':'#e3f3fb';
   var arco='M'+x+' '+(y+hh)+' V'+(y+14)+' Q'+x+' '+y+' '+(x+14)+' '+y+' H'+(x+w-14)+' Q'+(x+w)+' '+y+' '+(x+w)+' '+(y+14)+' V'+(y+hh)+' Z';
   var d='<defs><linearGradient id="gCielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient><clipPath id="cpVent"><path d="'+arco+'"/></clipPath></defs>';

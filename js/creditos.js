@@ -20,7 +20,7 @@ function pintaCred() {
   host.innerHTML = '<svg viewBox="0 0 300 150" role="group" aria-label="Dos estrellas unidas por una línea"><defs><linearGradient id="crBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141a45"/><stop offset="1" stop-color="#3b3f86"/></linearGradient><radialGradient id="crGl"><stop offset="0" stop-color="#fff6c9" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c9" stop-opacity="0"/></radialGradient></defs><rect width="300" height="150" fill="url(#crBg)"/>' + fondo +
     (eq.length > 1 ? '<line x1="' + (xs[0] + 8) + '" y1="70" x2="' + (xs[1] - 8) + '" y2="70" stroke="#fff6c9" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round" opacity=".9"/>' + tilesCred() : '') + estr + '</svg>' +
     '<div class="cr-cap"><h3>' + esc(C.titulo || 'Hecho en el laboratorio por…') + '</h3><div class="cr-dos">' + cap + '</div><p id="cr-fr">Toca una estrella.</p></div>';
-  var F = ['De aquí nacieron la idea, el concepto y el texto de Citlalab.', 'Aquí la idea se volvió una app.'];
+  var F = ['De aquí nacieron la idea y el concepto de Citlalab.', 'Aquí la idea se volvió una app.'];
   host.querySelectorAll('.cr-st').forEach(function (g) {
     var f = function () { $('cr-fr').textContent = F[+g.dataset.i] || ''; try { tono(PE[2 + (+g.dataset.i) * 2], .5, 'sine', .09, 0, 1); } catch (e) {} };
     g.onclick = f; g.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } };

@@ -927,6 +927,32 @@ html[data-tema=noche] .metacard.listo{background:linear-gradient(180deg,var(--su
 #se-act{margin:6px 0 0;width:100%}
 #se-body .gcards{margin:8px 0}
 
+/* ===== Laboratorio de bolsillo 9-36: materias, predicción, mejor marca y herramientas sin sensor ===== */
+.sematch{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.sematch .chip2{min-height:44px;padding:6px 14px;justify-content:center}
+.sepred{border:2px solid var(--brand-line);background:var(--brand-soft);border-radius:16px;padding:10px 12px;margin:8px 0}
+.sepredq{margin:0 0 8px;color:var(--ink);font-size:.95rem;line-height:1.35}
+.sepredop{display:grid;gap:8px}.sepredop .chip2{min-height:46px}.sepredop .chip2:disabled:not(.sel){opacity:.55}
+.sepredres{margin:8px 0 0;font-weight:700;font-size:.9rem;line-height:1.35;padding:8px 10px;border-radius:12px}
+.sepredres.ok{background:var(--ok-bg);border:2px solid var(--okb);color:var(--ink)}.sepredres.otro{background:var(--surf);border:2px solid var(--line);color:var(--ink)}
+.semarca{margin:6px 0;font-weight:800;color:var(--brand-d);background:var(--brand-soft);border-radius:12px;padding:6px 10px;font-size:.88rem}
+.seseg{margin:6px 0;border:2px solid #f0c36a;background:rgba(240,195,106,.18);border-radius:14px;padding:8px 12px;font-size:.88rem;line-height:1.35;color:var(--ink)}
+.seextra,.seman{margin:8px 0}.seextra .cta{width:100%;margin:6px 0 0}
+.seeqf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:6px 0}.seeqf .cta{margin:0;width:100%}.seeqf .sesub{margin:0;min-width:48px;text-align:center;font-weight:800;color:var(--ink)}
+.sein{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0;font-size:1rem;flex-wrap:wrap}.sein b{min-width:70px;text-align:center;font-size:1.5rem;color:var(--ink);font-variant-numeric:tabular-nums}.sein .cta{margin:0;width:auto;min-width:56px;padding:8px 14px}
+.setap{width:100%;min-height:96px;margin:8px 0;font-size:1.05rem;touch-action:manipulation}
+.sehist{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.sehist .chip2{min-height:36px;padding:4px 10px;font-size:.82rem}
+.sedig{font-size:4rem;font-weight:900;text-align:center;min-height:5.2rem;line-height:5.2rem;color:var(--ink);font-variant-numeric:tabular-nums;border:2px solid var(--line);border-radius:18px;background:var(--surf);margin:8px 0}
+.sekeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.sekeys .cta{margin:0;width:100%;min-height:52px;font-size:1.2rem;padding:6px}
+.seform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}.seform label{display:grid;gap:4px;font-weight:700;font-size:.85rem;color:var(--soft)}
+.selctl2{display:grid;gap:8px;margin:8px 0}.selctl2 .cta{margin:0;width:100%}
+.secrono{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:center;margin:8px 0}.secrono>div{border:2px solid var(--line);border-radius:16px;background:var(--surf);padding:8px}.secrono .cta{margin:6px 0 0;width:100%;padding:8px 6px}
+.sechips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.sechips .chip2{min-height:44px;padding:6px 12px;font-size:.9rem}
+.phsw{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid var(--line);vertical-align:-3px}
+.pcsvg{max-width:420px;border:2px solid var(--line);border-radius:16px;background:var(--surf)}
+input[type=range]{width:100%;min-height:36px;accent-color:var(--brand)}
+.secal{display:grid;gap:6px;padding:4px 0}
+#se-body .seman .select{margin:8px 0}
+
 /* pantallas bajas (celular horizontal): las partes fijas arriba ocuparían media pantalla, mejor que se muevan con el contenido */
 @media (max-height:520px){
   .phone[data-view=dar] .stage{position:static;box-shadow:none}
@@ -1040,7 +1066,7 @@ html.contraste .cta.premio{background:#7a3300;color:#fff}
 
 /* Telescopio del observatorio: toca y abre el Cielo (solo en la pantalla de inicio) */
 #teleG{cursor:pointer;outline:none;pointer-events:none}.phone[data-view=home] #teleG{pointer-events:auto}
-#teleG:focus-visible rect{stroke:#ffe27a;stroke-width:2;stroke-dasharray:4 3;fill:rgba(255,226,122,.12)}
+#teleG:focus-visible #skyR{stroke:#ffe27a;stroke-width:2;stroke-dasharray:4 3;fill:rgba(255,226,122,.07)}
 
 /* Científicas */
 .cartag.cient{padding-top:22px}.cartag.cient .crol{display:block;font-weight:900;color:var(--brand-d);margin-bottom:2px}.cartag.cient .cdia{font-weight:800;font-size:.85rem;color:var(--brand-d);margin-top:8px}
