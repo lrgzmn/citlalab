@@ -151,7 +151,7 @@ function qGlobo(txt, tono) {
 /* =========================================================
    6 · MASCOTA CON VIDA PROPIA: ventana con cielo según la hora, miradas, bostezos y ánimo
    ========================================================= */
-function momentoDia() { var h = new Date().getHours(); if (h >= 20 || h < 6) return 'noche'; if (h >= 18) return 'tarde'; return 'dia'; }
+function momentoDia() { return momentoSol(); }   /* sigue la salida y la puesta del Sol de hoy (ver art.js) */
 var vida = { t: 0, ocupado: false };
 function ojosA(dx, dy) {
   ['gEyes', 'gLash', 'gBrow'].forEach(function (id) { var g = $(id); if (g) g.setAttribute('transform', 'translate(' + dx + ',' + dy + ')'); });
@@ -179,3 +179,6 @@ function vidaNotas() {
   ['♪', '♫', '♪'].forEach(function (c, i) { setTimeout(function () { var d = el('div', 'heart', c); d.style.left = (58 + i * 11) + '%'; d.style.top = (28 + (i % 2) * 8) + '%'; d.style.color = 'var(--brand)'; st.appendChild(d); setTimeout(function () { d.remove(); }, 1300); }, i * 300); });
 }
 setInterval(function () { if (Math.random() < .7) vidaPaso(); }, 9000);
+
+/* La escena (ventana del cuarto) se vuelve a pintar sola cuando cambia el momento del día o al volver a la app, para que no se quede con el cielo de la mañana */
+setInterval(function () { try { if (!document.hidden && typeof vistaActual !== 'undefined' && vistaActual === 'home' && typeof cur === 'function' && cur() && momentoSol() !== ESC_MOM) { renderEscena(); ESC_MOM = momentoSol(); } } catch (e) {} }, 60000);

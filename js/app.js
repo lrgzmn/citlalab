@@ -1231,7 +1231,7 @@ function eventosBase() {
   $('nm').oninput = function () { cur().name = this.value.slice(0, 14); guardar(); };
   $('nm').onchange = function () { if (!this.value.trim()) { this.value = MAT[ST.activa].names[cur().gender] || MAT[ST.activa].names.n; cur().name = this.value; guardar(); } say(cur().name + ': ¡Me gusta mi nombre!'); };
   window.addEventListener('pagehide', function () { silenciarTodo(); guardar(); });
-  document.addEventListener('visibilitychange', function () { if (document.hidden) { silenciarTodo(); guardar(); } else if (tieneMascotas() && vistaActual === 'home') { actualizarTiempo(cur()); renderHome(); } });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { silenciarTodo(); guardar(); } else if (tieneMascotas() && vistaActual === 'home') { actualizarTiempo(cur()); if (typeof momentoSol === 'function' && momentoSol() !== ESC_MOM) { renderEscena(); ESC_MOM = momentoSol(); } renderHome(); } });
 }
 function arrancar() {
   cargarEstado(); indexar(); aplicarCfg(); iniciaToques(); iniciaAjustes(); eventosBase();

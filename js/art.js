@@ -213,8 +213,30 @@ function cuartoCol(w){
 
 /* Ventana del cuarto: muestra el cielo de la hora real (día, atardecer, noche) y, de noche, la luna de hoy con su fase.
    Ocupa la esquina superior derecha: ese lugar queda reservado para ella. Los demás lugares son de los objetos que el alumno gana. */
+/* Momento del día según el Sol: «noche», «tarde» (el atardecer, una hora antes de la puesta y media hora después) o «dia».
+   Calcula la salida y la puesta del Sol de HOY con la fecha y la zona horaria del celular (fórmula simplificada de la NOAA).
+   No usa ubicación: toma la latitud del centro de México (19° N) y, si el celular está en la hora del centro de México, la longitud de Puebla;
+   en otra zona horaria usa el centro de esa zona. Por eso el cambio sigue las estaciones: en diciembre anochece cerca de las 6 pm y en junio cerca de las 8 pm. */
+var ESC_MOM = '';
+function solHoy(d) {
+  d = d || new Date();
+  var rad = Math.PI / 180, lat = 19 * rad, tz = -d.getTimezoneOffset() / 60, lon = tz === -6 ? -98.2 : tz * 15;
+  var N = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 0)) / 864e5);
+  var g = 2 * Math.PI / 365 * (N - 1 + .5);
+  var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  var dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  var c = Math.cos(90.833 * rad) / (Math.cos(lat) * Math.cos(dec)) - Math.tan(lat) * Math.tan(dec); c = Math.max(-1, Math.min(1, c));
+  var ha = Math.acos(c) / rad;
+  return { sale: 720 - 4 * (lon + ha) - eq + tz * 60, pone: 720 - 4 * (lon - ha) - eq + tz * 60 };   /* minutos desde la medianoche, hora del celular */
+}
+function momentoSol(d) {
+  d = d || new Date(); var m = d.getHours() * 60 + d.getMinutes(), so = solHoy(d);
+  if (m > so.pone + 30 || m < so.sale - 30) return 'noche';
+  if (m >= so.pone - 60) return 'tarde';
+  return 'dia';
+}
 function ventanaMk(){
-  var h=new Date().getHours(), noche=h>=20||h<6, tarde=!noche&&h>=18, x=136, y=26, w=52, hh=48, i;
+  var mom=momentoSol(); ESC_MOM=mom; var noche=mom==='noche', tarde=mom==='tarde', x=136, y=26, w=52, hh=48, i;
   var c1=noche?'#232a63':tarde?'#f2a77d':'#9fd6f5', c2=noche?'#4a4f94':tarde?'#f7d9b0':'#e3f3fb';
   var arco='M'+x+' '+(y+hh)+' V'+(y+14)+' Q'+x+' '+y+' '+(x+14)+' '+y+' H'+(x+w-14)+' Q'+(x+w)+' '+y+' '+(x+w)+' '+(y+14)+' V'+(y+hh)+' Z';
   var d='<defs><linearGradient id="gCielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient><clipPath id="cpVent"><path d="'+arco+'"/></clipPath></defs>';

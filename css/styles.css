@@ -1012,8 +1012,8 @@ html.contraste .cta.premio{background:#7a3300;color:#fff}
 .row2.rng input[type=range]{flex:1 1 140px;min-width:0;accent-color:var(--brand);height:32px}
 .row2.rng output{min-width:3.2em;text-align:right;font-weight:800;font-size:.85rem;color:var(--soft)}
 
-/* en pantallas bajas (celular vertical) los dos botones principales quedan siempre a la vista, justo encima del menú (9-28) */
-@media (max-height:740px) and (orientation:portrait){
+/* en el celular vertical, de cualquier altura, los dos botones principales quedan siempre a la vista, justo encima del menú (9-28; en pantallas altas como las del iPhone, desde la 9-38) */
+@media (orientation:portrait){
   #v-home{padding-bottom:78px}
   #v-home .actions{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--navh,64px) + 4px);width:min(100%,440px);box-sizing:border-box;z-index:4;gap:8px;margin:0;padding:10px 14px 6px;background:linear-gradient(180deg,rgba(0,0,0,0),var(--card) 28%)}
   #v-home .actions .big{flex-direction:row;gap:8px;min-height:54px;padding:6px 8px;border-radius:16px;font-size:.98rem}
