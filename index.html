@@ -20,11 +20,12 @@
 </head>
 <body>
 <noscript><p style="padding:24px;font-family:sans-serif">Esta app necesita JavaScript para funcionar.</p></noscript>
+<div class="splash" id="splash" role="img" aria-label="Citlalab: citlali, звезда, estrella"><div class="fondo" aria-hidden="true"></div><div class="nom" aria-hidden="true">C<span class="wi"><span class="est"><svg viewBox="-10 -10 20 20" focusable="false"><path d="M0 -9 Q1.600 -1.600 9 0 Q1.600 1.600 0 9 Q-1.600 1.600 -9 0 Q-1.600 -1.600 0 -9Z"/></svg><b></b><b></b></span></span>tlalab</div><div class="lema" aria-hidden="true">citlali · звезда</div></div>
 <canvas id="cf" aria-hidden="true"></canvas>
 
 <div class="phone" id="phone" data-view="home" data-size="l">
   <header class="top">
-    <button class="brand" id="brand" type="button" aria-label="Citlalab, ir al inicio"><img src="icons/icon-192.png" alt="" width="30" height="30">Citlalab</button>
+    <button class="brand" id="brand" type="button" aria-label="Citlalab, ir al inicio"><img src="icons/icon-192.png" alt="" width="30" height="30"><span class="wm" aria-hidden="true">C<span class="wi"><svg viewBox="-10 -10 20 20" focusable="false"><path d="M0 -9 Q1.600 -1.600 9 0 Q1.600 1.600 0 9 Q-1.600 1.600 -9 0 Q-1.600 -1.600 0 -9Z"/></svg></span>tlalab</span></button>
     <div class="rt" id="rt">
       <span class="chip" id="c-racha"></span><span class="chip b" id="c-dom"></span>
       <button class="gear" id="b-mute" type="button" aria-label="Silenciar sonidos y música" aria-pressed="false"></button>
@@ -39,6 +40,7 @@
   <div class="stage" id="stage">
     <svg id="scene" viewBox="-38 0 276 200" preserveAspectRatio="xMidYMax meet" overflow="visible">
       <g id="roomG" aria-hidden="true"></g>
+      <g id="teleG" role="button" tabindex="0" aria-label="Telescopio: abre el Cielo con la constelación de esta materia"><rect x="150" y="70" width="58" height="82" rx="8" fill="transparent"/></g>
       <svg id="pet" x="0" y="0" width="200" height="200" viewBox="0 0 200 200" overflow="visible" role="button" tabindex="0" aria-label="Tu mascota. Tócala para que reaccione"></svg>
     </svg>
     <span class="etb" id="etapaB" aria-hidden="true"></span>
@@ -52,6 +54,7 @@
   <!-- Primera vez -->
   <section class="view" id="v-ob0" aria-label="Bienvenida">
     <div class="h1" style="margin-top:30px">Te damos la bienvenida a Citlalab</div>
+    <p class="tagl" aria-label="Citlali, звезда: estrella en náhuatl y en ruso"><svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 -9 Q1.600 -1.600 9 0 Q1.600 1.600 0 9 Q-1.600 1.600 -9 0 Q-1.600 -1.600 0 -9Z"/></svg> citlali · звезда <svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 -9 Q1.600 -1.600 9 0 Q1.600 1.600 0 9 Q-1.600 1.600 -9 0 Q-1.600 -1.600 0 -9Z"/></svg></p>
     <p class="p">Tienes tres mascotas, una por materia: un átomo, una célula madre y un matraz con un cristal. Son personajes de juego. Repasa para que se transformen, crezcan y llenen su cuarto de cosas nuevas.</p>
     <div class="obeggs" id="ob-eggs"></div>
     <p class="obsay" id="ob-say" role="status" aria-live="polite" hidden></p>
@@ -189,17 +192,16 @@
     <button class="cta" id="dar-next" hidden>Siguiente</button>
   </section>
 
-  <!-- Gran premio de mascotas -->
-  <section class="view" id="v-carrera" aria-label="Gran premio de mascotas">
-    <div class="qhead"><button class="link" id="ca-exit" style="margin:0;min-height:36px;font-size:.85rem">Salir</button><span class="pr"><i id="ca-pr"></i></span><span class="cnt" id="ca-cnt"></span><button class="link" id="ca-vista" type="button" style="margin:0;min-height:36px;font-size:.8rem;font-weight:800"></button></div>
-    <div class="cartrack" id="ca-pista" aria-hidden="true"></div>
-    <p class="carpos" id="ca-pos" role="status" aria-live="polite"></p>
-    <div class="qtag" id="ca-tag"></div>
-    <div class="qtext" id="ca-q"></div>
-    <button class="esc-btn" id="ca-voz" type="button" hidden>Escuchar la pregunta</button>
-    <div class="opts" id="ca-opts"></div>
-    <div class="fb" id="ca-fb" hidden role="status"></div>
-    <button class="cta" id="ca-next" hidden>Siguiente</button>
+  <!-- Premio: paseo en kart -->
+  <section class="view" id="v-paseo" aria-label="Paseo en kart">
+    <div class="qhead"><button class="link" id="ps-exit" style="margin:0;min-height:36px;font-size:.85rem">Salir</button><span class="pr"><i id="ps-pr"></i></span><span class="cnt" id="ps-cnt" aria-live="off">0 ★</span></div>
+    <div class="pscene" id="ps-escena"><canvas id="ps-cv" aria-hidden="true"></canvas></div>
+    <p class="carpos" id="ps-msg" role="status" aria-live="polite"></p>
+    <div class="psctl">
+      <button type="button" id="ps-izq" aria-label="Girar a la izquierda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Izquierda</span></button>
+      <button type="button" id="ps-der" aria-label="Girar a la derecha"><span>Derecha</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="p" style="text-align:center;font-size:.82rem;margin:4px 16px 8px">También puedes deslizar el dedo sobre la pista o usar las flechas del teclado.</p>
   </section>
 
   <!-- Laboratorio de bolsillo (sensores) -->
@@ -302,6 +304,8 @@
       <button class="tab" role="tab" data-t="color" aria-selected="true">Color</button>
       <button class="tab" role="tab" data-t="ojos" aria-selected="false">Ojos</button>
       <button class="tab" role="tab" data-t="ropa" aria-selected="false">Ropa</button>
+      <button class="tab" role="tab" data-t="pj" aria-selected="false">Personaje</button>
+      <button class="tab" role="tab" data-t="amb" aria-selected="false">Ambiente</button>
     </div>
     <div class="grid" id="grid"></div>
     <p class="hint" id="hint" role="status"></p>
@@ -338,7 +342,7 @@
     <section class="setc">
       <div class="setc-h"><span class="setc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><span><b>Cuando repaso</b><small>Cómo quieres que sean las preguntas</small></span></div>
       <div class="row2"><span>Preguntar cuánta seguridad tengo<small>Antes de ver si acertaste: lo sé, dudo o adiviné</small></span><button class="tog" id="t-conf" role="switch" aria-checked="false" aria-label="Preguntar cuánta seguridad tengo"></button></div>
-      <div class="row2"><span>Juegos tranquilos<small>El premio de los vasos va más lento y la voz habla más despacio</small></span><button class="tog" id="t-lento" role="switch" aria-checked="false" aria-label="Juegos tranquilos"></button></div>
+      <div class="row2"><span>Juegos tranquilos<small>Los premios (vasos y paseo en kart) van más lento y la voz habla más despacio</small></span><button class="tog" id="t-lento" role="switch" aria-checked="false" aria-label="Juegos tranquilos"></button></div>
       <div class="row2"><span>Elegir en vez de escribir<small>En "Explícalo con tus palabras" eliges ideas en lugar de teclear</small></span><button class="tog" id="t-elegir" role="switch" aria-checked="false" aria-label="Elegir en vez de escribir"></button></div>
       <div class="row2"><span>Dibujos en las preguntas<small>Pequeñas ilustraciones que ayudan a entender</small></span><button class="tog" id="t-dib" role="switch" aria-checked="false" aria-label="Dibujos en las preguntas"></button></div>
     </section>
@@ -414,6 +418,8 @@
       <p class="p" style="text-align:left"><b>Qué no hace:</b> no pide cuentas, correo, teléfono, ubicación, cámara ni micrófono, y no accede a tus fotos, videos ni archivos (solo guarda o lee el respaldo cuando tú lo pides y eliges el archivo); no tiene anuncios, compras, chats ni enlaces a otros sitios; no usa rastreadores y no envía tu información a ningún servidor. La única excepción es el Laboratorio de bolsillo (en Jugar): solo si tocas "Activar sensor", tu celular puede pedir permiso para leer sus sensores de movimiento (acelerómetro y giroscopio); los datos se muestran al momento, no se guardan ni se envían, y se apagan al salir de esa pantalla. Nunca se usa el micrófono. La página la aloja GitHub, que, como cualquier sitio web, puede registrar visitas técnicas (por ejemplo, la dirección IP), pero no ve nombres, avance ni mascotas.</p>
       <p class="p" style="text-align:left"><b>Qué se comparte y con quién:</b> nada se envía solo. El reporte de la familia solo se copia si la persona que usa la app lo pide, y es su familia quien decide si se lo manda al docente.</p>
       <p class="p" style="text-align:left" id="quien"><b>Quién la hizo:</b> <span id="quien-t"></span></p>
+      <p class="p" style="text-align:left"><b>El nombre:</b> citlali significa "estrella" en náhuatl; звезда (zvezdá), lo mismo en ruso. Citlalab es el laboratorio de las estrellas.</p>
+      <p class="p" style="text-align:left" id="fam-pj"><b>Los disfraces Cosmonauta y Ushanka:</b> son opcionales y un guiño a la historia de la carrera espacial. Cosmonauta es la palabra rusa para astronauta; la estrella roja y el gorro de piel son el estilo de esa época, y "Поехали!" ("¡Vámonos!") es la frase que se atribuye a Yuri Gagarin, el primer ser humano en el espacio (1961). No tienen ningún mensaje político ni afectan el repaso. Tampoco son obligatorios: nadie los trae puestos por defecto, como tampoco la lucha libre.</p>
       <p class="p" style="text-align:left"><b>Cómo borrar todo:</b> con el botón "Borrar mi progreso", o borrando los datos del sitio en el navegador.</p>
     </details>
     <button class="cta danger" id="bk-borrar">Borrar mi progreso</button>
@@ -514,7 +520,6 @@
   <section class="view" id="v-cred" aria-label="Quiénes hicimos Citlalab">
     <div class="h1">Quiénes hicimos Citlalab</div>
     <div class="cr-cielo" id="cr-host"></div>
-    <p class="p" id="cr-fam" style="margin-top:12px"></p>
     <button class="cta sec" id="cr-back" type="button">Volver</button>
   </section>
 
@@ -553,7 +558,11 @@
     <div class="unl" id="r-unl" hidden></div>
     <button class="cta" id="r-custom" hidden>Estrenar lo nuevo</button>
     <button class="cta sec" id="r-museo" type="button" hidden>Ver mi Museo de errores</button>
-    <button class="cta premio" id="r-premio" hidden>Premio: ¿Dónde está la mascota?</button>
+    <div class="premios" id="r-premios" hidden>
+      <div class="premios-t">Por tu ronda perfecta, elige un premio</div>
+      <button class="cta premio" id="r-premio" type="button">Dónde está la mascota</button>
+      <button class="cta premio" id="r-premio2" type="button">Paseo en kart</button>
+    </div>
     <button class="cta sec" id="r-home">Volver al inicio</button>
   </section>
 
@@ -574,6 +583,7 @@
 <script src="js/catalogo.js"></script>
 <script src="data/lista.js"></script>
 <script src="js/art.js"></script>
+<script src="js/personajes.js"></script>
 <script src="js/sfx.js"></script>
 <script src="js/store.js"></script>
 <script src="js/app.js"></script>
@@ -585,15 +595,28 @@
 <script src="js/juegos4.js"></script>
 <script src="js/album.js"></script>
 <script src="js/duelo.js"></script>
-<script src="js/carrera.js"></script>
+<script src="js/paseo.js"></script>
 <script src="js/sensores.js"></script>
 <script src="js/musica.js"></script>
 <script src="js/cielo.js"></script>
+<script src="js/cientificas.js"></script>
 <script src="js/grupo.js"></script>
 <script src="js/recorrido.js"></script>
 <script src="js/creditos.js"></script>
 <script>
+/* Destello de entrada: se salta con un toque o Escape; si algo falla, el CSS lo quita solo a los pocos segundos. */
+(function () {
+  var sp = document.getElementById('splash'); if (!sp) return;
+  var f = sp.querySelector('.fondo'), i, h = '', sd = 7;
+  for (i = 0; i < 26; i++) { sd = (sd * 9301 + 49297) % 233280; var x = sd / 233280 * 100; sd = (sd * 9301 + 49297) % 233280; var y = sd / 233280 * 100; h += '<i style="left:' + x.toFixed(1) + '%;top:' + y.toFixed(1) + '%;animation-delay:-' + ((i * .37) % 2.4).toFixed(2) + 's;opacity:' + (i % 3 ? .45 : .8) + '"></i>'; }
+  f.innerHTML = h;
+  function quita() { sp.classList.add('fuera'); setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 400); }
+  sp.addEventListener('click', quita); sp.addEventListener('touchstart', quita, { passive: true });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { if (document.getElementById('splash')) quita(); } });
+  setTimeout(function () { if (document.getElementById('splash')) quita(); }, 3200);
+})();
 arrancar();
+try { var spl0 = document.getElementById('splash'); if (spl0 && ST && ST.cfg && ST.cfg.mov) spl0.classList.add('quieto'); } catch (e) {}
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   var teniaSW = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js').catch(function () {});

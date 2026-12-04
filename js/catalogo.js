@@ -48,6 +48,18 @@ var ROPA = [
   { id: 'corona', n: 'Corona', req: { k: 'dominados', v: 5, t: 'dominar 5 temas' } },
   { id: 'aureola', n: 'Aureola de sabiduría', req: { k: 'etapa', v: 3, t: 'llegar a la etapa Sabiduría' } }
 ];
+/* PERSONAJES: disfraces con actitud (se dibujan en js/personajes.js). Se llevan de uno en uno y sirven en las tres mascotas.
+   Mientras un personaje está puesto, la ropa se guarda y vuelve cuando se elige "Ninguno". Los tres primeros guiños culturales
+   (lucha libre, ushanka y cosmonauta) están a la vista desde el inicio o se ganan con pocos temas. */
+var PERSONAJES = [
+  { id: 'sin', n: 'Ninguno' },
+  { id: 'nerd', n: 'Nerd' }, { id: 'detective', n: 'Detective' }, { id: 'dj', n: 'DJ' },
+  { id: 'lucha', n: 'Lucha libre' }, { id: 'ushanka', n: 'Ushanka' },
+  { id: 'heroe', n: 'Capa y antifaz', req: { k: 'racha', v: 3, t: 'una racha de 3 días' } },
+  { id: 'loca', n: 'Ciencia loca', req: { k: 'dominados', v: 1, t: 'dominar 1 tema' } },
+  { id: 'cosmo', n: 'Cosmonauta', req: { k: 'dominados', v: 2, t: 'dominar 2 temas' } },
+  { id: 'chef', n: 'Chef', req: { k: 'dominados', v: 3, t: 'dominar 3 temas' } }
+];
 var PAREDES = [
   { id: 'cielo', n: 'Cielo', a: '#e5ecff', b: '#f7f9ff', d: '#d3ddf6' },
   { id: 'lab', n: 'Laboratorio', a: '#dff6ee', b: '#f4fcf8', d: '#bfe6d6', req: { k: 'dominados', v: 1, t: 'dominar 1 tema' } },
@@ -85,7 +97,7 @@ var DECOR = [
   /* De todas las materias */
   { id: 'trofeo', n: 'Trofeo del reto final', mat: 'todas', slot: 'D', premio: true, req: { k: 'jefe', v: 1, t: 'superar un reto final de ficha' } }
 ];
-var LISTAS = { color: COLORES, ojos: OJOS, ropa: ROPA, pared: PAREDES, decor: DECOR };
+var LISTAS = { color: COLORES, ojos: OJOS, ropa: ROPA, pj: PERSONAJES, pared: PAREDES, decor: DECOR };
 /* Lista de objetos de una materia: lo de otras materias no se muestra ni se desbloquea. */
 function listaDe(k, mat) {
   return LISTAS[k].filter(function (it) { return !it.mat || it.mat === 'todas' || it.mat === mat; });
@@ -97,7 +109,7 @@ function cofrePool(mat) {
   return r;
 }
 
-var APP_VERSION = '9-28';   /* debe coincidir con VERSION de sw.js; se muestra en Ajustes para saber qué versión se está usando */
+var APP_VERSION = '9-31';   /* debe coincidir con VERSION de sw.js; se muestra en Ajustes para saber qué versión se está usando */
 
 /* CRÉDITOS (se editan aquí, en un solo lugar).
    equipo: una persona por renglón, en el orden en que aparecen.
@@ -110,7 +122,7 @@ var APP_VERSION = '9-28';   /* debe coincidir con VERSION de sw.js; se muestra e
 var CREDITOS = {
   titulo: 'Hecho en el laboratorio por…',
   equipo: [
-    { rol: 'Idea y concepto', corto: 'la idea', nombre: 'Soff Escalante', icono: 'idea', familias: 'Soff Escalante, biotecnóloga' },
+    { rol: 'Idea, concepto y texto', corto: 'la idea, el concepto y el texto', nombre: 'Soff Escalante', icono: 'idea', familias: 'Soff Escalante, biotecnóloga' },
     { rol: 'Desarrollo', corto: 'el código', nombre: 'Uriel Lara', icono: 'codigo', familias: 'Uriel Lara Guzmán, docente de Ciencias' }
   ]
 };

@@ -393,7 +393,7 @@ textarea#rs{margin:4px 18px;width:calc(100% - 36px);border:2px solid var(--line)
 .big small,.big .sub2{color:#fff}
 
 .name input{min-height:44px}
-.qhead .link,#l-exit,#q-exit,#c-exit,#vs-exit,#at-exit,#bq-exit,#du-exit{min-height:44px !important;min-width:44px;padding:0 8px}
+.qhead .link,#l-exit,#q-exit,#c-exit,#vs-exit,#ps-exit,#at-exit,#bq-exit,#du-exit{min-height:44px !important;min-width:44px;padding:0 8px}
 .voz{min-height:44px}
 main{display:contents}
 .qtext:focus,#bq-text:focus{outline:none}
@@ -913,11 +913,6 @@ html[data-tema=noche] .metacard.listo{background:linear-gradient(180deg,var(--su
 #du-body{display:flex;flex-direction:column;flex:1}
 #du-body .qsheet{display:flex;flex-direction:column}
 
-/* ===== Carrera de mascotas ===== */
-@keyframes carTurbo{from{opacity:.55;transform:scaleX(.7)}to{opacity:1;transform:scaleX(1.1)}}
-.carpos{margin:2px 18px 6px;text-align:center;color:var(--soft);font-size:.9rem;font-weight:700}
-/* la pista se queda fija arriba para ver la carrera mientras se contesta */
-
 /* ===== Laboratorio de bolsillo (sensores) ===== */
 .secv{display:block;width:100%;height:210px;border:2px solid var(--line);border-radius:18px;background:var(--surf)}
 .select{text-align:center}
@@ -934,7 +929,7 @@ html[data-tema=noche] .metacard.listo{background:linear-gradient(180deg,var(--su
 
 /* pantallas bajas (celular horizontal): las partes fijas arriba ocuparían media pantalla, mejor que se muevan con el contenido */
 @media (max-height:520px){
-  .phone[data-view=dar] .stage,.phone[data-view=carrera] .cartrack{position:static;box-shadow:none}
+  .phone[data-view=dar] .stage{position:static;box-shadow:none}
 }
 button,select,.opt,.cta,.gcard{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
@@ -954,80 +949,31 @@ section.gcard{width:auto}
 @media (max-width:300px){.nav button{font-size:.56rem}}
 .bar>:first-child{min-width:0;overflow-wrap:anywhere;line-height:1.15}
 
-/* ===== Gran premio de mascotas (kart visto desde arriba) ===== */
-.cartrack{position:relative;margin:6px 18px 4px;border-radius:22px;background:#2c7a4d;border:2px solid var(--line);overflow:hidden}
-.carmapa{position:relative;width:100%;aspect-ratio:340/130}
-.carsvg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.cagrass{fill:#2c7a4d}.cagrass2{fill:#25693f}.catree{fill:#1d5a37}
-.carkart{position:absolute;width:10.2%;aspect-ratio:30/20;transform:translate(-50%,-50%);z-index:2;will-change:left,top}
-.carkart.mio{z-index:3}
-.carkart .kro{position:absolute;inset:0}
-.carkart .kro svg{width:100%;height:100%;display:block;overflow:visible}
-.carkart.mio .kro svg{filter:drop-shadow(0 0 2.5px #fff)}
-.carkart .kbadge{position:absolute;left:52%;top:46%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:2px solid var(--kc,#444);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.carkart .kbadge svg{width:100%;height:100%;display:block}
-.kflama{position:absolute;right:88%;top:26%;width:95%;height:48%;border-radius:999px;background:linear-gradient(270deg,#ffd23f,#ff5a1f 60%,rgba(255,90,31,0));opacity:0}
-.carkart.turbo .kflama{opacity:1;animation:carTurbo .45s ease-in-out infinite alternate}
-.carkart.mal .kbadge{animation:carMal .5s}
-.carcaja{position:absolute;width:4.6%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(45deg);border-radius:20%;background:linear-gradient(135deg,#ffcf3f,#ff7a59 55%,#7b61ff);border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;z-index:1;animation:carCaja 1s ease-in-out infinite alternate}
-.carcaja b{display:block;transform:rotate(-45deg);color:#fff;font-weight:900;font-size:.62rem;line-height:1}
-.carcaja.pop{animation:carPop .45s forwards}
-.carhud{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;pointer-events:none;z-index:1}
-.carpuesto{min-width:44px;height:32px;padding:0 8px;border-radius:12px;background:#f5b800;color:#2a2200;font-weight:900;font-size:1.15rem;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
-.carpuesto.p2{background:#d2d7e3}.carpuesto.p3{background:#d08a4a;color:#fff}
-.carvuelta{color:#fff;font-weight:800;font-size:.62rem;letter-spacing:.06em;line-height:1.1;text-shadow:0 1px 3px rgba(0,0,0,.5)}
-.carvuelta b{font-size:.95rem;letter-spacing:0}
-.carsem{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:rgba(8,12,30,.9);z-index:40;cursor:pointer;color:#fff}
-.carsem .luces{display:flex;gap:8px;background:#10142e;border-radius:999px;padding:5px 10px}
-.carsem .luces i{width:15px;height:15px;border-radius:50%;background:#3a3f55;border:2px solid #fff}
-.carsem .luces i.on{background:#ff3b3b}.carsem .luces i.v.on{background:#2fd16b}
-.carsem b{font-size:1.9rem;font-weight:900;line-height:1.1}
-.carsem small{font-size:.7rem;opacity:.85}
-.carpos{margin:2px 18px 6px;text-align:center;color:var(--soft);font-size:.9rem;font-weight:700}
-.phone[data-view=carrera] .cartrack{position:sticky;top:var(--topH,60px);z-index:20;margin-top:0;border-radius:0 0 22px 22px;border-top:0;box-shadow:0 6px 12px -8px rgba(30,40,80,.45)}
-@keyframes carCaja{from{transform:translate(-50%,-50%) rotate(45deg) scale(.9)}to{transform:translate(-50%,-50%) rotate(45deg) scale(1.08)}}
-@keyframes carPop{to{transform:translate(-50%,-50%) rotate(45deg) scale(2.2);opacity:0}}
-@keyframes carMal{0%,100%{transform:translate(-50%,-50%)}25%{transform:translate(-62%,-50%)}75%{transform:translate(-38%,-50%)}}
-@media (prefers-reduced-motion:reduce){.carcaja,.carkart.turbo .kflama,.carkart.mal .kbadge{animation:none}}
-
-/* ===== Gran premio: vista POV (detrás del kart) ===== */
-.carmapa.pov{aspect-ratio:340/190;max-height:38vh;background:#7cc4ff}
-.carcv{position:absolute;inset:0;width:100%;height:100%;display:block}
-.carmapa.pov .carhud{left:8px;top:8px;transform:none;gap:6px}
-.carmapa.pov .carpuesto{min-width:38px;height:28px;font-size:1rem;border-radius:10px}
-.carmapa.pov .carvuelta{font-size:.56rem}.carmapa.pov .carvuelta b{font-size:.85rem}
-.carorden{position:absolute;right:6px;top:6px;display:flex;flex-direction:column;gap:3px;z-index:3;pointer-events:none}
-.carorden span{display:flex;align-items:center;gap:4px;background:rgba(16,20,46,.72);border-radius:999px;padding:2px 6px 2px 3px;border:2px solid transparent}
-.carorden span.mio{border-color:#ffd23f}
-.carorden em{font-style:normal;font-weight:900;font-size:.62rem;color:#fff;min-width:11px;text-align:center}
-.carorden svg{width:18px;height:18px;background:#fff;border-radius:50%;padding:1px;border:1.5px solid var(--kc,#444)}
-.povmio,.povr{position:absolute;width:22%;aspect-ratio:60/40}
-.povmio{left:50%;bottom:7%;transform:translateX(-50%);z-index:30;animation:povRebote .9s ease-in-out infinite alternate}
-.povr{transform-origin:50% 100%;will-change:left,top,transform}
-.povmio .kro,.povr .kro{position:absolute;inset:0}
-.povmio .kro svg,.povr .kro svg{width:100%;height:100%;display:block;overflow:visible}
-.povmio .kro svg{filter:drop-shadow(0 0 2px #fff)}
-.povmio .kbadge,.povr .kbadge{position:absolute;left:50%;top:27%;width:40%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:2px solid var(--kc,#444);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.povmio .kbadge svg,.povr .kbadge svg{width:100%;height:100%;display:block}
-.povmio .kflama{left:50%;right:auto;top:70%;width:22%;height:62%;transform:translateX(-50%);border-radius:0;background:radial-gradient(ellipse 50% 58% at 50% 16%,#fff3b0 0,#ffe27a 22%,#ff5a1f 62%,rgba(255,90,31,0) 90%);opacity:0}
-.povmio.turbo .kflama{opacity:1;animation:povLlama .3s ease-in-out infinite alternate}
-.povmio.mal{animation:povMal .5s}
-.carcaja.pv{width:10%;border-radius:22%;animation:none;transform-origin:50% 100%;will-change:left,top,transform}
-.carcaja.pv b{transform:none;font-size:.9rem}
-.carcaja.pv.pop{animation:carPopPov .45s forwards}
-@keyframes carPopPov{to{opacity:0;filter:brightness(2)}}
-@keyframes povRebote{from{transform:translateX(-50%) translateY(0)}to{transform:translateX(-50%) translateY(-2px)}}
-@keyframes povLlama{from{transform:translateX(-50%) scaleY(.75)}to{transform:translateX(-50%) scaleY(1.1)}}
-@keyframes povMal{0%,100%{transform:translateX(-50%)}25%{transform:translateX(-62%) rotate(-4deg)}75%{transform:translateX(-38%) rotate(4deg)}}
-@media (prefers-reduced-motion:reduce){.povmio,.povmio.turbo .kflama,.povmio.mal{animation:none}}
-@media (max-height:520px){.carmapa.pov{max-height:70vh}}
-
-.povmio .kdrv,.povr .kdrv{position:absolute;left:50%;top:-50%;width:62%;aspect-ratio:40/36;transform:translateX(-50%)}
-.povmio .kdrv svg,.povr .kdrv svg{width:100%;height:100%;display:block;overflow:visible}
-.povmio,.povr{width:26%}
-.povmio .kflama{top:72%}
-
-.povmio,.povr,.carkart,.carcaja,.carhud,.carorden{pointer-events:none}
+/* ===== Premio: paseo en kart (9-29) ===== */
+.carpos{margin:2px 18px 6px;text-align:center;color:var(--soft);font-size:.9rem;font-weight:700;min-height:1.3em}
+.pscene{position:relative;margin:6px 14px 4px;border-radius:22px;overflow:hidden;background:#7cc4ff;border:2px solid var(--line);aspect-ratio:340/230;max-height:46vh;width:calc(100% - 28px);touch-action:none;user-select:none;-webkit-user-select:none}
+#ps-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pskart{position:absolute;left:50%;bottom:4%;width:30%;aspect-ratio:60/40;transform:translateX(-50%);z-index:3;pointer-events:none;transition:transform .12s linear}
+.pskart .kro{position:absolute;inset:0}
+.pskart .kro svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 0 2px #fff)}
+.pskart .kdrv{position:absolute;left:50%;top:-50%;width:62%;aspect-ratio:40/36;transform:translateX(-50%)}
+.pskart .kdrv svg{width:100%;height:100%;display:block;overflow:visible}
+.pskart .kflama{position:absolute;left:50%;top:72%;width:22%;height:62%;transform:translateX(-50%);background:radial-gradient(ellipse 50% 58% at 50% 16%,#fff3b0 0,#ffe27a 22%,#ff5a1f 62%,rgba(255,90,31,0) 90%);opacity:0}
+.pskart.turbo .kflama{opacity:1;animation:psLlama .3s ease-in-out infinite alternate}
+@keyframes psLlama{from{transform:translateX(-50%) scaleY(.75)}to{transform:translateX(-50%) scaleY(1.1)}}
+.psstart{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:rgba(8,12,30,.62);color:#fff;cursor:pointer}
+.psstart b{font-size:1.9rem;font-weight:900;line-height:1.1}.psstart span{font-size:.9rem;font-weight:700}
+.psctl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 14px 2px}
+.psctl button{min-height:64px;border:0;border-radius:18px;background:var(--brand);color:#fff;font-weight:900;font-size:1.05rem;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 5px 0 rgba(0,0,0,.18);cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+.psctl button svg{width:26px;height:26px}
+.psctl button.on{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+html.contraste .psctl button{background:#003a9e}
+@media (prefers-reduced-motion:reduce){.pskart,.pskart.turbo .kflama{animation:none;transition:none}}
+@media (max-height:520px){.pscene{max-height:60vh}}
+.premios{margin:8px 18px 0;display:flex;flex-direction:column;gap:2px}
+.premios[hidden]{display:none}
+.premios-t{text-align:center;font-weight:800;font-size:.9rem;color:var(--soft);margin-top:4px}
+.premios .cta{margin:6px 0 0}
 
 .cta.premio{background:#b45309;color:#fff}
 html.contraste .cta.premio{background:#7a3300;color:#fff}
@@ -1048,3 +994,59 @@ html.contraste .cta.premio{background:#7a3300;color:#fff}
   #v-home .actions .big small{display:none}
   #v-home .actions .big .bic{margin:0;width:24px;height:24px}
 }
+
+/* ===== Identidad: nombre con estrella, personajes, ambiente, destello de entrada (9-30) ===== */
+.wm{display:inline-block;white-space:nowrap}
+.wm .wi{position:relative;display:inline-block;width:.17em;height:.5em;margin:0 .02em 0 .01em;background:currentColor;border-radius:.06em;vertical-align:baseline}
+.wm .wi svg{position:absolute;left:50%;top:calc(-.14em - .62em);width:.62em;height:.62em;margin-left:-.31em;overflow:visible;fill:#f2b705;stroke:#c98f00;stroke-width:1;transform-origin:50% 50%;animation:wmTw 5.5s ease-in-out infinite}
+@keyframes wmTw{0%,86%,100%{transform:scale(1) rotate(0);filter:none}91%{transform:scale(1.22) rotate(8deg);filter:drop-shadow(0 0 3px #ffe27a)}96%{transform:scale(.95) rotate(0)}}
+.noanim .wm .wi svg{animation:none}
+@media (prefers-reduced-motion:reduce){.wm .wi svg{animation:none}}
+.tagl{margin:6px 0 2px;text-align:center;font-size:.82rem;font-weight:800;letter-spacing:.5px;color:#7a6a3a}
+.tagl svg{width:.8em;height:.8em;vertical-align:-1px;fill:#f2b705}
+.amb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 4px}
+.ambc{border:2px solid var(--line);border-radius:18px;background:var(--surf);padding:7px 7px 9px;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer;min-width:0}
+.ambc[aria-pressed=true]{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 3px var(--brand-line)}
+.ambv{position:relative;display:block;border-radius:12px;overflow:hidden;aspect-ratio:276/150;background:#e5ecff}
+.ambv svg:first-child{width:100%;height:100%;display:block}
+.ambv .ambg{position:absolute;left:50%;top:50%;width:46%;height:auto;aspect-ratio:1;transform:translate(-50%,-52%)}
+.ambc b{display:block;margin-top:6px;font-size:.95rem}
+.ambc small{display:block;color:var(--soft);font-size:.74rem;line-height:1.25;font-weight:700}
+.tile svg.pjic{width:50px;height:50px}
+.tabs .tab{font-size:.74rem;padding:8px 1px}
+.cr-dos small{min-height:2.5em;display:flex;align-items:center;justify-content:center;line-height:1.2}
+/* Destello de entrada: el nombre con su estrella, cada vez que se abre la app. Se quita solo (también sin JavaScript) y se salta con un toque. */
+.splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(120% 90% at 50% 40%,#2a2f6e 0%,#141a45 55%,#0a0e2c 100%);color:#fff;animation:splOut .55s ease 2.35s forwards;touch-action:manipulation}
+.splash.fuera{animation:splOut .3s ease forwards}
+@keyframes splOut{to{opacity:0;visibility:hidden}}
+.splash .fondo{position:absolute;inset:0;pointer-events:none}
+.splash .fondo i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.7;animation:splTw 2.4s ease-in-out infinite}
+@keyframes splTw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:.95;transform:scale(1.25)}}
+.splash .nom{position:relative;font-weight:900;font-size:clamp(2.6rem,15vw,4.4rem);letter-spacing:.5px;line-height:1;opacity:0;animation:splIn .7s ease .25s forwards}
+@keyframes splIn{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+.splash .nom .wi{position:relative;display:inline-block;width:.17em;height:.5em;margin:0 .02em 0 .01em;background:#fff;border-radius:.06em;vertical-align:baseline}
+.splash .nom .est{position:absolute;left:50%;top:calc(-.14em - .74em);width:.74em;height:.74em;margin-left:-.37em}
+.splash .nom .est svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:#fff3bf;stroke:#ffd84d;stroke-width:.8;filter:drop-shadow(0 0 .12em #ffe27a);transform-origin:50% 50%;animation:splStar 1.5s ease-in-out .5s 2 both}
+@keyframes splStar{0%{transform:scale(0) rotate(-40deg);opacity:0}25%{transform:scale(1.5) rotate(0);opacity:1}45%{transform:scale(.88) rotate(6deg)}62%{transform:scale(1.18) rotate(-4deg)}80%{transform:scale(.95)}100%{transform:scale(1) rotate(0);opacity:1}}
+.splash .nom .est b{position:absolute;left:50%;top:50%;background:linear-gradient(90deg,transparent,#fff,transparent);height:2px;width:4.2em;margin:-1px 0 0 -2.1em;border-radius:2px;transform:scaleX(0);opacity:0;animation:splRay 1.5s ease-in-out .5s 2 both;pointer-events:none}
+.splash .nom .est b+b{height:4.2em;width:2px;margin:-2.1em 0 0 -1px;background:linear-gradient(180deg,transparent,#fff,transparent);transform:scaleY(0)}
+@keyframes splRay{0%{transform:scaleX(0);opacity:0}25%{transform:scaleX(1);opacity:.95}70%{transform:scaleX(.45);opacity:.35}100%{transform:scaleX(0);opacity:0}}
+.splash .est b+b{animation-name:splRayV}
+@keyframes splRayV{0%{transform:scaleY(0);opacity:0}25%{transform:scaleY(1);opacity:.95}70%{transform:scaleY(.45);opacity:.35}100%{transform:scaleY(0);opacity:0}}
+.splash .lema{font-size:.95rem;font-weight:800;letter-spacing:.6px;color:#cfd4ff;opacity:0;animation:splIn .7s ease 1.1s forwards}
+.splash.quieto,.splash.quieto *{animation-duration:.01s!important;animation-delay:0s!important}
+.splash.quieto{animation:splOut .4s ease 1.2s forwards!important}
+@media (prefers-reduced-motion:reduce){.splash,.splash *{animation-duration:.01s!important;animation-delay:0s!important}.splash{animation:splOut .4s ease 1.2s forwards!important}}
+
+/* Telescopio del observatorio: toca y abre el Cielo (solo en la pantalla de inicio) */
+#teleG{cursor:pointer;outline:none;pointer-events:none}.phone[data-view=home] #teleG{pointer-events:auto}
+#teleG:focus-visible rect{stroke:#ffe27a;stroke-width:2;stroke-dasharray:4 3;fill:rgba(255,226,122,.12)}
+
+/* Científicas */
+.cartag.cient{padding-top:22px}.cartag.cient .crol{display:block;font-weight:900;color:var(--brand-d);margin-bottom:2px}.cartag.cient .cdia{font-weight:800;font-size:.85rem;color:var(--brand-d);margin-top:8px}
+.al-cient-t{margin:18px 0 2px;font-size:1.05rem;font-weight:900;color:var(--ink);text-align:center}.al-cient-p{margin:0 0 8px;text-align:center;font-size:.88rem;color:var(--soft)}
+/* Cartas del álbum en tema noche: fondo oscuro para que el texto claro se lea (antes el degradado empezaba casi blanco) */
+html[data-tema=noche] .carta{background:linear-gradient(160deg,color-mix(in srgb,var(--brand) 26%,var(--surf)),var(--surf))}
+html[data-tema=noche] .carta.rara{background:linear-gradient(160deg,#4a3f17,var(--surf))}
+html[data-tema=noche] .carta.epica{background:linear-gradient(160deg,#4a2060,#222a5a)}
+html[data-tema=noche] .carta.lock{background:var(--surf2)}

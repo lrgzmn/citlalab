@@ -9,10 +9,14 @@ var tab = 'color', quiz = null, bloqueo = false;
 function colorDe(s) { return COLORES.filter(function (c) { return c.id === s.color; })[0] || COLORES[0]; }
 var petKey = '';
 function renderEscena() {
-  var s = cur(), w = cuartoCol(paredDe(s.pared));
+  var s = cur(), w = s.amb === 'obs' ? { a: '#0d1233', b: '#3a3c86' } : cuartoCol(paredDe(s.pared));
   $('stage').style.background = 'linear-gradient(180deg,' + w.a + ',' + w.b + ')';
   $('roomG').innerHTML = roomMk(s);
+  var tg = $('teleG'), on = typeof OBS_TELE !== 'undefined' && OBS_TELE; tg.style.display = on ? '' : 'none'; tg.tabIndex = on ? 0 : -1;
 }
+function irCieloTele() { var ph = document.querySelector('.phone'); if (ph && ph.getAttribute('data-view') !== 'home') return; try { SFX.up(); } catch (e) {} go('cielo'); }
+$('teleG').addEventListener('click', irCieloTele);
+$('teleG').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); irCieloTele(); } });
 function renderPet() {
   var s = cur(), m = MAT[ST.activa], col = colorDe(s), svg = $('pet'), vis = s.vis;
   if ($('nm') && document.activeElement !== $('nm')) $('nm').value = s.name;   /* el nombre siempre es el de la mascota que se está viendo */
@@ -38,11 +42,14 @@ function renderPet() {
   $('gBrow').innerHTML = s.gender === 'm' ? BROW : '';
   setMouth('smile');
   function vv(id, on) { var e = $(id); if (e) e.setAttribute('visibility', on ? 'visible' : 'hidden'); }
-  var r = s.ropa, cubre = r.indexOf('gorro') > -1 || r.indexOf('corona') > -1;
+  var r = s.pj ? [] : s.ropa, cubre = r.indexOf('gorro') > -1 || r.indexOf('corona') > -1;   /* un personaje reemplaza la ropa mientras se lleva puesto */
   vv('gGafas', r.indexOf('gafas') > -1); vv('gMono', r.indexOf('mono') > -1); vv('gGorro', r.indexOf('gorro') > -1);
   vv('gBata', r.indexOf('bata') > -1); vv('gCorona', r.indexOf('corona') > -1); vv('gAureola', r.indexOf('aureola') > -1);
   vv('gMonito', r.indexOf('monito') > -1 && !cubre);
   vv('gAud', r.indexOf('audifonos') > -1 && !cubre);
+  var P = s.pj ? pjMk(s.pj, m.creature, vis) : null;
+  if ($('gPjB')) $('gPjB').innerHTML = P ? P.b : '';
+  if ($('gPj')) $('gPj').innerHTML = P ? '<g aria-hidden="true">' + P.f + '</g>' : '';
   var sc = vis === 1 ? .9 : vis === 3 ? 1.03 : 1;
   $('gScale').setAttribute('transform', 'translate(100,176) scale(' + sc + ') translate(-100,-176)');
   vv('gSpark', vis === 3);
@@ -511,7 +518,7 @@ function fin(o) {
   } else { u.hidden = true; c.hidden = true; }
   if (antes === 0 && et1 >= 1) { petKey = ''; $('pet').innerHTML = origenMk(MAT[ST.activa].creature, 1); petKey = 'egg|ceremonia'; renderEscena(); } else renderPet();
   renderTop(); go('res');
-  var pr = $('r-premio'); pr.hidden = !o.perfecto; if (o.perfecto) pr.onclick = function () { iniciarVasos(); };
+  $('r-premios').hidden = !o.perfecto; if (o.perfecto) { $('r-premio').onclick = function () { iniciarVasos(); }; $('r-premio2').onclick = function () { iniciarPaseo(); }; }
   if (et1 > s.vis) { if (s.vis === 0) eclosion(); else evolucionar(); }
   else if (sel.length) { confeti(80); SFX.up(); }
   else if (o.festejo) { confeti(60); SFX.ok(); }
@@ -937,15 +944,17 @@ function segHTML(id, onchange) {
 }
 function dibujaGrid() {
   var s = cur(), g = $('grid'); g.innerHTML = '';
-  if (s.vis === 0 && tab !== 'color') { var p = el('p', 'hint', 'Los ojos y la ropa se estrenan cuando ' + s.name + ' se transforme. Mientras tanto, elige su color.'); p.style.gridColumn = '1/-1'; g.appendChild(p); return; }
+  if (tab === 'amb') { dibujaAmbiente(g, s); return; }
+  if (s.vis === 0 && tab !== 'color') { var p = el('p', 'hint', 'Los ojos, la ropa y los personajes se estrenan cuando ' + s.name + ' se transforme. Mientras tanto, elige su color.'); p.style.gridColumn = '1/-1'; g.appendChild(p); return; }
   LISTAS[tab].filter(function (it) { return true; }).forEach(function (it) {
     var ok = abierto(s, tab, it), b = el('button', 'tile' + (ok ? '' : ' lock') + (ok && s.nuevos[tab + '|' + it.id] ? ' nuevo' : ''));
-    var on = tab === 'ropa' ? (s.ropa.indexOf(it.id) > -1 || (it.id === 'nada' && s.ropa.length === 0)) : s[tab] === it.id;
+    var on = tab === 'ropa' ? (s.ropa.indexOf(it.id) > -1 || (it.id === 'nada' && s.ropa.length === 0)) : tab === 'pj' ? (s.pj || 'sin') === it.id : s[tab] === it.id;
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
     var ic = '';
     if (tab === 'color') ic = '<span class="sw" style="background:' + (it.c === 'galaxia' ? 'linear-gradient(135deg,#3b2a8f,#8b4fd8,#ff7ac3)' : it.c) + '"></span>';
     if (tab === 'ojos') ic = iconoOjos(it.id);
     if (tab === 'ropa') ic = iconoRopa(it.id);
+    if (tab === 'pj') ic = it.id === 'sin' ? iconoRopa('nada') : pjIcono(it.id, colorDe(s).c === 'galaxia' ? '#8b4fd8' : colorDe(s).c);
     b.innerHTML = ic + '<span>' + it.n + '</span>' + (ok ? '' : '<span class="lk" aria-hidden="true">🔒</span>');
     b.setAttribute('aria-label', it.n + (ok ? '' : ' (bloqueado)'));
     b.onclick = function () {
@@ -953,11 +962,24 @@ function dibujaGrid() {
       if (!ok) { h.className = 'hint err'; h.textContent = falta(s, it); return; }
       h.className = 'hint'; delete s.nuevos[tab + '|' + it.id];
       if (tab === 'ropa') { if (it.id === 'nada') s.ropa = []; else { var i = s.ropa.indexOf(it.id); if (i > -1) s.ropa.splice(i, 1); else s.ropa.push(it.id); } h.textContent = 'Puedes combinar varias prendas.'; }
+      else if (tab === 'pj') { s.pj = it.id === 'sin' ? '' : it.id; h.textContent = it.id === 'sin' ? 'Sin personaje: vuelve tu ropa.' : it.n + ' puesto. Mientras lo lleve, la ropa se guarda.'; }
       else { s[tab] = it.id; h.textContent = it.n + ' puesto.'; }
-      SFX.pop(); vibra(8); guardar(); renderPet(); dibujaGrid(); if (tab === 'ropa') reaccion();
+      SFX.pop(); vibra(8); guardar(); renderPet(); dibujaGrid(); if (tab === 'ropa' || tab === 'pj') reaccion();
     };
     g.appendChild(b);
   });
+}
+/* Ambiente: dos opciones por materia, la habitación de siempre o el observatorio con las estrellas de la materia. */
+function dibujaAmbiente(g, s) {
+  var w = el('div', 'amb'); w.style.gridColumn = '1/-1';
+  [['hab', 'Habitación', 'El cuarto de siempre, con su zócalo de azulejo y bordado.'], ['obs', 'Observatorio', 'Estación nocturna: tus estrellas se encienden al repasar.']].forEach(function (o) {
+    var on = (s.amb || 'hab') === o[0], b = el('button', 'ambc'); b.type = 'button'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', o[1] + '. ' + o[2]);
+    var sv = ambMini(o[0], ST.activa), gl = glifo(MAT[ST.activa].creature).replace('<svg ', '<svg class="ambg" ');
+    b.innerHTML = '<span class="ambv">' + sv + gl + '</span><b>' + o[1] + '</b><small>' + o[2] + '</small>';
+    b.onclick = function () { s.amb = o[0]; $('hint').className = 'hint'; $('hint').textContent = o[1] + ' puesto para ' + s.name + '.'; SFX.pop(); vibra(8); guardar(); renderEscena(); dibujaGrid(); };
+    w.appendChild(b);
+  });
+  g.appendChild(w);
 }
 function renderCustom() {
   segHTML('seg2', function () { petKey = ''; renderPet(); renderCustom(); });
@@ -1018,7 +1040,7 @@ function renderProg() {
   $('hab-sub').hidden = !hayH; hb.hidden = !hayH;
   HAB_ORDEN.forEach(function (h) { var p = habPct(s, h); if (p != null) barra(hb, HAB_CORTO[h], p, 'var(--brand)', p + '%'); });
   var tot = 0, ab = 0; Object.keys(LISTAS).forEach(function (k) { listaDe(k, ST.activa).forEach(function (it) { tot++; if (abierto(s, k, it)) ab++; }); });
-  $('coll').textContent = ab + ' de ' + tot + ' objetos desbloqueados entre colores, ojos, ropa, paredes y decoración del cuarto de ' + s.name + '.';
+  $('coll').textContent = ab + ' de ' + tot + ' objetos desbloqueados entre colores, ojos, ropa, personajes, paredes y decoración del cuarto de ' + s.name + '.';
 }
 
 /* ============ AJUSTES ============ */

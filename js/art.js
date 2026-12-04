@@ -76,13 +76,13 @@ function buildPet(type,st){
    '<g id="gCorona" visibility="hidden"><path d="M70 62 L76 34 L90 50 L100 28 L110 50 L124 34 L130 62 Z" fill="#ffc933" stroke="#e6a400" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="46" r="4" fill="#ff5d8f"/></g>'+
    '<g id="gAureola" visibility="hidden"><ellipse cx="100" cy="46" rx="30" ry="8" fill="none" stroke="#ffd84d" stroke-width="6"/></g>';
   return defs+'<ellipse cx="100" cy="178" rx="52" ry="8" fill="rgba(30,40,80,.14)"/>'+aura+
-   '<g id="gScale"><g id="gReact"><g class="bob">'+(type==='neurona'?'<g transform="translate(-8,0)">':'')+back+body+
+   '<g id="gScale"><g id="gReact"><g class="bob">'+(type==='neurona'?'<g transform="translate(-8,0)">':'')+back+'<g id="gPjB"></g>'+body+
    '<g clip-path="url(#clipB)"><g id="gBata" visibility="hidden">'+bata+'</g></g>'+
    '<g transform="translate(0,'+C.fdy+')"><ellipse cx="'+C.ch[0]+'" cy="118" rx="9" ry="6" fill="#ff8fb3" opacity=".6"/><ellipse cx="'+C.ch[1]+'" cy="118" rx="9" ry="6" fill="#ff8fb3" opacity=".6"/>'+
    '<g id="gEyes"></g><g id="gLash"></g><g id="gBrow"></g><g id="gMouth"></g>'+
    '<g id="gGafas" visibility="hidden"><circle cx="80" cy="102" r="15" fill="rgba(255,255,255,.28)" stroke="#232a40" stroke-width="4"/><circle cx="120" cy="102" r="15" fill="rgba(255,255,255,.28)" stroke="#232a40" stroke-width="4"/><path d="M95 102 H105" stroke="#232a40" stroke-width="4" stroke-linecap="round"/></g></g>'+
    front+'<g transform="'+C.neck+'"><g id="gMono" visibility="hidden"><path d="M100 150 L80 140 L80 162 Z M100 150 L120 140 L120 162 Z" fill="#2f3858"/><circle cx="100" cy="150" r="6" fill="#1d2440"/></g></g>'+
-   '<g transform="'+C.head+'">'+head+'</g>'+extra+(type==='neurona'?'</g>':'')+'</g></g></g>'+
+   '<g transform="'+C.head+'">'+head+'</g><g id="gPj"></g>'+extra+(type==='neurona'?'</g>':'')+'</g></g></g>'+
    '<g id="gSpark" visibility="hidden" fill="#ffd84d"><path class="twinkle" d="M24 40 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/><path class="twinkle" style="animation-delay:-.6s" d="M170 30 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/><path class="twinkle" style="animation-delay:-1.2s" d="M176 120 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/></g>';
 }
 /* FORMA INICIAL (etapa 0) de cada mascota. Cada una empieza como algo real de su materia, no como un huevo:
@@ -201,7 +201,7 @@ function bossMk(est){
 }
 
 /* ================= CUARTO ================= */
-var SLOTS = {A:[-14,58],B:[-12,146],C:[214,58],D:[212,146]};
+var SLOTS = {A:[-14,58],B:[-12,132],C:[214,58],D:[212,132]};   /* B y D son de piso: quedan apoyados sobre el zócalo, sin taparlo */
 function paredDe(id){ return PAREDES.filter(function(x){return x.id===id;})[0]||PAREDES[0]; }
 /* colores del cuarto: de noche se oscurecen las paredes, el piso y la alfombra */
 function cuartoCol(w){
@@ -246,19 +246,93 @@ function ambienteMk(mat,lugar){
   }
   return s;
 }
+
+/* ---------- Zócalo de la habitación: azulejo (talavera) y bordado de punto de cruz, alternados ---------- */
+var TZ_AZ = '#1f3f9a', TZ_CL = '#7ea6e0', TZ_CR = '#fbf6ea', TZ_RJ = '#c62f23';
+function tzNum(n){ return (Math.round(n*100)/100).toString(); }
+function tzPetalo(ang, L, W){
+  var f=tzNum;
+  return '<g transform="translate(7,7) rotate('+ang+')"><path d="M0 0C'+f(W)+' '+f(-L*.3)+' '+f(W*.8)+' '+f(-L*.85)+' 0 '+f(-L)+'C'+f(-W*.8)+' '+f(-L*.85)+' '+f(-W)+' '+f(-L*.3)+' 0 0Z" fill="'+TZ_AZ+'"/>'+
+    '<path d="M0 '+f(-L*.12)+'C'+f(W*.45)+' '+f(-L*.35)+' '+f(W*.35)+' '+f(-L*.75)+' 0 '+f(-L*.92)+'C'+f(-W*.35)+' '+f(-L*.75)+' '+f(-W*.45)+' '+f(-L*.35)+' 0 '+f(-L*.12)+'Z" fill="'+TZ_CL+'"/></g>';
+}
+var TZ_AZ_MK = (function(){
+  var t='<rect width="14" height="14" fill="'+TZ_CR+'" stroke="'+TZ_AZ+'" stroke-width=".9"/>';
+  [0,90,180,270].forEach(function(a){ t+=tzPetalo(a, 5.04, 1.82); });
+  return t+'<circle cx="7" cy="7" r=".98" fill="'+TZ_AZ+'"/>';
+})();
+var TZ_BO_MK = (function(){
+  var u=1.47, o=(14-7*u)/2, t='<rect width="14" height="14" fill="'+TZ_CR+'" stroke="'+TZ_RJ+'" stroke-width=".9"/>';
+  ['...#...','..###..','.#.#.#.','#######','.#.#.#.','..###..','...#...'].forEach(function(r,j){ for(var i=0;i<7;i++) if(r.charAt(i)==='#') t+='<rect x="'+tzNum(o+i*u)+'" y="'+tzNum(o+j*u)+'" width="'+tzNum(u*.92)+'" height="'+tzNum(u*.92)+'" fill="'+TZ_RJ+'"/>'; });
+  return t;
+})();
+function zocaloMk(K){
+  var h='<defs><g id="tzAz">'+TZ_AZ_MK+'</g><g id="tzBo">'+TZ_BO_MK+'</g></defs><rect x="-300" y="150" width="800" height="14" fill="'+K.zoc+'"/>';
+  for(var k=-18;k<32;k++) h+='<use href="#'+(k%2?'tzBo':'tzAz')+'" x="'+(k*14)+'" y="150"/>';
+  if(temaNoche()) h+='<rect x="-300" y="150" width="800" height="14" fill="#0f1330" opacity=".45"/>';
+  return h;
+}
+
+/* ---------- Observatorio ("Estación nocturna"): el cielo de la materia con sus estrellas de verdad ----------
+   Es una opción del ambiente (Personalizar). Fondo calmado: estrellas, luna y el telescopio, que abre el Cielo con la constelación de la materia. */
+function obsColores(K){
+  var o={}, k; for(k in K) o[k]=K[k];
+  o.a='#0d1233'; o.b='#3a3c86'; o.d='#7d8ad0'; o.zoc='#1b2054'; o.zoc2='#5d66b8'; o.piso='#2b2557'; o.piso2='#262040'; o.linea='#383070'; o.hal='#8fa0ff'; o.halop=.28;
+  return o;
+}
+function estrella4(R){ var r=R*.28; return 'M0 '+(-R)+' Q'+r+' '+(-r)+' '+R+' 0 Q'+r+' '+r+' 0 '+R+' Q'+(-r)+' '+r+' '+(-R)+' 0 Q'+(-r)+' '+(-r)+' 0 '+(-R)+'Z'; }
+var OBS_CAP='', OBS_TELE=false;
+function obsCieloMk(s){
+  OBS_CAP='';
+  var mat=ST.activa, h='', i, sd=mat.length*131+7, est=[];
+  try{ est=estrellasDe(s,mat)||[]; }catch(e){ est=[]; }
+  var V=window.OBS_V||'c'; for(i=0;i<(V==='a'?34:V==='b'?16:22);i++){ sd=(sd*9301+49297)%233280; var x=-30+sd/233280*270; sd=(sd*9301+49297)%233280; var y=4+sd/233280*140; h+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(i%5===0?1.3:.8)+'" fill="#fff" opacity="'+(i%3?.5:.85)+'"/>'; }
+  var luna=(typeof lunaSVG==='function')?lunaSVG(lunaEdad(new Date()),10).replace('<svg viewBox','<svg x="154" y="12" width="18" height="18" viewBox'):'<circle cx="163" cy="21" r="8" fill="#fff6c9"/>';
+  h+=luna;
+  /* El fondo queda limpio: la constelación completa vive en la pestaña Cielo (se llega tocando el telescopio). Aquí solo se cuenta cuántas estrellas están encendidas. */
+  if(est.length){ var lit=0; est.forEach(function(e){ if(e.nivel>0) lit++; }); OBS_CAP=lit+' de '+est.length+' estrellas'; }
+  return h;
+}
+function obsZocaloMk(K){
+  return '<rect x="-300" y="150" width="800" height="14" fill="'+K.zoc+'"/><rect x="-300" y="150" width="800" height="2.4" fill="'+K.zoc2+'"/>'+
+    '<g><rect x="-37" y="151.4" width="78" height="11.2" rx="3" fill="#d9a441" stroke="#8a6200" stroke-width="1"/><rect x="-35" y="152.8" width="74" height="8.4" rx="2" fill="none" stroke="#fff1b5" stroke-width=".5" opacity=".8"/>'+
+    '<text x="2" y="159.6" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-weight="800" font-size="7" letter-spacing=".3" fill="#4a3300">citlali · звезда</text></g>'+
+    (OBS_CAP?'<text x="234" y="159.4" text-anchor="end" font-family="Nunito,system-ui,sans-serif" font-weight="800" font-size="6.8" fill="#cfd4ff">'+OBS_CAP+'</text>':'');
+}
+function obsTelescopioMk(){
+  OBS_TELE=true;
+  return '<g transform="translate(0,-9)"><g stroke="#8c97b5" stroke-width="2" stroke-linecap="round"><path d="M186 126L172 158M186 126L202 158M186 126L187 158"/></g>'+
+    '<g transform="translate(186,126) rotate(-38)"><rect x="-7" y="-42" width="14" height="46" rx="4" fill="#cfd6e6" stroke="#8c97b5" stroke-width="2"/><rect x="-9" y="-46" width="18" height="8" rx="3" fill="#aeb8d4" stroke="#8c97b5" stroke-width="2"/><rect x="-5" y="-12" width="10" height="5" fill="#e63946"/></g><circle cx="186" cy="126" r="4" fill="#8c97b5"/></g>';
+}
+/* Miniatura de cada ambiente para elegirlo en Personalizar (no usa los mismos id que la escena de verdad). */
+function ambMini(tipo, mat){
+  var m=MAT[mat], h='<svg viewBox="-38 0 276 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">', i;
+  if(tipo==='obs'){
+    h+='<rect x="-40" y="-2" width="320" height="152" fill="#1a2058"/><rect x="-40" y="-2" width="320" height="60" fill="#0d1233"/>';
+    [[-20,20],[20,40],[60,12],[150,28],[200,16],[222,60],[-10,90],[40,110],[130,100],[215,110],[90,60]].forEach(function(p,k){ h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(k%3?1.3:2)+'" fill="#fff" opacity=".8"/>'; });
+    h+='<g transform="translate(170,100)"><path d="M16 28 L2 60 M16 28 L30 60" stroke="#8c97b5" stroke-width="3"/><g transform="translate(16,28) rotate(-38)"><rect x="-7" y="-42" width="14" height="46" rx="4" fill="#cfd6e6" stroke="#8c97b5" stroke-width="2"/></g></g>';
+    h+='<circle cx="200" cy="20" r="11" fill="#fff4c9"/><circle cx="207" cy="16" r="10" fill="#1a2058"/><rect x="-40" y="150" width="320" height="14" fill="#1b2054"/><rect x="-40" y="150" width="320" height="2.4" fill="#5d66b8"/><rect x="-37" y="151.4" width="78" height="11.2" rx="3" fill="#d9a441"/><rect x="-40" y="164" width="320" height="40" fill="#2b2557"/>';
+  } else {
+    h+='<rect x="-40" y="-2" width="320" height="152" fill="#e5ecff"/><path d="M136 74 V40 Q136 26 150 26 H174 Q188 26 188 40 V74 Z" fill="#9fd6f5" stroke="#cdb48a" stroke-width="4"/><rect x="132" y="74" width="60" height="5" rx="2.5" fill="#cdb48a"/><rect x="-40" y="150" width="320" height="14" fill="#b9c7ea"/>';
+    for(i=-3;i<20;i++) h+='<rect x="'+(i*14)+'" y="150" width="14" height="14" fill="'+TZ_CR+'" stroke="'+(i%2?TZ_RJ:TZ_AZ)+'" stroke-width="1.4"/><circle cx="'+(i*14+7)+'" cy="157" r="3" fill="'+(i%2?TZ_RJ:TZ_AZ)+'"/>';
+    h+='<rect x="-40" y="164" width="320" height="40" fill="#ecd2a8"/>';
+  }
+  h+='<ellipse cx="100" cy="184" rx="70" ry="10" fill="'+mezclaHex(m.brand,'#ffffff',.5)+'"/></svg>';
+  return h;
+}
 function roomMk(s){
-  var w=paredDe(s.pared), K=cuartoCol(w); w={a:K.a,b:K.b,d:K.d};
+  OBS_TELE=false;
+  var obs=s.amb==='obs', w=paredDe(s.pared), K=cuartoCol(w); if(obs) K=obsColores(K); w={a:K.a,b:K.b,d:K.d};
   var h='<defs><linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+w.a+'"/><stop offset="1" stop-color="'+w.b+'"/></linearGradient>'+
-    '<radialGradient id="gHalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity="'+(temaNoche()?.35:.9)+'"/><stop offset=".45" stop-color="'+K.hal+'" stop-opacity="'+K.halop+'"/><stop offset="1" stop-color="'+K.hal+'" stop-opacity="0"/></radialGradient>'+
+    '<radialGradient id="gHalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity="'+((temaNoche()||obs)?.35:.9)+'"/><stop offset=".45" stop-color="'+K.hal+'" stop-opacity="'+K.halop+'"/><stop offset="1" stop-color="'+K.hal+'" stop-opacity="0"/></radialGradient>'+
     '<linearGradient id="gSomb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>'+
     '<rect x="-300" y="-40" width="800" height="202" fill="url(#gWall)"/><g fill="'+w.d+'" opacity=".55">';
-  for(var i=0;i<14;i++) for(var j=0;j<6;j++) h+='<circle cx="'+(-100+i*32+(j%2)*16)+'" cy="'+(6+j*28)+'" r="2.2"/>';
+  if(!obs) for(var i=0;i<14;i++) for(var j=0;j<6;j++) h+='<circle cx="'+(-100+i*32+(j%2)*16)+'" cy="'+(6+j*28)+'" r="2.2"/>';
   h+='</g>';
-  h+=ventanaMk();
+  h+=(obs?obsCieloMk(s):ventanaMk());
   /* resplandor detrás de la mascota */
   h+='<circle cx="100" cy="104" r="104" fill="url(#gHalo)"/>';
   /* zoclo y piso de duela */
-  h+='<rect x="-300" y="150" width="800" height="14" fill="'+K.zoc+'"/><rect x="-300" y="150" width="800" height="3" fill="'+K.zoc2+'" opacity=".8"/>'+
+  h+=(obs?obsZocaloMk(K):zocaloMk(K))+
      '<rect x="-300" y="164" width="800" height="120" fill="'+K.piso+'"/><rect x="-300" y="164" width="800" height="9" fill="url(#gSomb)"/>'+
      '<path d="M-300 178 H500 M-300 191 H500" stroke="'+K.linea+'" stroke-width="1.6"/>';
   var sj=''; for(var k=-8;k<12;k++){ sj+='M'+(k*34+(k%2?12:-4))+' 164 V178 M'+(k*34+(k%2?-6:14))+' 178 V191 M'+(k*34+(k%2?10:-2))+' 191 V210 '; }
@@ -268,7 +342,7 @@ function roomMk(s){
   /* lugares ocupados por objetos del alumno (mismas reglas que al dibujarlos) */
   var ocup={};
   ['A','B','C','D'].forEach(function(k){ var id=s.decor[k], it=id&&DECOR.filter(function(d){return d.id===id;})[0]; if(!it) return; if(it.mat&&it.mat!=='todas'&&it.mat!==ST.activa) return; if(it.req&&it.req.k==='etapa'&&(s.vis||0)<it.req.v) return; ocup[k]=1; });
-  ['A','D'].forEach(function(k){ if(!ocup[k]) h+=ambienteMk(ST.activa,k); });
+  ['A','D'].forEach(function(k){ if(ocup[k]) return; if(obs){ if(k==='D') h+=obsTelescopioMk(); return; } h+=(k==='D'?'<g transform="translate(0,-9)">'+ambienteMk(ST.activa,k)+'</g>':ambienteMk(ST.activa,k)); });
   ['A','B','C','D'].forEach(function(k){
     var id=s.decor[k]; if(!id) return;
     var it=DECOR.filter(function(d){return d.id===id;})[0];

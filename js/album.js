@@ -1,7 +1,7 @@
 /* ÁLBUM DE CARTAS.
    Una carta por ficha, de la materia de esa ficha. Se gana con el sello de la ficha. Cada dato curioso es de la misma materia. */
 var CARTAS = {
-  b1: { ic: 'celula', d: 'Las neuronas con mielina pueden conducir impulsos a más de 100 metros por segundo: casi 400 kilómetros por hora.' },
+  b1: { ic: 'celula', d: 'Las neuronas con mielina pueden conducir impulsos a más de 100 metros por segundo: más de 360 kilómetros por hora.' },
   b2: { ic: 'gota', d: 'El espacio entre dos neuronas (la sinapsis) mide apenas unos 20 a 40 nanómetros: es más de mil veces más delgado que un cabello.' },
   b3: { ic: 'celula', d: 'El cerebro sigue madurando hasta cerca de los 25 años, por eso cuidarlo en la adolescencia importa tanto.' },
   b4: { ic: 'hoja', d: 'Al hacer ejercicio el cuerpo libera endorfinas, sustancias que ayudan a sentirnos mejor.' },

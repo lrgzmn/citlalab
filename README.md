@@ -76,7 +76,7 @@ La app se revisó con la herramienta automática axe-core en todas sus pantallas
 - **Alto contraste**: texto negro sobre blanco, bordes marcados y un azul fuerte para todas las materias (cumple el contraste reforzado 7:1 en las pantallas principales).
 - **Tipo de letra**: Normal, "Fácil de leer" (Atkinson Hyperlegible, pensada para que cada letra se distinga de las demás, útil para baja visión o lectura cansada, con más espacio entre letras y palabras) y "Dislexia" (OpenDyslexic, con más espacio). La evidencia sobre las letras especiales es mixta; lo que más ayuda es el espacio, y por eso las dos opciones lo aumentan. Las fuentes van dentro de la app (`fonts/`, licencia SIL Open Font) y funcionan sin internet.
 - **Leer preguntas en voz alta**: botón "Escuchar la pregunta" y "Escuchar la explicación", y un ajuste para que se lean solas. Solo se usan voces en español que ya viven en el dispositivo (nada se manda a ningún servidor); si no hay una, los botones no aparecen.
-- **Juegos tranquilos**: en el premio "Dónde está la mascota" hay menos cambios y los vasos van más despacio. La voz también habla más lento.
+- **Juegos tranquilos**: en el premio "Dónde está la mascota" hay menos cambios, los vasos y el paseo en kart van más despacio. La voz también habla más lento.
 - **Elegir en vez de escribir**: en "Explícalo con tus palabras" el estudiante puede tocar las ideas correctas (entre ideas falsas) en lugar de teclear. Siempre hay un enlace para cambiar de modo. Requiere agregar `falsas` en cada lectura (ver `data/PLANTILLA_lectura.js`).
 - **Dibujos en las preguntas**: cada tema puede llevar un dibujo (`icono` en la plantilla de ficha). Son decorativos: la pregunta se entiende solo con el texto. Se pueden quitar en Ajustes.
 - El acierto y el error nunca dependen solo del color (llevan ✓/✗ y texto).
@@ -137,13 +137,23 @@ Cada materia tiene su lista de juegos en la pestaña **Jugar**. No necesitan dat
 - **Álbum de cartas**: una carta con dato curioso por cada ficha repasada.
 - **Duelo**: reta a un compañero, por turnos en un celular o con un código.
 - **Hora de dormir**: se abre desde el botón "Dormir" de la mascota; funciona siempre, incluso antes de que haya fichas. Solo da felicidad, no puntos de nivel.
-- **Premio: Dónde está la mascota** (9-27): ya no está en la lista de juegos. Aparece como botón "Premio" en la pantalla de resultados cuando una ronda de preguntas sale perfecta (repaso, ruta, verdadero o falso, alimenta a tu mascota, plato, neurona, separar, disolución, conversiones, línea del tiempo, lectura, átomo o carrera). Son 3 rondas siguiendo los vasos; solo da felicidad, no puntos, y no hay nada que perder. La "Lluvia de respuestas" se quitó en 9-27.
+- **Premios de ronda perfecta** (9-27, ampliado en 9-29): no están en la lista de juegos. Cuando una ronda de preguntas sale perfecta (repaso, ruta, verdadero o falso, alimenta a tu mascota, plato, neurona, separar, disolución, conversiones, línea del tiempo, lectura o átomo), la pantalla de resultados ofrece dos premios para elegir. Los dos solo dan felicidad (no puntos ni nivel) y no hay nada que perder. La "Lluvia de respuestas" se quitó en 9-27.
+  - **Dónde está la mascota**: 3 rondas siguiendo los vasos.
+  - **Paseo en kart** (9-29, `js/paseo.js`): manejo libre de unos 45 segundos por un camino en perspectiva, sin preguntas, sin rivales y sin perder. Se dirige con los botones Izquierda y Derecha, deslizando el dedo sobre la pista o con las flechas del teclado. Salirse del camino solo va más despacio; tres estrellas seguidas dan turbo (una sola llama). Con "Juegos tranquilos" va más lento y con "Reducir movimiento" no hay turbo animado. Todo se dibuja con código, sin imágenes ni internet.
 
 - **Alimenta a tu mascota**: arrastra la respuesta correcta hasta la boca (o tócala). Desde la 9-20 la mascota se queda fija arriba mientras se baja a ver las respuestas.
-- **Gran premio de mascotas** (9-23, vista POV en 9-24, piloto de espaldas en 9-25, una sola salida de fuego en el turbo en 9-26): carrera de karts vista desde arriba. Tu mascota maneja un kart por un circuito de 3 vueltas contra las mascotas de las otras dos materias, con semáforo de salida, lugar en vivo (1.º, 2.º, 3.º) y cajas sorpresa. Cada respuesta correcta acelera el kart y tres seguidas dan turbo; una incorrecta solo avanza menos (nunca retrocede, sin cronómetro). Tiene dos vistas que se cambian con un botón: desde arriba y POV (el camino en perspectiva detrás de tu kart, dibujado en un lienzo, sin imágenes ni internet); la elección se recuerda en el dispositivo. Usa las mismas preguntas del repaso y el arte es original.
+- **Gran premio de mascotas** (9-23 a 9-28): se retiró en 9-29. Las otras mascotas eran simuladas porque la app no tiene servidor, así que no había carrera real. Se reemplazó por el premio "Paseo en kart" (manejo libre), arriba.
 - **Laboratorio de bolsillo** (9-20, `js/sensores.js`): acelerómetro, ¿cuánto salto?, giro y contador de pasos, con retos y gráfica en vivo. Se activa con un toque y pide permiso al celular (ver Privacidad). Funciona sin internet. La altura del salto se calcula con h = g·t²/8 a partir del tiempo en el aire.
 
 Ningún juego usa la cámara, el micrófono ni la ubicación. Todos se juegan tocando la pantalla, salvo el Laboratorio de bolsillo, que además lee el movimiento del celular si la persona lo permite.
+
+## Identidad, personajes y ambientes (versión 9-31)
+
+- **Nombre y estrella**: el nombre "Citlalab" lleva una estrella dorada como punto de la i y titila suavemente. Al abrir la app sale una pantalla de inicio breve (unos 3 segundos) con el nombre, la estrella destellando y "citlali · звезда" (citlali significa "estrella" en náhuatl y звезда, en ruso). Se salta tocando la pantalla, y con "Reducir movimiento" no hay destellos. Esa pantalla se oculta sola aunque falle el JavaScript.
+- **Personajes** (pestaña Personalizar → Personaje, `js/personajes.js`): Nerd, Detective, DJ, Lucha libre y Ushanka (gorro ruso con bufanda) están libres. Capa y antifaz se desbloquea con racha de 3 días; Ciencia loca, Cosmonauta y Chef con 1, 2 y 3 temas dominados. Mientras un personaje está puesto, la ropa se oculta. Se dibujan con código para las tres mascotas y todas sus etapas. El cosmonauta lleva casco de vidrio, cuello naranja con una estrella roja (guiño a la carrera espacial; la nota para familias está en Ajustes → Información para familias) y el "Поехали!" de Gagarin. Ciencia loca lleva googles de laboratorio de latón, sin nada encima de la cabeza.
+- **Ambiente** (Personalizar → Ambiente): "Habitación" (con zócalo alternado de azulejo de talavera y bordado en punto de cruz) u "Observatorio" (estación nocturna calmada: estrellas, luna y la placa "citlali · звезда" con "N de M estrellas"; el fondo no lleva constelación para no competir con la mascota, y el telescopio es un botón que abre la pestaña Cielo, donde está la constelación de la materia: Leo en Biología, Orión en Física y Escorpio en Química).
+- **Créditos**: bordado al lado de Soff y azulejo al lado de Uriel, con el texto "La idea, el concepto y el texto" para Soff. El texto gris del autor aparece solo en Información para familias, donde también se explica el nombre.
+- Los datos nuevos por materia son `pj` y `amb`; los guardados anteriores se normalizan solos.
 
 ## Probar la app (para ti)
 
@@ -157,10 +167,11 @@ maestro.html          panel docente (junta los reportes de las familias)
 css/styles.css        estilos
 js/core.js            registro de fichas y lecturas (REPASO.agregar, REPASO.lectura, O, VF, ORD, LO, LV, LE, LS)
 js/catalogo.js        materias, ropa, colores, cuarto, desbloqueos y ritmo de puntos
+js/personajes.js      los personajes (disfraces) de las mascotas, dibujados con código
 js/art.js             dibujo de las mascotas, su forma inicial y el cuarto (todo vectorial)
 js/store.js           guardado del avance, dominio de temas y racha
 js/app.js             pantallas y juegos (premio de vasos, dormir, tarjetas, átomo y reto final)
-js/carrera.js         gran premio de mascotas (carrera de karts)
+js/paseo.js          premio: paseo en kart (manejo libre)
 js/sensores.js        laboratorio de bolsillo (acelerómetro, salto, giro y pasos)
 js/lectura.js         lecturas científicas (texto, preguntas, voz)
 js/extras.js          panel de pruebas, revisión de fichas y resumen para docentes
@@ -175,3 +186,11 @@ Creada por Uriel Lara Guzmán, docente de Ciencias.
 
 ## Créditos
 Se editan en un solo lugar: el objeto `CREDITOS` al final de `js/catalogo.js`. Cada persona es un renglón con su `rol` (lo que hizo), su `nombre` (como quiere aparecer) y un `icono` (`idea`, `codigo` o `estrella`). En Ajustes se muestran como una tarjeta "El equipo de Citlalab", en el orden de la lista, y el mismo texto se usa en "Información para familias" (ahí puedes poner un `familias` con más detalle, por ejemplo "Uriel Lara Guzmán, docente de Ciencias"). Si un renglón no tiene nombre, no se muestra. Después de cambiarlo, sube `js/catalogo.js` y cambia `VERSION` en `sw.js`.
+
+
+## Científicas (versión 9-31, `js/cientificas.js`)
+
+- **Científica del día**: tarjeta en el inicio, una por día (la misma todo el día) y de la materia activa. Al abrirla queda guardada en el **estante "Científicas"** del Álbum (se guarda en el perfil, solo en el dispositivo). El 11 de febrero (Día Internacional de la Mujer y la Niña en la Ciencia, ONU 2016) la tarjeta y el texto lo mencionan.
+- **Contenido**: todo sale de los libros de la clase y cada texto repite lo que dice la fuente. Física, ficha 2 (pp. 14 y 15): Julieta Fierro, Carmen Victoria Félix Chaidez, Ali Guarneros, Antígona Segura, Yilen Gómez Maqueo, Xioly Pérez Campos, Julia Tagüeña, Laura Oropeza; esas mismas páginas aportan a Biología (María Esperanza Martínez Romero, Ana María López Colomé, Sandra Luz Gómez Arroyo) y Química (Sandra Pascoe). Química, ficha 2: Norma Alcantar y el dato de la Facultad de Química. Biología, ficha 6: el estereotipo "a las mujeres no les interesa la ciencia". Marie Curie (ya estaba en el álbum de Física) aparece en Física y Química.
+- **Valentina Tereshkova** (primera mujer en el espacio: 16 de junio de 1963, nave Vostok 6; Britannica, ESA e History.com coinciden): llega como científica del día cuando se usa el personaje Cosmonauta, y después entra al azar en la rotación de Física.
+- **No se incluyó** a Eva Ramón Gallegos (la lista del libro, por tratar de un virus de transmisión sexual) ni se inventaron científicas para Biología: el libro de Biología 1 no nombra a ninguna, por eso Biología usa las tres del libro de Física y el estereotipo de la ficha 6.

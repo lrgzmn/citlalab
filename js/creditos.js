@@ -3,6 +3,11 @@
    Pantalla completa de los créditos: dos estrellas del mismo tamaño unidas por una línea. Ninguna nombre va por encima de la otra.
    Se abre al tocar la tarjeta de créditos, al final de Ajustes. No aparece en el Inicio. Los datos se editan en js/catalogo.js (objeto CREDITOS).
    ========================================================= */
+/* Dos azulejos sobre la línea que une las estrellas: el bordado de punto de cruz (Rusia) del lado de la primera persona y el azulejo de talavera (México) del lado de la segunda. */
+function tilesCred() {
+  var f = 'drop-shadow(0 0 3px rgba(255,244,190,.8))';
+  return '<g aria-hidden="true" style="filter:' + f + '"><g transform="translate(122,59) scale(1.57)">' + TZ_BO_MK + '</g><g transform="translate(156,59) scale(1.57)">' + TZ_AZ_MK + '</g></g>';
+}
 function pintaCred() {
   var C = window.CREDITOS || {}, eq = (C.equipo || []).filter(function (p) { return p && p.nombre; }).slice(0, 2), host = $('cr-host'), i, fondo = '';
   if (!host) return;
@@ -13,14 +18,13 @@ function pintaCred() {
   });
   var cap = eq.map(function (p) { return '<div><small>' + esc(p.corto ? p.corto.charAt(0).toUpperCase() + p.corto.slice(1) : p.rol || '') + '</small><b>' + esc(p.nombre) + '</b></div>'; }).join('');
   host.innerHTML = '<svg viewBox="0 0 300 150" role="group" aria-label="Dos estrellas unidas por una línea"><defs><linearGradient id="crBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141a45"/><stop offset="1" stop-color="#3b3f86"/></linearGradient><radialGradient id="crGl"><stop offset="0" stop-color="#fff6c9" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c9" stop-opacity="0"/></radialGradient></defs><rect width="300" height="150" fill="url(#crBg)"/>' + fondo +
-    (eq.length > 1 ? '<line x1="' + (xs[0] + 8) + '" y1="70" x2="' + (xs[1] - 8) + '" y2="70" stroke="#fff6c9" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round" opacity=".9"/>' : '') + estr + '</svg>' +
+    (eq.length > 1 ? '<line x1="' + (xs[0] + 8) + '" y1="70" x2="' + (xs[1] - 8) + '" y2="70" stroke="#fff6c9" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round" opacity=".9"/>' + tilesCred() : '') + estr + '</svg>' +
     '<div class="cr-cap"><h3>' + esc(C.titulo || 'Hecho en el laboratorio por…') + '</h3><div class="cr-dos">' + cap + '</div><p id="cr-fr">Toca una estrella.</p></div>';
-  var F = ['De aquí nació la idea de Citlalab.', 'Aquí la idea se volvió una app.'];
+  var F = ['De aquí nacieron la idea, el concepto y el texto de Citlalab.', 'Aquí la idea se volvió una app.'];
   host.querySelectorAll('.cr-st').forEach(function (g) {
     var f = function () { $('cr-fr').textContent = F[+g.dataset.i] || ''; try { tono(PE[2 + (+g.dataset.i) * 2], .5, 'sine', .09, 0, 1); } catch (e) {} };
     g.onclick = f; g.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } };
   });
-  $('cr-fam').textContent = $('quien-t').textContent;
 }
 (function () {
   VISTAS.cred = { rt: 1 };
