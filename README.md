@@ -120,7 +120,7 @@ La app tiene música tranquila de fondo y sonidos suaves, todo generado con cód
 
 ## Otras adecuaciones de 9-28
 
-- Los dos botones principales del inicio ("Repasar para crecer" y "Jugar") quedan fijos encima del menú en cualquier celular en vertical (desde la 9-38 también en pantallas altas, como las del iPhone), para no tener que bajar a buscarlos.
+- Los dos botones principales del inicio ("Repasar para crecer" y "Jugar") quedan fijos pegados al borde de arriba del menú en cualquier celular en vertical (desde la 9-38 también en pantallas altas, como las del iPhone; desde la 9-39 sin rendija entre los botones y el menú), para no tener que bajar a buscarlos.
 - La etiqueta "Nuevo" de los juegos desaparece cuando la persona ya lo jugó.
 - Nuevo apartado **Ajustes → Para familias y docentes** (privacidad, contenido y convivencia, tiempo de uso y cómo conocer el avance de un estudiante).
 - Recordatorio amable de descanso al terminar una actividad cuando llevan más de 25 minutos usando la app (como máximo uno cada 25 minutos).
