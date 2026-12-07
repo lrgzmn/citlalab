@@ -295,3 +295,10 @@ Los aros de los lentes y los hoyitos de la máscara de capa y antifaz (y las est
 
 ## Versión 9-55: destellos que no tapan los ojos
 - En 3D, el destello que viaja por Neurina cada par de segundos cruzaba justo por encima de sus ojos, y las burbujas de Matracina también. Ahora los destellos y las burbujas desaparecen al entrar en la zona de los ojos y reaparecen al salir (`arte3dCara` en `js/arte3d.js` y `avCara` en `js/aurora_vida.js`). Se midió en 60 cuadros por mascota: ningún destello cae sobre los ojos.
+
+## Versión 9-56: la app no deja a la mascota invisible
+Al subir la 9-55 a GitHub en varias partes, en un iPhone no se actualizó y la mascota no se veía. Lo más probable es una subida a medias (faltaban archivos o quedaron mezclados archivos nuevos con viejos). Esta versión se protege de eso:
+- **Si falta alguna imagen 3D de una mascota**, esa mascota se dibuja con el dibujo clásico en lugar de quedar invisible (se revisan el cuerpo, el origen y el cuarto de cada una).
+- **El service worker ya no se frena por una imagen que falte:** los archivos de la app se guardan todos o no se instala, pero las imágenes 3D se guardan una por una y las que falten se omiten.
+- **index.html conserva un elemento oculto `etapaB`**, para que una copia vieja de `app.js` que todavía lo busque no falle al dibujar la mascota.
+- **El color de la mascota usa filtros propios de SVG** (`feColorMatrix`, uno por mascota y color) en lugar del filtro de CSS, que Safari no aplica a los elementos dentro de un SVG. En Chrome se ve igual.
