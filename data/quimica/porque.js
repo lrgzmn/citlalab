@@ -1333,11 +1333,6 @@ REPASO.porque({
     "El carbón de leña": "El carbón de leña no es la materia prima más usada.",
     "La madera": "La madera no es la materia prima más usada."
   },
-  "q10-24": {
-    "México y Chile": "México y Chile no tienen las mayores reservas.",
-    "Japón y Corea": "Japón y Corea no tienen las mayores reservas.",
-    "España y Portugal": "España y Portugal no tienen las mayores reservas."
-  },
   "q10-25": {
     "Petróleo que ya se extrajo y se vendió en el mercado": "Reservas probadas no son petróleo ya vendido.",
     "Petróleo que no existe y solo se supone en el subsuelo": "Sí existen: se calcularon con alta probabilidad.",

@@ -51,8 +51,28 @@ function musCampana(m, t, vol) {
   g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(vol * .22, t + .02); g2.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
   o.connect(g); g.connect(MUS.g); o2.connect(g2); g2.connect(MUS.g); o.start(t); o.stop(t + 3.3); o2.start(t); o2.stop(t + 1.2);
 }
+/* 9-44, tema Aurora: capa brillante que sube y baja muy despacio y, de vez en cuando, una estrella fugaz. Solo en el inicio, el cuarto y los menús (nunca al contestar) y no con "Menos movimiento". */
+function musAurora() { return document.documentElement.getAttribute('data-tema') === 'aurora' && !ST.cfg.mov && !MUS_VISTAS_FOCO[vistaActual] && !(typeof dormido !== 'undefined' && dormido); }
+function musBrillo(ch, t, dur) {
+  var a = MUS.ctx;
+  [2, 3, 4].forEach(function (ix, j) {
+    var o = a.createOscillator(), g = a.createGain(), lf = a.createOscillator(), lg = a.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(mHz(ch[ix] + 24), t); lf.frequency.value = .09 + .05 * j; lg.gain.value = .008;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(.024, t + 3.2); g.gain.setValueAtTime(.024, t + Math.max(3.2, dur - 3)); g.gain.linearRampToValueAtTime(0.0001, t + dur);
+    lf.connect(lg); lg.connect(g.gain); o.connect(g); g.connect(MUS.g); o.start(t); o.stop(t + dur + .1); lf.start(t); lf.stop(t + dur + .1);
+  });
+}
+function musEstrella(t, mel) {
+  var a = MUS.ctx, o = a.createOscillator(), g = a.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(3600, t); o.frequency.exponentialRampToValueAtTime(1300, t + .85);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(.1, t + .03); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+  o.connect(g); g.connect(MUS.g); o.start(t); o.stop(t + 1.2);
+  [mel[mel.length - 1] + 4, mel[mel.length - 1] + 2, mel[mel.length - 1] - 1].forEach(function (m, k) { musCampana(m, t + .8 + k * .12, .03); });
+}
 function musPaso(t) {
   var amb = MUS_AMB[ST.activa] || MUS_AMB.biologia, i = MUS.paso % 8;
+  if (i === 0 && musAurora()) musBrillo(amb.prog[Math.floor(MUS.paso / 8) % amb.prog.length], t, MUS_BEAT * 8 + 2.4);
+  if (musAurora() && t - (MUS.estrella || -99) > 45 && Math.random() < .03) { MUS.estrella = t; musEstrella(t, amb.mel); }
   if (i === 0) {                                              /* cada 8 pulsos cambia el acorde */
     var ac4 = amb.prog[Math.floor(MUS.paso / 8) % amb.prog.length], dur = MUS_BEAT * 8 + 2.5;
     musNota(ac4[0] - 12, t, dur, .06, 2.4, 'sine');           /* bajo */

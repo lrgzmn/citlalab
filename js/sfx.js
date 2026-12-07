@@ -103,6 +103,14 @@ var SFX = {
   },
   /* un bocado chiquito (para el segundo mordisco) */
   nam2: function () { barrido(800, 300, .08, .1, 0, 'sine'); tono(PE[3], .14, 'triangle', .06, .08, 1); },
+  /* destello de estrella de la pantalla de entrada: fase 0 = primera aparición (chispitas que suben y un "ting" justo cuando la estrella llega a su tamaño máximo,
+     .375 s después de empezar), 1 = segunda aparición (más suave), 2 = solo el "ting" al instante (si se toca la pantalla o hay movimiento reducido) */
+  destello: function (fase) {
+    var d = fase === 2 ? 0 : .375, v = fase === 1 ? .55 : 1;
+    if (fase === 0) [1318.5, 1568, 1976, 2637, 3136].forEach(function (f, i) { tono(f, .26, 'sine', .026 + i * .004, i * .066, 1); });
+    tono(2093, 1.3, 'sine', .07 * v, d, 1); tono(3136, .9, 'sine', .034 * v, d + .01, 1); tono(4186, .45, 'sine', .014 * v, d + .02);
+    tono(523.25, .9, 'sine', .04 * v, d);
+  },
   /* la voz de cada criatura al tocarla */
   voz: function (c) {
     if (c === 'neurona') { var k = Math.floor(Math.random() * 3); tono(PE[k + 1], .16, 'sine', .11, 0, 1); tono(PE[k + 3], .22, 'sine', .1, .09, 1); }     /* chispa neuronal: dos notitas que suben */

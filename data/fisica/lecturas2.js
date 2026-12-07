@@ -191,7 +191,7 @@ REPASO.lectura({
   materia: 'fisica', ficha: 'f8', id: 'f8-l1', tema: 't1',
   titulo: 'Dentro del protón',
   texto: [
-    'En el LHC se descubrió que los protones y los neutrones no son indivisibles.',
+    'Los experimentos en aceleradores de partículas, como el LHC, muestran que los protones y los neutrones no son indivisibles.',
     'Cada uno está formado por tres quarks.',
     'Un protón tiene dos quarks arriba y uno abajo; un neutrón, un quark arriba y dos abajo.',
     'Existen seis tipos de quarks, pero la materia común usa sobre todo los de arriba y abajo.',

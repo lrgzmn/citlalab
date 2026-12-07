@@ -56,9 +56,9 @@ var PERSONAJES = [
   { id: 'nerd', n: 'Nerd' }, { id: 'detective', n: 'Detective' }, { id: 'dj', n: 'DJ' },
   { id: 'lucha', n: 'Lucha libre' }, { id: 'ushanka', n: 'Ushanka' },
   { id: 'heroe', n: 'Capa y antifaz', req: { k: 'racha', v: 3, t: 'una racha de 3 días' } },
-  { id: 'loca', n: 'Ciencia loca', req: { k: 'dominados', v: 1, t: 'dominar 1 tema' } },
   { id: 'cosmo', n: 'Cosmonauta', req: { k: 'dominados', v: 2, t: 'dominar 2 temas' } },
-  { id: 'chef', n: 'Chef', req: { k: 'dominados', v: 3, t: 'dominar 3 temas' } }
+  { id: 'chef', n: 'Chef', req: { k: 'dominados', v: 3, t: 'dominar 3 temas' } },
+  { id: 'calavera', n: 'Calavera de azúcar', d3: 1 }, { id: 'matri', n: 'Matrioska', d3: 1 }
 ];
 var PAREDES = [
   { id: 'cielo', n: 'Cielo', a: '#e5ecff', b: '#f7f9ff', d: '#d3ddf6' },
@@ -109,7 +109,7 @@ function cofrePool(mat) {
   return r;
 }
 
-var APP_VERSION = '9-38';   /* debe coincidir con VERSION de sw.js; se muestra en Ajustes para saber qué versión se está usando */
+var APP_VERSION = '9-58';   /* debe coincidir con VERSION de sw.js; se muestra en Ajustes para saber qué versión se está usando */
 
 /* CRÉDITOS (se editan aquí, en un solo lugar).
    equipo: una persona por renglón, en el orden en que aparecen.

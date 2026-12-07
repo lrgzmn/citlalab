@@ -32,9 +32,10 @@ function nuevoMat(id, g) {
 function normalizar(s) {
   if (!s || typeof s !== 'object' || s.v !== 1) s = { v: 1, genero: null, activa: 'fisica', racha: 0, ultimo: '', dias: [], cfg: {}, m: {} };
   var reduce = false; try { reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
-  var cfg0 = s.cfg || {}; s.cfg = Object.assign({ snd: true, mus: true, musv: 50, vib: true, mov: reduce, grande: false, conf: true, contraste: false, fuente: 'normal', tema: 'auto', voz: false, lento: false, elegir: false, dib: true }, s.cfg || {}); if (cfg0.mus === undefined && cfg0.snd === false) s.cfg.mus = false;
+  var cfg0 = s.cfg || {}; s.cfg = Object.assign({ snd: true, mus: true, musv: 50, vib: true, mov: reduce, grande: false, conf: true, contraste: false, fuente: 'normal', tema: 'aurora', voz: false, lento: false, elegir: false, dib: true }, s.cfg || {}); if (cfg0.mus === undefined && cfg0.snd === false) s.cfg.mus = false;
   if (['normal', 'facil', 'dislexia'].indexOf(s.cfg.fuente) < 0) s.cfg.fuente = 'normal';
-  if (['auto', 'neutro', 'claro', 'noche'].indexOf(s.cfg.tema) < 0) s.cfg.tema = 'auto';   /* si el dispositivo pide menos movimiento, se respeta desde el inicio */
+  if (['aurora', 'auto', 'neutro', 'claro', 'noche'].indexOf(s.cfg.tema) < 0) s.cfg.tema = 'aurora';
+  if (!s.cfg.t942) { if (s.cfg.tema === 'auto') s.cfg.tema = 'aurora'; s.cfg.t942 = 1; }   /* 9-42: el tema nuevo (Aurora) pasa a ser el predeterminado; quien tenía Automático lo estrena una vez y puede volver a elegirlo en Ajustes */   /* si el dispositivo pide menos movimiento, se respeta desde el inicio */
   var bb = (s.banco && typeof s.banco === 'object') ? s.banco : {};
   s.banco = { id: typeof bb.id === 'string' ? bb.id.slice(0, 8) : '', mias: Array.isArray(bb.mias) ? bb.mias.slice(0, 60) : [], grupo: Array.isArray(bb.grupo) ? bb.grupo.slice(0, 120) : [], cielos: (bb.cielos && typeof bb.cielos === 'object' && !Array.isArray(bb.cielos)) ? bb.cielos : {}, sem: (bb.sem && typeof bb.sem === 'object' && typeof bb.sem.k === 'string' && bb.sem.s && typeof bb.sem.s === 'object') ? { k: bb.sem.k.slice(0, 8), s: bb.sem.s, fest: typeof bb.sem.fest === 'string' ? bb.sem.fest.slice(0, 8) : '' } : { k: '', s: {}, fest: '' } };
   s.dias = s.dias || []; s.m = s.m || {}; s.alumno = typeof s.alumno === 'string' ? s.alumno : ''; s.cien = (s.cien && typeof s.cien === 'object') ? s.cien : {};

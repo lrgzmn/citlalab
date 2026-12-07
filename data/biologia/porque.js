@@ -894,11 +894,6 @@ REPASO.porque({
     "Solo aparece en quienes comen verduras": "Comer verduras no causa diabetes.",
     "No tiene relación con la alimentación": "Sí tiene relación con la alimentación."
   },
-  "b10-23": {
-    "14.1 %": "14.1 % no es el porcentaje de obesidad en la gráfica.",
-    "23.8 %": "23.8 % no es el porcentaje de obesidad en la gráfica.",
-    "27.0 %": "27.0 % no es el porcentaje de obesidad en la gráfica."
-  },
   "b10-24": {
     "Microgramos (mcg)": "La vitamina C se mide en miligramos.",
     "Kilogramos (kg)": "Los kilogramos son demasiado grandes para una vitamina.",
@@ -992,11 +987,6 @@ REPASO.porque({
     "67.5": "67.5 sale de multiplicar 45 × 1.5.",
     "10.0": "10.0 no corresponde a 45 ÷ 1.5²."
   },
-  "b11-16": {
-    "Menor a 16": "El libro marca bajo peso por debajo de 18.5, no de 16.",
-    "Menor a 20": "20 ya está dentro del rango normal.",
-    "Menor a 22.5": "22.5 está dentro del rango normal."
-  },
   "b11-17": {
     "Exactamente cuánta grasa tiene una persona": "El IMC no mide la grasa exacta.",
     "Si una persona es buena o mala": "El IMC no dice si alguien es buena o mala persona.",
@@ -1021,11 +1011,6 @@ REPASO.porque({
     "5 minutos a la semana": "5 minutos a la semana es muy poco.",
     "Solo los fines de semana": "Hay que moverse todos los días, no solo en fin de semana.",
     "Ninguna si se come sano": "Comer sano no sustituye la actividad física."
-  },
-  "b11-24": {
-    "Dormir ocho horas": "Dormir ocho horas es un hábito sano.",
-    "Dormir la noche entera": "Dormir la noche entera no es de riesgo.",
-    "Dormir y descansar los fines de semana": "Descansar en fin de semana no es un hábito de riesgo."
   },
   "b11-25": {
     "Comer verduras y frutas": "Comer verduras y frutas protege la salud.",

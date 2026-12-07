@@ -25,12 +25,10 @@ function renderPet() {
   if (vis === 0) {
     var p = Math.min(1, s.xp / XP_ETAPA[1]), k = 'egg|' + ST.activa + '|' + origenNivel(p);
     if (k !== petKey) { svg.innerHTML = origenMk(m.creature, p); petKey = k; }
-    $('etapaB').textContent = 'Etapa 0';
     svg.setAttribute('aria-label', m.orig.n + ' de ' + s.name + '. Tócalo para que reaccione');
     if (dormido) aplicaSueno();
     return;
   }
-  $('etapaB').textContent = 'Etapa ' + vis;
   var key = 'pet|' + ST.activa + '|' + vis;
   if (key !== petKey) { svg.innerHTML = buildPet(m.creature, vis); petKey = key; }
   svg.setAttribute('aria-label', s.name + ', etapa ' + ETAPAS[vis] + '. Tócalo para que reaccione');
@@ -208,9 +206,9 @@ function temaResuelto() {
 }
 function hintTema() {
   var h = $('th-hint'); if (!h || !ST) return;
-  h.textContent = ST.cfg.contraste ? 'Con alto contraste siempre se ve con fondo blanco.' : 'Automático sigue el modo de tu celular (claro o noche). Neutro es un fondo crema, más suave para la vista.';
+  h.textContent = ST.cfg.contraste ? 'Con alto contraste siempre se ve con fondo blanco.' : 'Aurora es el tema de estrellas de Citlalab. Automático sigue el modo de tu celular (crema o noche). Crema es un fondo suave para la vista.';
 }
-var TEMA_COLOR = { neutro: '#faf8f3', claro: '#ffffff', noche: '#141831' };
+var TEMA_COLOR = { aurora: '#0f1b4d', neutro: '#faf8f3', claro: '#ffffff', noche: '#141831' };
 function aplicarModo() {
   var t = temaResuelto(), h = document.documentElement, antes = h.getAttribute('data-tema');
   h.setAttribute('data-tema', t);
@@ -770,7 +768,8 @@ function pintaZzz() {
   var b = $('b-zzz'); if (!b) return;
   b.setAttribute('aria-pressed', dormido ? 'true' : 'false');
   b.setAttribute('aria-label', dormido ? 'Despertar a la mascota' : 'Poner a dormir a la mascota');
-  b.lastChild.textContent = dormido ? 'Despertar' : 'Dormir';
+  b.lastChild.textContent = dormido ? 'Despertar' : 'Dormir'; b.title = dormido ? 'Despertar' : 'Dormir';
+  var sb = $('sciBtn'); if (sb) sb.style.visibility = dormido ? 'hidden' : '';   /* mientras duerme, la luna de la noche ocupa esa esquina */
 }
 function iniciarDormir() {
   var s = cur(); dormido = false; go('sleep'); renderPet();
@@ -946,7 +945,7 @@ function dibujaGrid() {
   var s = cur(), g = $('grid'); g.innerHTML = '';
   if (tab === 'amb') { dibujaAmbiente(g, s); return; }
   if (s.vis === 0 && tab !== 'color') { var p = el('p', 'hint', 'Los ojos, la ropa y los personajes se estrenan cuando ' + s.name + ' se transforme. Mientras tanto, elige su color.'); p.style.gridColumn = '1/-1'; g.appendChild(p); return; }
-  LISTAS[tab].filter(function (it) { return true; }).forEach(function (it) {
+  listaDe(tab, ST.activa).forEach(function (it) {
     var ok = abierto(s, tab, it), b = el('button', 'tile' + (ok ? '' : ' lock') + (ok && s.nuevos[tab + '|' + it.id] ? ' nuevo' : ''));
     var on = tab === 'ropa' ? (s.ropa.indexOf(it.id) > -1 || (it.id === 'nada' && s.ropa.length === 0)) : tab === 'pj' ? (s.pj || 'sin') === it.id : s[tab] === it.id;
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -1074,9 +1073,9 @@ $('pf-nuevo').onclick = function () { guardar(); crearPerfil(); petKey = ''; apl
 function renderSet() {
   renderPerfiles();
   $('al-nombre').value = ST.alumno || ''; $('rs').hidden = true; $('rs-msg').textContent = '';
-  [['t-snd', 'snd'], ['t-mus', 'mus'], ['t-vib', 'vib'], ['t-mov', 'mov'], ['t-big', 'grande'], ['t-conf', 'conf'], ['t-contraste', 'contraste'], ['t-voz', 'voz'], ['t-lento', 'lento'], ['t-elegir', 'elegir'], ['t-dib', 'dib']].forEach(function (p) { $(p[0]).setAttribute('aria-checked', ST.cfg[p[1]] ? 'true' : 'false'); });
+  [['t-snd', 'snd'], ['t-mus', 'mus'], ['t-vib', 'vib'], ['t-mov', 'mov'], ['t-big', 'grande'], ['t-conf', 'conf'], ['t-contraste', 'contraste'], ['t-voz', 'voz'], ['t-lento', 'lento'], ['t-elegir', 'elegir'], ['t-dib', 'dib'], ['t-sin3d', 'sin3d']].forEach(function (p) { $(p[0]).setAttribute('aria-checked', ST.cfg[p[1]] ? 'true' : 'false'); });
   [['f-normal', 'normal'], ['f-facil', 'facil'], ['f-dis', 'dislexia']].forEach(function (p) { $(p[0]).setAttribute('aria-checked', ST.cfg.fuente === p[1] ? 'true' : 'false'); });
-  [['th-auto', 'auto'], ['th-neutro', 'neutro'], ['th-claro', 'claro'], ['th-noche', 'noche']].forEach(function (p) { $(p[0]).setAttribute('aria-checked', ST.cfg.tema === p[1] ? 'true' : 'false'); });
+  [['th-aurora', 'aurora'], ['th-auto', 'auto'], ['th-neutro', 'neutro'], ['th-claro', 'claro'], ['th-noche', 'noche']].forEach(function (p) { $(p[0]).setAttribute('aria-checked', ST.cfg.tema === p[1] ? 'true' : 'false'); });
   hintTema();
   var rm = $('r-musv'); if (rm) { rm.value = typeof ST.cfg.musv === 'number' ? ST.cfg.musv : 50; $('musv-n').textContent = rm.value + ' %'; }
   var vz = hayVozEs(); $('t-voz').disabled = !vz; $('voz-nota').hidden = vz;
@@ -1087,7 +1086,7 @@ window.addEventListener('resize', mideNav); window.addEventListener('orientation
 try { if (window.ResizeObserver && document.querySelector('.nav')) new ResizeObserver(mideNav).observe(document.querySelector('.nav')); } catch (e) {}
 function aplicarCfg() {
   var h = document.documentElement.classList;
-  h.toggle('grande', !!ST.cfg.grande); h.toggle('contraste', !!ST.cfg.contraste);
+  h.toggle('grande', !!ST.cfg.grande); h.toggle('sinmov', !!ST.cfg.mov); h.toggle('contraste', !!ST.cfg.contraste);
   h.toggle('f-facil', ST.cfg.fuente === 'facil'); h.toggle('f-dis', ST.cfg.fuente === 'dislexia');
   aplicarModo(); hintTema();
   $('phone').classList.toggle('noanim', !!ST.cfg.mov);
@@ -1099,11 +1098,11 @@ function tog(id, key) {
 }
 function iniciaAjustes() {
   tog('t-snd', 'snd'); tog('t-mus', 'mus'); tog('t-vib', 'vib'); tog('t-mov', 'mov'); tog('t-big', 'grande'); tog('t-conf', 'conf');
-  tog('t-contraste', 'contraste'); tog('t-voz', 'voz'); tog('t-lento', 'lento'); tog('t-elegir', 'elegir'); tog('t-dib', 'dib');
+  tog('t-contraste', 'contraste'); tog('t-voz', 'voz'); tog('t-lento', 'lento'); tog('t-elegir', 'elegir'); tog('t-dib', 'dib'); tog('t-sin3d', 'sin3d');
   [['f-normal', 'normal'], ['f-facil', 'facil'], ['f-dis', 'dislexia']].forEach(function (p) {
     $(p[0]).onclick = function () { ST.cfg.fuente = p[1]; aplicarCfg(); guardar(); renderSet(); };
   });
-  [['th-auto', 'auto'], ['th-neutro', 'neutro'], ['th-claro', 'claro'], ['th-noche', 'noche']].forEach(function (p) {
+  [['th-aurora', 'aurora'], ['th-auto', 'auto'], ['th-neutro', 'neutro'], ['th-claro', 'claro'], ['th-noche', 'noche']].forEach(function (p) {
     $(p[0]).onclick = function () { ST.cfg.tema = p[1]; aplicarCfg(); guardar(); renderSet(); };
   });
   $('b-set').onclick = function () { go('set'); }; $('set-back').onclick = function () { go('home'); };
@@ -1175,13 +1174,13 @@ function origenMini(m, c) {
 var generoElegido = null;
 /* Vista previa viva de la mascota con la carita del personaje elegido (ids únicos para no chocar con la mascota del cuarto) */
 function miniPetVivo(m, g, sx) {
-  var suf = '-' + (sx || 'ob') + '-' + m.id, s = buildPet(m.creature, 1), ids = [];
+  var suf = '-' + (sx || 'ob') + '-' + m.id, s = buildPet(m.creature, (m.creature === 'matraz' && window.arte3dTiene && arte3dTiene('matraz')) ? 2 : 1), ids = [];   /* el matraz 3D en etapa Brote es más chico: en la vista previa se muestra entero */
   s.replace(/id="([A-Za-z0-9_]+)"/g, function (x, i) { ids.push(i); return x; });
   ids.forEach(function (i) { s = s.split('id="' + i + '"').join('id="' + i + suf + '"').split('url(#' + i + ')').join('url(#' + i + suf + ')'); });
   var c = COLORES.filter(function (x) { return x.id === m.col; })[0], d = el('div'); d.innerHTML = '<svg viewBox="-12 8 224 190" aria-hidden="true" style="--bc:' + c.c + '">' + s + '</svg>';
   var q = function (i) { return d.querySelector('#' + i + suf); };
   q('gb1').setAttribute('stop-color', c.l); q('gb2').setAttribute('stop-color', c.c);
-  q('gEyes').innerHTML = ojosMarkup('redondos'); q('gLash').innerHTML = g === 'f' ? LASH : ''; q('gBrow').innerHTML = g === 'm' ? BROW : '';
+  q('gEyes').innerHTML = ojosMarkup('redondos', m.creature); q('gLash').innerHTML = g === 'f' ? LASH : ''; q('gBrow').innerHTML = g === 'm' ? BROW : '';
   q('gMouth').innerHTML = '<path d="M89 120 Q100 132 111 120" fill="none" stroke="#2a2f45" stroke-width="4" stroke-linecap="round"/>';
   return d.innerHTML;
 }

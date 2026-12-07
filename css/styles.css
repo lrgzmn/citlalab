@@ -16,7 +16,7 @@
 html[data-tema=claro]{--bg:#eef2f9; --card:#fff; --surf2:#f6f8fd; --track:#edf1f8; --seg:#f1f4fb; --input:#fafcff; --ink:#1d2433; --soft:#5d6b82; --line:#e1e7f2; --tap:#f3f6fd; --tap-h:#dfe9ff; --tog:#cfd6e6}
 html[data-tema=claro] #phone{--acc:var(--brand-d)}
 /* tema NOCHE */
-html[data-tema=noche]{color-scheme:dark;
+html:is([data-tema=noche],[data-tema=aurora]){color-scheme:dark;
   --bg:#0e1226; --card:#141831; --surf:#1e2447; --surf2:#1a2040; --track:#2d3563; --seg:#222850; --input:#1a2040;
   --ink:#eceefb; --soft:#a9b1d4; --line:#363e70; --pink:#ff7aa8;
   --okb:#3fbf86; --badb:#ff7b7b; --warn-bg:#3a3012; --warn-line:#6a5a1c; --warn-ink:#ffd277; --warn-ink2:#ffe3a3;
@@ -24,15 +24,15 @@ html[data-tema=noche]{color-scheme:dark;
   --tap:#262d5c; --tap-h:#323b78; --hl:#5c4d12; --hl-bad:#5a2430; --hl-say:#1f4a63; --pas-bg:#1b2146; --pas-line:#4a4220;
   --ready-bg:#2c2a18; --ready-ring:#5a4a10; --boss-a:#2b2155; --boss-b:#241c49; --boss-ink:#d6c2ff; --boss-hp:#3a3070;
   --tog:#4a5384; --combo:#ffb347; --err-ink:#ffc27a; --sombra:rgba(0,0,0,.4)}
-html[data-tema=noche] #phone{--acc:var(--brand-d)}
-html[data-tema=noche] .mat b{color:color-mix(in srgb,var(--c) 45%,#fff)}
-html[data-tema=noche] .cta.sec,html[data-tema=noche] .voz,html[data-tema=noche] .esc-btn{border-color:var(--brand-d)}
-html[data-tema=noche] .sw{border-color:var(--surf)}
-html[data-tema=noche] .day.on i{color:#1c2347}
-html[data-tema=noche] .fl{color:var(--ok-ink)}
+html:is([data-tema=noche],[data-tema=aurora]) #phone{--acc:var(--brand-d)}
+html:is([data-tema=noche],[data-tema=aurora]) .mat b{color:color-mix(in srgb,var(--c) 45%,#fff)}
+html:is([data-tema=noche],[data-tema=aurora]) .cta.sec,html:is([data-tema=noche],[data-tema=aurora]) .voz,html:is([data-tema=noche],[data-tema=aurora]) .esc-btn{border-color:var(--brand-d)}
+html:is([data-tema=noche],[data-tema=aurora]) .sw{border-color:var(--surf)}
+html:is([data-tema=noche],[data-tema=aurora]) .day.on i{color:#1c2347}
+html:is([data-tema=noche],[data-tema=aurora]) .fl{color:var(--ok-ink)}
 *{box-sizing:border-box}
 html{color-scheme:light}
-html[data-tema=noche]{color-scheme:dark}
+html:is([data-tema=noche],[data-tema=aurora]){color-scheme:dark}
 button{font:inherit}
 button:focus-visible,input:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
 
@@ -542,9 +542,10 @@ html.contraste .aviso{background:#fff;border:2px solid #000;color:#1f1f1f}
 .brand{display:inline-flex;align-items:center;gap:8px}
 .brand img{width:30px;height:30px;border-radius:8px;flex:none;display:block}
 html.f-dis .brand img{width:26px;height:26px}
-.zbtn{position:absolute;left:10px;top:10px;z-index:5;display:none;align-items:center;gap:6px;min-height:44px;padding:6px 14px 6px 10px;border-radius:999px;border:2px solid var(--brand);background:var(--surf);color:var(--brand-d);font-family:inherit;font-weight:800;font-size:.85rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.zbtn{position:absolute;left:10px;top:10px;z-index:5;display:none;align-items:center;justify-content:center;gap:0;width:44px;height:44px;min-height:44px;padding:0;border-radius:999px;border:2px solid var(--brand);background:var(--surf);color:var(--brand-d);font-family:inherit;font-weight:800;font-size:.85rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .phone[data-view=home] .zbtn{display:inline-flex}
-.zbtn svg{width:20px;height:20px;flex:none}
+.zbtn svg{width:22px;height:22px;flex:none}
+.zbtn span,.sciBtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* solo icono: el texto queda para lectores de pantalla */
 .zbtn[aria-pressed=true]{background:#ffe9a8;border-color:#e6c75a;color:#3a3000}
 .zbtn:focus-visible,.lupa:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 .lupa{display:inline-flex;align-items:center;gap:8px;margin:8px 8px 0 0;min-height:44px;padding:6px 16px;border:2px solid var(--brand);border-radius:999px;background:var(--surf);color:var(--brand-d);font-weight:800;font-size:.9rem;text-decoration:none}
@@ -641,8 +642,8 @@ html.contraste .nav button[aria-current=page] svg{background:#000;color:#fff}
 
 /* ===== LABORATORIO DE IDEAS ===== */
 /* 1 · modo ciencia */
-.sciBtn{position:absolute;left:10px;bottom:10px;z-index:5;display:none;align-items:center;gap:6px;min-height:40px;padding:4px 14px 4px 10px;border-radius:999px;border:2px solid var(--brand);background:var(--surf);color:var(--brand-d);font-family:inherit;font-weight:800;font-size:.85rem;cursor:pointer}
-.sciBtn svg{width:18px;height:18px}.sciBtn.on{background:var(--brand);color:#fff}
+.sciBtn{position:absolute;right:10px;top:10px;z-index:5;display:none;align-items:center;justify-content:center;gap:0;width:44px;height:44px;min-height:44px;padding:0;border-radius:999px;border:2px solid var(--brand);background:var(--surf);color:var(--brand-d);font-family:inherit;font-weight:800;font-size:.85rem;cursor:pointer}
+.sciBtn svg{width:22px;height:22px}.sciBtn.on{background:var(--brand);color:#fff}
 .phone[data-view=home] .sciBtn{display:inline-flex}
 .sciLn{stroke:var(--brand-d);stroke-width:1.2;stroke-dasharray:3 2}.sciDot{fill:var(--brand-d);stroke:#fff;stroke-width:1.4}
 .sciChip{cursor:pointer;outline:none}.sciChip rect{fill:#fff;stroke:var(--brand);stroke-width:1.5}.sciChip text{font:800 8.6px "Nunito",system-ui,sans-serif;fill:#1d2433;pointer-events:none}
@@ -854,7 +855,7 @@ button.obegg{font:inherit;cursor:pointer;color:inherit;-webkit-tap-highlight-col
 .meta-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brand),#ffd84d);transition:width .6s ease}
 .metacard .hint{margin:8px 0 0}
 .metacard.listo{border-color:#e8b923;background:linear-gradient(180deg,var(--surf),#fff7d6)}
-html[data-tema=noche] .metacard.listo{background:linear-gradient(180deg,var(--surf),#3a3217)}
+html:is([data-tema=noche],[data-tema=aurora]) .metacard.listo{background:linear-gradient(180deg,var(--surf),#3a3217)}
 .noanim .meta-bar i{transition:none}
 
 /* recorrido */
@@ -1014,8 +1015,9 @@ html.contraste .cta.premio{background:#7a3300;color:#fff}
 
 /* en el celular vertical, de cualquier altura, los dos botones principales quedan siempre a la vista, justo encima del menú (9-28; en pantallas altas como las del iPhone, desde la 9-38) */
 @media (orientation:portrait){
-  #v-home{padding-bottom:78px}
-  #v-home .actions{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--navh,64px) + 4px);width:min(100%,440px);box-sizing:border-box;z-index:4;gap:8px;margin:0;padding:10px 14px 6px;background:linear-gradient(180deg,rgba(0,0,0,0),var(--card) 28%)}
+  #v-home{padding-bottom:96px}
+  /* la barra de botones se pega al borde de arriba del menú, sin rendija (9-39): por debajo de los botones el fondo es sólido y no se asoma el contenido */
+  #v-home .actions{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--navh,64px) - 1px);width:min(100%,440px);box-sizing:border-box;z-index:4;gap:8px;margin:0;padding:12px 14px 11px;background:linear-gradient(180deg,rgba(0,0,0,0),var(--card) 24%)}
   #v-home .actions .big{flex-direction:row;gap:8px;min-height:54px;padding:6px 8px;border-radius:16px;font-size:.98rem}
   #v-home .actions .big small{display:none}
   #v-home .actions .big .bic{margin:0;width:24px;height:24px}
@@ -1072,7 +1074,164 @@ html.contraste .cta.premio{background:#7a3300;color:#fff}
 .cartag.cient{padding-top:22px}.cartag.cient .crol{display:block;font-weight:900;color:var(--brand-d);margin-bottom:2px}.cartag.cient .cdia{font-weight:800;font-size:.85rem;color:var(--brand-d);margin-top:8px}
 .al-cient-t{margin:18px 0 2px;font-size:1.05rem;font-weight:900;color:var(--ink);text-align:center}.al-cient-p{margin:0 0 8px;text-align:center;font-size:.88rem;color:var(--soft)}
 /* Cartas del álbum en tema noche: fondo oscuro para que el texto claro se lea (antes el degradado empezaba casi blanco) */
-html[data-tema=noche] .carta{background:linear-gradient(160deg,color-mix(in srgb,var(--brand) 26%,var(--surf)),var(--surf))}
-html[data-tema=noche] .carta.rara{background:linear-gradient(160deg,#4a3f17,var(--surf))}
-html[data-tema=noche] .carta.epica{background:linear-gradient(160deg,#4a2060,#222a5a)}
-html[data-tema=noche] .carta.lock{background:var(--surf2)}
+html:is([data-tema=noche],[data-tema=aurora]) .carta{background:linear-gradient(160deg,color-mix(in srgb,var(--brand) 26%,var(--surf)),var(--surf))}
+html:is([data-tema=noche],[data-tema=aurora]) .carta.rara{background:linear-gradient(160deg,#4a3f17,var(--surf))}
+html:is([data-tema=noche],[data-tema=aurora]) .carta.epica{background:linear-gradient(160deg,#4a2060,#222a5a)}
+html:is([data-tema=noche],[data-tema=aurora]) .carta.lock{background:var(--surf2)}
+
+/* =========================================================
+   TEMA AURORA BOREAL (9-42)
+   Cielo nocturno con cortinas de aurora, cristal translúcido y pantalla completa (la app se ve también bajo la hora y la batería).
+   Letras: Lexend en títulos y botones, Atkinson Hyperlegible Next en el texto (las dos vienen dentro de la app, sin internet).
+   Las transparencias (desenfoque) solo se usan donde algo pasa por debajo: encabezado, menú y avisos.
+   Si el celular no las admite, o se pide "reducir transparencia" o alto contraste, todo se vuelve color sólido.
+   ========================================================= */
+@font-face{font-family:"Lexend";src:url(../fonts/lexend-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Lexend";src:url(../fonts/lexend-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Lexend";src:url(../fonts/lexend-latin-700-normal.woff2) format("woff2");font-weight:600 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url(../fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url(../fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2");font-weight:700 900;font-style:normal;font-display:swap}
+
+html[data-tema=aurora]{color-scheme:dark;background:#0f1b4d;
+  --bg:#0f1b4d; --card:#141b5c; --surf:rgba(255,255,255,.10); --surf2:rgba(255,255,255,.07); --track:rgba(255,255,255,.17); --seg:rgba(255,255,255,.10); --input:rgba(255,255,255,.10);
+  --ink:#f6f4ff; --soft:#dedcfb; --line:rgba(255,255,255,.26); --pink:#ff8fb8; --sombra:rgba(3,6,40,.5);
+  --okb:#6ee7b7; --badb:#fca5a5; --ok-bg:rgba(34,197,94,.20); --ok-line:rgba(110,231,183,.55); --ok-ink:#a7f3d0;
+  --bad-bg:rgba(239,68,68,.22); --bad-line:rgba(252,165,165,.55); --bad-ink:#fecaca;
+  --warn-bg:rgba(255,214,102,.14); --warn-line:rgba(255,214,102,.5); --warn-ink:#ffe9a8; --warn-ink2:#fff1c9;
+  --tap:rgba(255,255,255,.12); --tap-h:rgba(255,255,255,.22); --tog:rgba(255,255,255,.3); --combo:#ffd166; --err-ink:#ffd29a;
+  --hl:rgba(255,214,102,.30); --hl-bad:rgba(239,68,68,.32); --hl-say:rgba(56,189,248,.28); --pas-bg:rgba(255,255,255,.07); --pas-line:rgba(255,214,102,.35);
+  --ready-bg:rgba(255,214,102,.12); --ready-ring:rgba(255,214,102,.4); --boss-a:rgba(167,139,250,.22); --boss-b:rgba(167,139,250,.12); --boss-ink:#e4d9ff; --boss-hp:rgba(167,139,250,.3)}
+html[data-tema=aurora] #phone{--acc:#5eead4}
+/* cielo fijo: no se mueve al desplazar; las cortinas respiran muy despacio */
+html[data-tema=aurora] body{background:transparent}
+html[data-tema=aurora] body::before,html[data-tema=aurora] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
+html[data-tema=aurora] body::before{background:
+  radial-gradient(1.2px 1.2px at 15% 38%,rgba(255,255,255,.7),transparent),radial-gradient(1px 1px at 70% 52%,#fff,transparent),radial-gradient(1.3px 1.3px at 38% 76%,rgba(255,255,255,.65),transparent),radial-gradient(1px 1px at 88% 82%,#fff,transparent),
+  radial-gradient(1px 1px at 8% 66%,rgba(255,255,255,.6),transparent),radial-gradient(1.2px 1.2px at 56% 92%,rgba(255,255,255,.7),transparent),radial-gradient(1px 1px at 93% 30%,rgba(255,255,255,.7),transparent),
+  linear-gradient(180deg,#0f1b4d,#14185c 55%,#0e1245)}
+html[data-tema=aurora] body::after{inset:-8% -12% auto -12%;height:62%;background:
+  radial-gradient(60% 52% at 28% 22%,rgba(52,211,153,.40),transparent 72%),radial-gradient(52% 48% at 80% 18%,rgba(167,139,250,.44),transparent 72%),radial-gradient(46% 40% at 52% 40%,rgba(56,189,248,.18),transparent 72%);
+  filter:blur(6px);animation:aurDrift 38s ease-in-out infinite alternate;will-change:transform}
+@keyframes aurDrift{from{transform:translate3d(-3%,0,0) scale(1)}to{transform:translate3d(4%,3%,0) scale(1.08)}}
+html.sinmov[data-tema=aurora] body::after{animation:none}
+@media (prefers-reduced-motion:reduce){html[data-tema=aurora] body::after{animation:none}}
+html[data-tema=aurora] .phone{background:transparent}
+@media (min-width:480px){html[data-tema=aurora] .phone{border-color:rgba(255,255,255,.2);box-shadow:0 24px 70px rgba(3,6,40,.55)}}
+
+/* letras */
+html[data-tema=aurora]:not(.f-facil):not(.f-dis) body,html[data-tema=aurora]:not(.f-facil):not(.f-dis) button,html[data-tema=aurora]:not(.f-facil):not(.f-dis) input,html[data-tema=aurora]:not(.f-facil):not(.f-dis) textarea,html[data-tema=aurora]:not(.f-facil):not(.f-dis) select{font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html[data-tema=aurora]:not(.f-facil):not(.f-dis) :is(.opt,.chip,.chip2,.nav button,.seg button,.qtag,.etb,.zbtn){font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif}
+html[data-tema=aurora]:not(.f-facil):not(.f-dis) :is(.h1,h1,h2,h3,.cta,.big,.pill,.gcard b,.fin h2,.mat b){font-family:"Lexend","Atkinson Hyperlegible Next",system-ui,sans-serif;font-weight:700;letter-spacing:.1px}
+html[data-tema=aurora]:not(.f-facil):not(.f-dis) :is(.h1,h1){font-weight:500;letter-spacing:0}
+
+/* encabezado y menú de cristal */
+html[data-tema=aurora] .top{background:linear-gradient(rgba(10,14,62,.86),rgba(10,14,62,.40));-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);padding-top:calc(12px + env(safe-area-inset-top))}
+html[data-tema=aurora] .brand,html[data-tema=aurora] .top .wm{color:#fff}
+html[data-tema=aurora] .chip{background:rgba(255,233,168,.13);color:#ffe9a8;border-color:rgba(255,233,168,.42)}
+html[data-tema=aurora] .chip.b{background:rgba(94,234,212,.14);color:#aaf5e8;border-color:rgba(94,234,212,.45)}
+html[data-tema=aurora] .nav{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));margin:auto 12px calc(12px + env(safe-area-inset-bottom));padding:4px;border:1px solid rgba(255,255,255,.24);border-radius:28px;background:rgba(18,22,86,.56);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 12px 32px rgba(3,6,40,.4),inset 0 1px 0 rgba(255,255,255,.14)}
+html[data-tema=aurora] .nav button{background:transparent;color:#d6d2fb;border-radius:22px}
+html[data-tema=aurora] .nav button[aria-current=page]{color:#fff}
+html[data-tema=aurora] .nav button[aria-current=page] svg{background:rgba(94,234,212,.24);color:#c9fff5}
+html[data-tema=aurora] #v-home .actions{bottom:calc(var(--navh,64px) + 24px + env(safe-area-inset-bottom));background:none}
+html[data-tema=aurora] .phone[data-view=dar] .stage{background:#141b5c}
+
+/* escena de la mascota */
+html[data-tema=aurora] .stage{box-shadow:0 14px 36px rgba(3,6,40,.45),0 0 0 1px rgba(255,255,255,.38);border-radius:28px;margin-left:16px;margin-right:16px}
+
+/* cristal */
+html[data-tema=aurora] .pill,html[data-tema=aurora] .opt,html[data-tema=aurora] .mat,html[data-tema=aurora] .say,html[data-tema=aurora] .tile,html[data-tema=aurora] .gcard,html[data-tema=aurora] .setc,html[data-tema=aurora] .row2{border-color:rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+html[data-tema=aurora] .pill,html[data-tema=aurora] .opt,html[data-tema=aurora] .mat,html[data-tema=aurora] .say,html[data-tema=aurora] .tile,html[data-tema=aurora] .gcard,html[data-tema=aurora] .setc{border-width:1px}
+html[data-tema=aurora] .opt,html[data-tema=aurora] .mat,html[data-tema=aurora] .gcard,html[data-tema=aurora] .setc{border-radius:22px}
+html[data-tema=aurora] .gcard{box-shadow:0 8px 22px rgba(3,6,40,.25),inset 0 1px 0 rgba(255,255,255,.14)}
+html[data-tema=aurora] .setc{box-shadow:0 8px 22px rgba(3,6,40,.22),inset 0 1px 0 rgba(255,255,255,.12)}
+html[data-tema=aurora] .say::before{background:rgba(255,255,255,.12)}
+html[data-tema=aurora] .pill[aria-pressed=true]{background:color-mix(in srgb,var(--c) 26%,transparent);border-color:color-mix(in srgb,var(--c) 70%,#fff);color:#fff;box-shadow:0 0 22px color-mix(in srgb,var(--c) 40%,transparent)}
+html[data-tema=aurora] .pill{color:#e4e1ff}
+html[data-tema=aurora] .opt.pick,html[data-tema=aurora] .tile[aria-pressed=true]{background:rgba(94,234,212,.18);border-color:#5eead4}
+html[data-tema=aurora] .opt.ok{background:var(--ok-bg);border-color:var(--okb)}
+html[data-tema=aurora] .opt.bad{background:var(--bad-bg);border-color:var(--badb)}
+html[data-tema=aurora] .mat{border-left-width:8px}
+html[data-tema=aurora] .mat b{color:#fff}
+html[data-tema=aurora] .tile.lock{color:var(--soft);background:rgba(255,255,255,.05)}
+html[data-tema=aurora] #q-tag{color:#bfe9ff}
+
+/* botones de luz */
+html[data-tema=aurora] .big,html[data-tema=aurora] .cta{border:0;border-radius:20px;background:linear-gradient(135deg,#34d399,#38bdf8);color:#062038;box-shadow:0 10px 26px rgba(52,211,153,.30),inset 0 1px 0 rgba(255,255,255,.4)}
+html[data-tema=aurora] .big.a{background:linear-gradient(135deg,#34d399,#38bdf8)}
+html[data-tema=aurora] .big.g{background:linear-gradient(135deg,#a78bfa,#f0abfc);box-shadow:0 10px 26px rgba(167,139,250,.32),inset 0 1px 0 rgba(255,255,255,.4)}
+html[data-tema=aurora] .big small,html[data-tema=aurora] .big .sub2{color:#0a2740}
+html[data-tema=aurora] .big.g small,html[data-tema=aurora] .big.g .sub2{color:#2a1250}
+html[data-tema=aurora] .big.g{color:#2a1250}
+html[data-tema=aurora] .big:active,html[data-tema=aurora] .cta:active{transform:translateY(2px);box-shadow:0 4px 12px rgba(52,211,153,.25)}
+html[data-tema=aurora] .cta.sec{background:rgba(255,255,255,.10);color:#e9fff9;border:1px solid rgba(94,234,212,.7);box-shadow:none}
+html[data-tema=aurora] .cta.danger{background:rgba(239,68,68,.14);color:#fecaca;border:1px solid rgba(252,165,165,.6)}
+html[data-tema=aurora] .cta.premio{background:linear-gradient(135deg,#fbbf24,#fb923c);color:#2b1400}
+html[data-tema=aurora] .cta:disabled{opacity:.5}
+html[data-tema=aurora] .bar .t{height:9px;background:rgba(255,255,255,.17)}
+html[data-tema=aurora] .bar .t i{background:linear-gradient(90deg,#34d399,#38bdf8)!important}
+
+/* ajustes: Aurora, la primera opción de tema */
+.temas .th-wide{grid-column:1/-1;flex-direction:row;gap:12px;min-height:64px;padding:8px 14px;text-align:left;justify-content:flex-start;font-size:.9rem}
+.temas .th-wide small{display:block;font-weight:500;font-size:.74rem;opacity:.85;margin-top:1px}
+.sw-aurora{background:radial-gradient(70% 70% at 25% 20%,#34d399,transparent 70%),radial-gradient(70% 70% at 80% 25%,#a78bfa,transparent 70%),#0f1b4d;border-color:rgba(255,255,255,.4)}
+
+/* avisos y ventanas encima del contenido: color sólido legible */
+html[data-tema=aurora] .chiptip,html[data-tema=aurora] .upd{background:#f4f2ff;color:#1b1747}
+html[data-tema=aurora] .modal{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+/* respaldos: sin transparencias, todo en color sólido */
+@media (prefers-reduced-transparency:reduce){
+  html[data-tema=aurora] .top{background:#101659;-webkit-backdrop-filter:none;backdrop-filter:none}
+  html[data-tema=aurora] .nav{background:#171d78;-webkit-backdrop-filter:none;backdrop-filter:none}
+  html[data-tema=aurora]{--surf:#1b2468;--surf2:#18205f}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html[data-tema=aurora] .top{background:#101659}
+  html[data-tema=aurora] .nav{background:#171d78}
+}
+html[data-tema=aurora] :is(.setc,.gcard,.mat,.opt,.tile,.say,.row2){background-color:rgba(14,18,78,.55)}
+html[data-tema=aurora] .sw-card{background:#1b2368;border-color:rgba(255,255,255,.34)}
+html[data-tema=aurora] .sw-card.back{background:#151c5e}
+html[data-tema=aurora] #v-home .actions{background:linear-gradient(180deg,rgba(10,14,62,0),rgba(10,14,62,.72) 40%)}
+/* en los temas claros, con pantalla completa (iPhone instalado), el borde de arriba queda oscuro para que la hora y la batería (blancas) se lean */
+html:not([data-tema=aurora]):not([data-tema=noche]) .top{background:linear-gradient(#1c2347,#1c2347 env(safe-area-inset-top),var(--card) env(safe-area-inset-top))}
+html.contraste:not([data-tema=aurora]):not([data-tema=noche]) .top{background:linear-gradient(#000,#000 env(safe-area-inset-top),#fff env(safe-area-inset-top))}
+html[data-tema=aurora] .cc{border-width:1px;border-color:rgba(255,255,255,.26);border-radius:22px;background-color:rgba(14,18,78,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+html[data-tema=aurora] .cc.ready{border-width:2px;border-color:#ffc933;background-color:rgba(60,44,20,.6);box-shadow:0 0 0 3px rgba(255,201,51,.22),0 0 24px rgba(255,201,51,.18)}
+html[data-tema=aurora] .cc.lockd{background-color:rgba(14,18,78,.4)}
+html[data-tema=aurora] .cc .ico{background:rgba(94,234,212,.12)}
+
+/* =========================================================
+   AURORA 9-43: cuarto "intermedio" (luz de estrella), cinta de aurora y dormir con estrellas
+   ========================================================= */
+html[data-tema=aurora] .stage{isolation:isolate}
+html[data-tema=aurora] .stage #roomG{filter:brightness(.68) saturate(1.15) drop-shadow(0 0 3px rgba(190,230,255,.35))}
+html[data-tema=aurora] .stage #pet{filter:saturate(1.12) brightness(1.08) drop-shadow(0 0 4px rgba(207,238,255,.9)) drop-shadow(0 0 16px rgba(94,234,212,.55))}
+html[data-tema=aurora] .stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:radial-gradient(55% 50% at 50% 55%,rgba(120,255,225,.18),transparent 72%),
+  radial-gradient(1.6px 1.6px at 12% 22%,#fff,transparent),radial-gradient(1.2px 1.2px at 80% 14%,#fff,transparent),radial-gradient(1.4px 1.4px at 90% 60%,#fff,transparent),radial-gradient(1.2px 1.2px at 6% 72%,#fff,transparent),radial-gradient(1.8px 1.8px at 66% 30%,#ffe9a8,transparent)}
+html[data-tema=aurora] .stage::after{background:radial-gradient(55% 50% at 50% 55%,color-mix(in srgb,color-mix(in srgb,var(--bc,#5eead4) 45%,#5eead4) 24%,transparent),transparent 72%),
+  radial-gradient(1.6px 1.6px at 12% 22%,#fff,transparent),radial-gradient(1.2px 1.2px at 80% 14%,#fff,transparent),radial-gradient(1.4px 1.4px at 90% 60%,#fff,transparent),radial-gradient(1.2px 1.2px at 6% 72%,#fff,transparent),radial-gradient(1.8px 1.8px at 66% 30%,#ffe9a8,transparent)}
+/* el cuarto donde se colocan los objetos se ve con toda su luz para lucir lo que ganaste */
+html[data-tema=aurora] .phone[data-view=room] .stage #roomG,html[data-tema=aurora] .phone[data-view=custom] .stage #roomG{filter:brightness(.95) saturate(1.1)}
+
+/* cinta de aurora: cruza el cuarto con 5 aciertos seguidos */
+.av-cinta{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;border-radius:inherit}
+.av-cinta::before{content:"";position:absolute;top:-10%;bottom:-10%;left:-60%;width:60%;
+  background:linear-gradient(100deg,transparent,rgba(52,211,153,.55) 30%,rgba(56,189,248,.5) 52%,rgba(167,139,250,.55) 74%,transparent);
+  filter:blur(10px);transform:skewX(-14deg);animation:avCinta 2.4s cubic-bezier(.4,0,.3,1) forwards}
+@keyframes avCinta{from{left:-60%;opacity:0}15%{opacity:1}85%{opacity:1}to{left:110%;opacity:0}}
+html.sinmov .av-cinta{display:none}
+
+/* dormir con estrellas: las "z" se vuelven estrellitas, el cuarto se oscurece y la luz respira despacio */
+html[data-tema=aurora] .night{filter:drop-shadow(0 0 5px rgba(255,233,168,.8))}
+html[data-tema=aurora] .night .zz{font-size:0;width:15px;height:15px;background:#ffe9a8;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+html[data-tema=aurora] .night .z2{width:20px;height:20px;background:#fff6d1}
+html[data-tema=aurora] .night .z3{width:26px;height:26px;background:#cfe9ff}
+html[data-tema=aurora] .stage.durmiendo #roomG{filter:brightness(.38) saturate(1.1);transition:filter 1.4s}
+html[data-tema=aurora] .stage.durmiendo #pet{animation:avDuerme 5s ease-in-out infinite}
+@keyframes avDuerme{0%,100%{filter:saturate(1) brightness(.92) drop-shadow(0 0 3px rgba(207,238,255,.6)) drop-shadow(0 0 8px rgba(94,234,212,.3))}50%{filter:saturate(1.1) brightness(1.05) drop-shadow(0 0 5px rgba(207,238,255,.9)) drop-shadow(0 0 22px rgba(94,234,212,.6))}}
+html[data-tema=aurora] .respira{animation-duration:5s}
+html.sinmov[data-tema=aurora] .stage.durmiendo #pet{animation:none}
+@media (prefers-reduced-motion:reduce){html[data-tema=aurora] .stage.durmiendo #pet{animation:none}}
