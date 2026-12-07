@@ -8,7 +8,7 @@
   var BASE = 'img3d/';
   var CR = { fisica: 'atomo', biologia: 'neurona', quimica: 'matraz' };
   function sin3d() { return typeof ST !== 'undefined' && ST && ST.cfg && ST.cfg.sin3d; }
-  function okC(creature) { return !!DD[creature] && !sin3d(); }
+  function okC(creature) { return !!DD[creature] && !roto[creature] && !sin3d(); }
   function creatureAct() { return (typeof ST !== 'undefined' && ST && ST.activa && CR[ST.activa]) || ''; }
   function on() { return okC(creatureAct()); }
   function M() { return DD[creatureAct()] || DD.neurona; }
@@ -18,7 +18,40 @@
   function fx(m, px) { return 100 + (px - m.p0[0]) * m.k; }
   function fy(m, py) { return m.cy + (py - m.p0[1]) * m.k; }
   function img(m, it, extra) { return '<image href="' + BASE + it.f + '" x="' + fx(m, it.x).toFixed(2) + '" y="' + fy(m, it.y).toFixed(2) + '" width="' + (it.w * m.k).toFixed(2) + '" height="' + (it.h * m.k).toFixed(2) + '"' + (extra || '') + '/>'; }
-  var FILT = 'filter:var(--a3f,none)';
+  /* El color de la mascota es un giro de tono sobre la imagen. Se hace con filtros propios de SVG (feColorMatrix) y no con el filtro de CSS,
+     porque Safari no aplica los filtros de CSS a los elementos dentro de un SVG. Hay un filtro por mascota y color; la clase a3c marca lo que se tiñe. */
+  (function () {
+    var NS = 'http://www.w3.org/2000/svg', sv = document.createElementNS(NS, 'svg'), df = document.createElementNS(NS, 'defs');
+    sv.setAttribute('width', '0'); sv.setAttribute('height', '0'); sv.setAttribute('aria-hidden', 'true'); sv.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; sv.appendChild(df);
+    function fe(tag, at, par) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); par.appendChild(e); return e; }
+    Object.keys(DD).forEach(function (cr) {
+      var fil = DD[cr].fil || {};
+      Object.keys(fil).forEach(function (cid) {
+        var f = fil[cid]; if (!f || f === 'none') return;
+        var el = fe('filter', { id: 'a3f-' + cr + '-' + cid, 'color-interpolation-filters': 'sRGB', x: '-10%', y: '-10%', width: '120%', height: '120%' }, df);
+        var h = /hue-rotate\(([-\d.]+)deg\)/.exec(f), sa = /saturate\(([\d.]+)\)/.exec(f), br = /brightness\(([\d.]+)\)/.exec(f);
+        if (h) fe('feColorMatrix', { type: 'hueRotate', values: h[1] }, el);
+        if (sa) fe('feColorMatrix', { type: 'saturate', values: sa[1] }, el);
+        if (br) { var ct = fe('feComponentTransfer', {}, el); ['feFuncR', 'feFuncG', 'feFuncB'].forEach(function (t) { fe(t, { type: 'linear', slope: br[1] }, ct); }); }
+      });
+    });
+    (document.body || document.documentElement).appendChild(sv);
+  })();
+  /* Si falta alguna imagen de una mascota (por ejemplo, una subida a medias), esa mascota se dibuja con el dibujo clásico en lugar de quedar invisible. */
+  var roto = {};
+  (function () {
+    Object.keys(DD).forEach(function (cr) {
+      var m = DD[cr];
+      [m.body['2'].f, m.orig['1'].f, m.room.f].forEach(function (f) {
+        var i = new Image();
+        i.onerror = function () {
+          if (roto[cr]) return; roto[cr] = 1;
+          try { console.warn('Arte 3D: falta ' + f + '; se usa el dibujo clásico'); petKey = ''; if (typeof todo === 'function') todo(); } catch (e) { }
+        };
+        i.src = BASE + f;
+      });
+    });
+  })();
   /* lentes y máscaras: se acomodan (mover, girar y escalar un poco) para que sus aros y hoyitos queden centrados en los ojos, que son dibujo vectorial */
   function imgA(m, it, key) { var a = m.adj && m.adj[key]; return img(m, it, a ? ' transform="matrix(' + a[0] + ' ' + a[1] + ' ' + (-a[1]) + ' ' + a[0] + ' ' + a[2] + ' ' + a[3] + ')"' : ''); }
   /* Matracina en etapa Brote es el mismo matraz, más chico, apoyado en su base: se escala todo el grupo y por eso los puntos del líquido se calculan ya escalados */
@@ -88,12 +121,12 @@
       h += '<path id="body" d="' + liqPath(m, k3) + '" fill="none" opacity="0" pointer-events="none"/><path d="M' + f1(mo[0] - 3) + ' ' + mo[1] + ' H' + f1(mo[0] + 3) + '" fill="none" stroke="#b6c4e6" stroke-width="1" stroke-opacity="0" pointer-events="none"/>';
       h += '<g' + sc1(m, st) + '><g id="gPjB"></g>';
     } else h += '<circle id="body" cx="100" cy="' + m.cy + '" r="1" fill="none"/><g id="gPjB"></g>';
-    h += '<g style="' + FILT + '">' + img(m, m.body[k3]) + img(m, m.body2[k3], ' class="a3skin"') + '</g>';
+    h += '<g class="a3c">' + img(m, m.body[k3]) + img(m, m.body2[k3], ' class="a3skin"') + '</g>';
     h += '<g id="gBata" visibility="hidden">' + img(m, R.bata) + '</g>';
     h += '<g id="gPj"></g>';
     /* los anillos de Atomina pasan por delante de su ropa; el trazo de la órbita (invisible) lo usa la animación de electrones */
     if (m.front) {
-      var fr = m.front[k3]; h += '<g style="' + FILT + '" aria-hidden="true">' + img(m, fr) + '</g>';
+      var fr = m.front[k3]; h += '<g class="a3c" aria-hidden="true">' + img(m, fr) + '</g>';
       if (st >= 2) { var rx = (st >= 3 ? m.orb[3] : m.orb[2]); h += '<path d="M' + f1(100 - rx[0]) + ' ' + f1(m.cy + rx[2]) + ' A' + f1(rx[0]) + ' ' + f1(rx[1]) + ' 0 0 1 ' + f1(100 + rx[0]) + ' ' + f1(m.cy + rx[2]) + '" fill="none" stroke="none" stroke-width="5" pointer-events="none"/>'; }
     }
     h += '<g id="gEyes"></g><g id="gLash" style="display:none"></g><g id="gBrow" style="display:none"></g><g id="gMouth" style="display:none"></g>';
@@ -109,7 +142,7 @@
   window.origenMk = function (type, p) {
     if (!okC(type)) return _orig(type, p);
     var m = DD[type], lv = origenNivel(p);
-    return '<g id="gReact"><g class="eggidle"><g id="egg">' + img(m, m.orig[String(lv)], ' style="' + FILT + '"') + '</g></g></g>';
+    return '<g id="gReact"><g class="eggidle"><g id="egg">' + img(m, m.orig[String(lv)], ' class="a3c"') + '</g></g></g>';
   };
   var _pj = window.pjMk;
   var PJ3 = { lucha: 1, ushanka: 1, heroe: 1, cosmo: 1, calavera: 1, matri: 1 };
@@ -125,7 +158,7 @@
   window.pjIcono = function (id, color) {
     if (!on() || !PJ3[id]) return _pjI(id, color);
     var m = M(), P = window.pjMk(id, creatureAct(), 2), r = m.rs;
-    if (m.liq) return '<svg class="dec pjic" viewBox="30 ' + (m.cy - 78) + ' 140 140" aria-hidden="true">' + P.b + '<g style="' + FILT + '">' + img(m, m.body['2']) + '</g>' + eyes3d('motivada', m, 1) + P.f + '</svg>';
+    if (m.liq) return '<svg class="dec pjic" viewBox="30 ' + (m.cy - 78) + ' 140 140" aria-hidden="true">' + P.b + img(m, m.body['2'])  + eyes3d('motivada', m, 1) + P.f + '</svg>';
     return '<svg class="dec pjic" viewBox="30 ' + (m.cy - 78) + ' 140 140" aria-hidden="true">' + P.b + '<circle cx="100" cy="' + m.cy + '" r="' + r + '" fill="' + (color || '#9db3ff') + '"/><circle cx="' + f1(100 - r * .3) + '" cy="' + f1(m.cy - r * .35) + '" r="' + f1(r * .6) + '" fill="#fff" opacity=".18"/>' + eyes3d('motivada', m, 1) + P.f + '</svg>';
   };
 
@@ -159,7 +192,8 @@
   window.renderPet = function () {
     _pet();
     var svg = $('pet'); if (!svg) return;
-    if (on()) { var c = colorDe(cur()); svg.style.setProperty('--a3f', M().fil[c.id] || 'none'); } else svg.style.removeProperty('--a3f');
+    var fl = ''; if (on()) { var c = colorDe(cur()), f0 = M().fil[c.id]; if (f0 && f0 !== 'none') fl = 'url(#a3f-' + creatureAct() + '-' + c.id + ')'; }
+    svg.querySelectorAll('.a3c').forEach(function (g) { if (fl) g.setAttribute('filter', fl); else g.removeAttribute('filter'); });
     /* las burbujitas de Matracina salen por la boca: si lleva algo en la cabeza, se esconden */
     var gt = $('gTop'); if (gt) { var s = cur(), r = s.pj ? [] : (s.ropa || []), tapa = !!s.pj || ['gorro', 'corona', 'aureola', 'monito', 'audifonos'].some(function (x) { return r.indexOf(x) > -1; }); gt.setAttribute('visibility', tapa ? 'hidden' : 'visible'); }
   };
