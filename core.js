@@ -57,4 +57,4 @@ function mezclaHex(a, b, p) {   /* p = cuánto de b (0 a 1) */
   var x = n(a), y = n(b), r = [0, 1, 2].map(function (i) { return Math.round(x[i] + (y[i] - x[i]) * p); });
   return '#' + r.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('');
 }
-function temaNoche() { return document.documentElement.getAttribute('data-tema') === 'noche'; }
+function temaNoche() { var t = document.documentElement.getAttribute('data-tema'); return t === 'noche' || t === 'aurora'; }   /* Aurora también es oscuro: la mascota y el cuarto usan los colores de noche */

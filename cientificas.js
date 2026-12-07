@@ -13,7 +13,7 @@ var CIENT = [
     d: 'Investiga cómo detectar a distancia señales de vida en el Sistema Solar.' },
   { id: 'gmaqueo', n: 'Yilen Gómez Maqueo Chew', mat: ['fisica'], ic: 'exoplaneta', rol: 'Astrónoma de la UNAM', f: 'Física, ficha 2',
     d: 'Investiga todo acerca de los exoplanetas, los planetas que giran alrededor de otras estrellas.' },
-  { id: 'perez', n: 'Xioly Pérez Campos', mat: ['fisica'], ic: 'sismo', rol: 'Ingeniera geofísica', f: 'Física, ficha 2',
+  { id: 'perez', n: 'Xyoli Pérez Campos', mat: ['fisica'], ic: 'sismo', rol: 'Ingeniera geofísica', f: 'Física, ficha 2',
     d: 'Estudia la estructura sísmica de la Ciudad de México.' },
   { id: 'taguena', n: 'Julia Tagüeña Parga', mat: ['fisica'], ic: 'cristal', rol: 'Física', f: 'Física, ficha 2',
     d: 'Investiga la física del estado sólido, relacionada con la óptica, la térmica y la electrónica.' },
@@ -56,7 +56,7 @@ var CIENT = [
   o.lupa_planeta = c(30, 30, 11, ORO) + '<ellipse cx="30" cy="30" rx="17" ry="4.6" fill="none" stroke="' + MO + '" stroke-width="2.4" transform="rotate(-20 30 30)"/>' + c(26, 27, 2.6, VD) + c(34, 34, 2, VD) + '<circle cx="30" cy="30" r="21" fill="rgba(126,200,255,.18)" stroke="' + AZ + '" stroke-width="3.6"/><path d="M45 45 L58 58" stroke="' + AZ + '" stroke-width="6" stroke-linecap="round"/>';
   /* Yilen Gómez Maqueo: exoplanetas, planetas alrededor de otras estrellas */
   o.exoplaneta = '<circle cx="24" cy="34" r="22" fill="none" stroke="' + GR + '" stroke-width="1.8" stroke-dasharray="2 3.4"/><g stroke="' + ORO + '" stroke-width="2.6" stroke-linecap="round"><path d="M24 14 V19 M24 49 V54 M4 34 H9 M39 34 H44 M10 20 L13.5 23.5 M34.5 44.5 L38 48 M10 48 L13.5 44.5 M34.5 23.5 L38 20"/></g>' + c(24, 34, 9.5, ORO, '#e09a00') + c(48, 15, 6.6, AZ) + '<path d="M43.8 13 C46 11.6 49.6 11.4 52 13.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>' + estrella(54, 50, 4, 1.8, '#ffe27a') + estrella(10, 8, 3, 1.4, '#ffe27a');
-  /* Xioly Pérez Campos: estructura sísmica de la Ciudad de México */
+  /* Xyoli Pérez Campos: estructura sísmica de la Ciudad de México */
   o.sismo = '<rect x="4" y="40" width="56" height="20" rx="4" fill="#d9b48b"/><path d="M4 49 C20 45 40 54 60 49" fill="none" stroke="#b98a5b" stroke-width="2.4"/><path d="M4 56 C22 53 42 59 60 55" fill="none" stroke="#a67c52" stroke-width="2"/><path d="M4 24 H15 L19 8 L26 38 L32 14 L37 32 L41 24 H60" fill="none" stroke="' + ROJO + '" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>';
   /* Julia Tagüeña: física del estado sólido (óptica, térmica y electrónica) */
   o.cristal = '<g stroke="' + GR + '" stroke-width="2.6"><path d="M14 14 H50 M14 32 H50 M14 50 H50 M14 14 V50 M32 14 V50 M50 14 V50"/></g>' + [14, 32, 50].map(function (x, i) { return [14, 32, 50].map(function (y, j) { return c(x, y, 5.6, (i + j) % 2 ? ROJO : AZ); }).join(''); }).join('') + '<path d="M2 58 L12 50" stroke="' + ORO + '" stroke-width="3" stroke-linecap="round"/><path d="M8 47 L14 49 L10 54" fill="none" stroke="' + ORO + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
