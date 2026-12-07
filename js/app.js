@@ -40,7 +40,7 @@ function renderPet() {
   $('gBrow').innerHTML = s.gender === 'm' ? BROW : '';
   setMouth('smile');
   function vv(id, on) { var e = $(id); if (e) e.setAttribute('visibility', on ? 'visible' : 'hidden'); }
-  var r = s.pj ? [] : s.ropa, cubre = r.indexOf('gorro') > -1 || r.indexOf('corona') > -1;   /* un personaje reemplaza la ropa mientras se lleva puesto */
+  var r = s.pj ? s.ropa.filter(function (x) { return x === 'gafas' || x === 'mono' || x === 'monito'; }) : s.ropa, cubre = r.indexOf('gorro') > -1 || r.indexOf('corona') > -1;   /* un personaje reemplaza la ropa mientras se lleva puesto */
   vv('gGafas', r.indexOf('gafas') > -1); vv('gMono', r.indexOf('mono') > -1); vv('gGorro', r.indexOf('gorro') > -1);
   vv('gBata', r.indexOf('bata') > -1); vv('gCorona', r.indexOf('corona') > -1); vv('gAureola', r.indexOf('aureola') > -1);
   vv('gMonito', r.indexOf('monito') > -1 && !cubre);
@@ -961,7 +961,7 @@ function dibujaGrid() {
       if (!ok) { h.className = 'hint err'; h.textContent = falta(s, it); return; }
       h.className = 'hint'; delete s.nuevos[tab + '|' + it.id];
       if (tab === 'ropa') { if (it.id === 'nada') s.ropa = []; else { var i = s.ropa.indexOf(it.id); if (i > -1) s.ropa.splice(i, 1); else s.ropa.push(it.id); } h.textContent = 'Puedes combinar varias prendas.'; }
-      else if (tab === 'pj') { s.pj = it.id === 'sin' ? '' : it.id; h.textContent = it.id === 'sin' ? 'Sin personaje: vuelve tu ropa.' : it.n + ' puesto. Mientras lo lleve, la ropa se guarda.'; }
+      else if (tab === 'pj') { s.pj = it.id === 'sin' ? '' : it.id; h.textContent = it.id === 'sin' ? 'Sin personaje: vuelve tu ropa.' : it.n + ' puesto. Mientras lo lleve, solo se guarda la ropa de la cabeza; gafas, moño y corbatín se quedan.'; }
       else { s[tab] = it.id; h.textContent = it.n + ' puesto.'; }
       SFX.pop(); vibra(8); guardar(); renderPet(); dibujaGrid(); if (tab === 'ropa' || tab === 'pj') reaccion();
     };

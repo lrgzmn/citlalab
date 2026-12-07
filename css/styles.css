@@ -1111,7 +1111,7 @@ html[data-tema=aurora] body::before{background:
   linear-gradient(180deg,#0f1b4d,#14185c 55%,#0e1245)}
 html[data-tema=aurora] body::after{inset:-8% -12% auto -12%;height:62%;background:
   radial-gradient(60% 52% at 28% 22%,rgba(52,211,153,.40),transparent 72%),radial-gradient(52% 48% at 80% 18%,rgba(167,139,250,.44),transparent 72%),radial-gradient(46% 40% at 52% 40%,rgba(56,189,248,.18),transparent 72%);
-  filter:blur(6px);animation:aurDrift 38s ease-in-out infinite alternate;will-change:transform}
+  animation:aurDrift 38s ease-in-out infinite alternate;will-change:transform}
 @keyframes aurDrift{from{transform:translate3d(-3%,0,0) scale(1)}to{transform:translate3d(4%,3%,0) scale(1.08)}}
 html.sinmov[data-tema=aurora] body::after{animation:none}
 @media (prefers-reduced-motion:reduce){html[data-tema=aurora] body::after{animation:none}}
@@ -1125,11 +1125,11 @@ html[data-tema=aurora]:not(.f-facil):not(.f-dis) :is(.h1,h1,h2,h3,.cta,.big,.pil
 html[data-tema=aurora]:not(.f-facil):not(.f-dis) :is(.h1,h1){font-weight:500;letter-spacing:0}
 
 /* encabezado y menú de cristal */
-html[data-tema=aurora] .top{background:linear-gradient(rgba(10,14,62,.86),rgba(10,14,62,.40));-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);padding-top:calc(12px + env(safe-area-inset-top))}
+html[data-tema=aurora] .top{background:linear-gradient(rgba(10,14,62,.97),rgba(10,14,62,.86));padding-top:calc(12px + env(safe-area-inset-top))}
 html[data-tema=aurora] .brand,html[data-tema=aurora] .top .wm{color:#fff}
 html[data-tema=aurora] .chip{background:rgba(255,233,168,.13);color:#ffe9a8;border-color:rgba(255,233,168,.42)}
 html[data-tema=aurora] .chip.b{background:rgba(94,234,212,.14);color:#aaf5e8;border-color:rgba(94,234,212,.45)}
-html[data-tema=aurora] .nav{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));margin:auto 12px calc(12px + env(safe-area-inset-bottom));padding:4px;border:1px solid rgba(255,255,255,.24);border-radius:28px;background:rgba(18,22,86,.56);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 12px 32px rgba(3,6,40,.4),inset 0 1px 0 rgba(255,255,255,.14)}
+html[data-tema=aurora] .nav{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));margin:auto 12px calc(12px + env(safe-area-inset-bottom));padding:4px;border:1px solid rgba(255,255,255,.24);border-radius:28px;background:rgba(20,26,96,.94);box-shadow:0 12px 32px rgba(3,6,40,.4),inset 0 1px 0 rgba(255,255,255,.14)}
 html[data-tema=aurora] .nav button{background:transparent;color:#d6d2fb;border-radius:22px}
 html[data-tema=aurora] .nav button[aria-current=page]{color:#fff}
 html[data-tema=aurora] .nav button[aria-current=page] svg{background:rgba(94,234,212,.24);color:#c9fff5}
@@ -1178,7 +1178,7 @@ html[data-tema=aurora] .bar .t i{background:linear-gradient(90deg,#34d399,#38bdf
 
 /* avisos y ventanas encima del contenido: color sólido legible */
 html[data-tema=aurora] .chiptip,html[data-tema=aurora] .upd{background:#f4f2ff;color:#1b1747}
-html[data-tema=aurora] .modal{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html[data-tema=aurora] .modal{background:rgba(6,9,40,.78)}
 
 /* respaldos: sin transparencias, todo en color sólido */
 @media (prefers-reduced-transparency:reduce){
@@ -1235,3 +1235,15 @@ html[data-tema=aurora] .stage.durmiendo #pet{animation:avDuerme 5s ease-in-out i
 html[data-tema=aurora] .respira{animation-duration:5s}
 html.sinmov[data-tema=aurora] .stage.durmiendo #pet{animation:none}
 @media (prefers-reduced-motion:reduce){html[data-tema=aurora] .stage.durmiendo #pet{animation:none}}
+
+/* 9-59: la hoja de retroalimentación es sólida (antes dejaba ver la pregunta detrás y costaba leerla) */
+html[data-tema=aurora] .qsheet:has(.fb:not([hidden])){background:linear-gradient(180deg,#1c2578,#131a5e);border-top:1px solid rgba(255,255,255,.32);box-shadow:0 -12px 28px rgba(3,6,40,.65)}
+html[data-tema=aurora] .qsheet .fb{background:#222d86;border-color:rgba(255,255,255,.3)}
+html[data-tema=aurora] .qsheet .fb.good{background:#14503f;border-color:rgba(110,231,183,.6)}
+html[data-tema=aurora] .qsheet .fb.nope{background:#5a2440;border-color:rgba(252,165,165,.6)}
+html[data-tema=aurora] .qsheet .fb .porque{background:#4a3d1c}
+
+/* 9-59: menos calor. Sin desenfoques de cristal (cuestan mucho en el teléfono) y, cuando no tocas la pantalla un rato, los movimientos decorativos se detienen. */
+html.reposo .bob,html.reposo .blink,html.reposo .twinkle,html.reposo .aura,html.reposo .eggidle,html.reposo .respira,html.reposo .spk,html.reposo .rm-tw,html.reposo .rm-sway,html.reposo .rm-up,html.reposo .orb,html.reposo .rise,html.reposo .cgl,html[data-tema=aurora].reposo body::after{animation:none!important}
+html[data-tema=aurora] .fb .lupa{background:#0f3d33;color:#e8fff8;border-color:#7ee0c4}
+html[data-tema=aurora] .fb.nope .lupa{background:#4a1c36;color:#ffe8f1;border-color:#ff9cc0}

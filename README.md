@@ -308,6 +308,18 @@ Al subir la 9-55 a GitHub en varias partes, en un iPhone no se actualizó y la m
 - **Sonido de destello al abrir** (`SFX.destello` en `js/sfx.js`, enganchado en el script de la pantalla de entrada de `index.html`): suena con cada aparición de la estrella, con unas chispitas agudas que suben y un "ting" justo cuando la estrella llega a su tamaño máximo (la segunda aparición suena más suave). Se dispara con los eventos `animationstart` y `animationiteration` de la propia animación, así que no se desfasa. Respeta "Sonidos" de Ajustes. Los teléfonos que no dejan sonar antes del primer toque (iPhone) quedan en silencio; ahí, tocar la pantalla de entrada hace sonar el "ting".
 - **Matracina en etapa 1** se dibuja un poco más grande (`s1` de 0.88 a 1.12) para que no se vea tan chica junto a Neurina y Atomina.
 
+## Versión 9-59: correcciones tras probar en el teléfono
+
+- Menos calor: se quitaron los desenfoques de cristal del encabezado, el menú y las ventanas, y el desenfoque del cielo de fondo. Si pasan 25 segundos sin tocar la pantalla, los movimientos decorativos se detienen y vuelven al tocar. Los destellos se dibujan a menos cuadros por segundo.
+- Música más descansada: se quitó la capa aguda continua del tema Aurora, el colchón de acordes es más suave y grave, y descansa 70 segundos después de cada 100. Las estrellas fugaces y las campanitas suenan igual que antes.
+- La retroalimentación de las preguntas tiene fondo sólido para leerse bien.
+- El impulso nervioso de Neurina recorre su axón en cada etapa (ya no va en línea horizontal).
+- Ushanka sin las dos líneas laterales y con la estrella centrada. La máscara de lucha libre se acopla a la cabeza, sin inclinación.
+- El ambiente Observatorio ahora también cambia el cuarto en el arte 3D (cielo con estrellas y telescopio).
+- Gafas, moño y corbatín se pueden usar con un personaje; solo la ropa de la cabeza se guarda.
+- Las mascotas niña tienen pestañas.
+- El tema Aurora es el tema por defecto; quien tenía Neutro de fábrica pasa a Aurora una sola vez y puede volver a cambiarlo en Ajustes.
+
 ## Versión 9-58: la actualización ya no se queda atorada
 Un iPhone se quedó en la 9-38 aunque el sitio ya tenía la 9-57: el service worker nuevo no llegaba a instalarse (antes se guardaban todos los archivos de golpe y, si uno solo faltaba o fallaba, la instalación entera se cancelaba y el teléfono conservaba la versión vieja).
 - **`sw.js` guarda cada archivo por separado:** si alguno falla, los demás se guardan igual y la versión nueva se instala siempre.

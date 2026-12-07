@@ -22,7 +22,7 @@ function avEstrella(x, y, r) {
   return 'M' + x + ' ' + (y - r) + ' Q' + (x + r * .16) + ' ' + (y - r * .16) + ' ' + (x + r) + ' ' + y + ' Q' + (x + r * .16) + ' ' + (y + r * .16) + ' ' + x + ' ' + (y + r) + ' Q' + (x - r * .16) + ' ' + (y + r * .16) + ' ' + (x - r) + ' ' + y + ' Q' + (x - r * .16) + ' ' + (y - r * .16) + ' ' + x + ' ' + (y - r) + 'Z';
 }
 function avActivo() {
-  return document.documentElement.getAttribute('data-tema') === 'aurora' && !(typeof ST !== 'undefined' && ST && ST.cfg && ST.cfg.mov) && !document.hidden;
+  return document.documentElement.getAttribute('data-tema') === 'aurora' && !(typeof ST !== 'undefined' && ST && ST.cfg && ST.cfg.mov) && !document.hidden && !document.documentElement.classList.contains('reposo');
 }
 function avVisible() {
   var sc = document.getElementById('scene'); return !!(sc && sc.getBoundingClientRect().height > 20 && !(typeof dormido !== 'undefined' && dormido));
@@ -58,7 +58,7 @@ function avMontar() {
   e.glow = avMk('circle', { cx: 100, cy: AV_CY(), r: 60, fill: '#c4b5fd', opacity: 0 }, fx);
   if (AV.kind === 'neurona') {
     var t = pet.querySelector('circle[r="5.5"], circle[r="6"]'), c = t ? avCentro(t) : null;
-    g.pts = [[44, 66], [74, 94], [100, 108], [150, 106], c ? [c[0], c[1]] : [196, 104]];
+    g.pts = (window.arte3dAxon && window.arte3dAxon(s.vis)) || [[44, 66], [74, 94], [100, 108], [150, 106], c ? [c[0], c[1]] : [196, 104]];   /* con el arte 3D el impulso sigue el axón de verdad (9-59) */
     e.pulse = avMk('circle', { cx: 100, cy: AV_CY(), r: 56, fill: 'none', stroke: '#9ff5da', 'stroke-width': 2, opacity: 0 }, fx);
     e.tr = []; for (i = 0; i < 9; i++) e.tr.push(avMk('circle', { r: 4, fill: '#fff7c2', opacity: 0 }, fx));
     e.ch = []; for (i = 0; i < 6; i++) e.ch.push(avMk('path', { d: avEstrella(0, 0, 3.2), fill: '#fff7c2', opacity: 0 }, fx));
@@ -115,7 +115,7 @@ function avTick(now) {
   AV.raf = 0;
   if (!avActivo() || !avVisible() || !AV.fx || !document.getElementById('fxg')) return;
   AV.raf = requestAnimationFrame(avTick);
-  if (now - AV.last < 33) return; AV.last = now;
+  if (now - AV.last < 45) return; AV.last = now;
   var t = now / 1000, e = AV.e, g = AV.g, i;
 
   if (AV.kind === 'neurona') {
@@ -233,4 +233,16 @@ function avCinta() {
   document.addEventListener('visibilitychange', function () { setTimeout(avArranca, 100); });
   setInterval(avArranca, 1500);   /* por si cambia el tema o se activa "Menos movimiento" */
   setTimeout(function () { try { if (typeof renderPet === 'function' && typeof cur === 'function' && cur()) renderPet(); } catch (x) {} }, 0);
+})();
+
+/* 9-59: reposo. Si pasan 25 s sin tocar nada, se detienen los movimientos decorativos (la mascota se queda quieta y el teléfono descansa); al tocar vuelve todo. */
+(function () {
+  var ult = Date.now(), R = document.documentElement;
+  function toca() { ult = Date.now(); if (R.classList.contains('reposo')) { R.classList.remove('reposo'); setTimeout(avArranca, 30); } }
+  ['pointerdown', 'pointermove', 'touchstart', 'touchmove', 'keydown', 'scroll', 'wheel'].forEach(function (n) { document.addEventListener(n, toca, { passive: true, capture: true }); });
+  setInterval(function () {
+    if (document.hidden) return;
+    var foco = typeof vistaActual !== 'undefined' && (vistaActual === 'paseo' || vistaActual === 'sensores' || vistaActual === 'lab');
+    if (!foco && Date.now() - ult > 25000 && !R.classList.contains('reposo')) R.classList.add('reposo');
+  }, 2000);
 })();
