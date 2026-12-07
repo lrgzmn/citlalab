@@ -1,60 +1,60 @@
-/* FÍSICA · 2.º de secundaria
-   Ficha 1: La física en la vida cotidiana (el pensamiento científico) (pp. 9 a 13)
-   Solo conceptos y situaciones con respuesta clara. Se omiten las actividades de respuesta libre (R. L.).
-   Se dice "se atribuye a Galileo" el método científico moderno (matiz histórico).
+/* BIOLOGÍA · 1.º de secundaria
+   Ficha 1: Función del sistema nervioso (pp. 9 a 13)
+   Respuestas derivadas y comparadas con el libro; ver el registro de verificación de Biología.
+
+     O(id, tema, pregunta, [opciones], explicación, página)   -> la PRIMERA opción es la correcta
+     VF(id, tema, afirmación, true|false, explicación, página)
+     ORD(id, tema, instrucción, [elementos en orden correcto], explicación, página)
+     CM(id, tema, lo que dice la mascota (con error), [corrección correcta, otras], explicación, página)
+     CMOK(id, tema, lo que dice la mascota (correcto), explicación, página)
 */
 REPASO.agregar({
-  materia: 'fisica',
-  ficha: { id: 'f1', titulo: 'Ficha 1 · La física en la vida cotidiana (el pensamiento científico)', jefe: 'El Horóscopo Embustero' },
+  materia: 'biologia',
+  ficha: { id: 'b1', titulo: 'Ficha 1 · Función del sistema nervioso', jefe: 'La Neurona Enredada' },
   temas: [
-    { id: "t1", nombre: "Pensamiento científico y conocimiento empírico", icono: "bombilla" },
-    { id: "t2", nombre: "Características del pensamiento científico" },
-    { id: "t3", nombre: "Situaciones de la vida diaria" },
-    { id: "t4", nombre: "Personajes y origen del pensamiento científico" }
+    { id: "t1", nombre: "Sistema nervioso central y periférico" },
+    { id: "t2", nombre: "Encéfalo y médula espinal" },
+    { id: "t3", nombre: "La neurona y sus partes", icono: "celula" },
+    { id: "t4", nombre: "La sinapsis: cómo se comunican las neuronas", icono: "microscopio" }
   ],
   preguntas: [
 
-    /* t1 · Científico y empírico */
-    O("f1-01", "t1", "¿Qué actividades forman parte del pensamiento científico?", ["Cuestionar, observar, investigar, experimentar, valorar resultados y concluir","Memorizar sin preguntar y repetir lo que dice el libro","Aceptar lo que dicen los demás sin revisar si es cierto","Adivinar el resultado y no comprobarlo con experimentos"], "Cada vez que te cuestionas, observas, investigas y concluyes, desarrollas tus habilidades científicas.", "Ficha 1, p. 9"),
-    O("f1-02", "t1", "¿Qué es el conocimiento empírico?", ["La información que se obtiene al observar y que depende de la experiencia personal","Un conocimiento comprobado con experimentos controlados y mediciones","Una ley de la física que se aplica en todo el universo","Un conocimiento que solo tienen los científicos en los laboratorios"], "Se basa en la experiencia y en los sentidos. No se procesa ni se comprueba de forma metódica.", "Ficha 1, p. 10"),
-    VF("f1-03", "t1", "El conocimiento empírico es verificable.", false, "Falso. No se puede comprobar de manera sistemática: depende de lo que cada quien vive, por eso es subjetivo.", "Ficha 1, p. 10"),
-    VF("f1-04", "t1", "El conocimiento empírico se basa en los sentidos.", true, "Verdadero. Los sentidos son su fuente, y la información no se procesa para explicarla.", "Ficha 1, p. 10"),
-    VF("f1-05", "t1", "El conocimiento empírico es intuitivo y no metódico.", true, "Verdadero. Se basa en la percepción personal y en creencias, sin análisis ni pruebas.", "Ficha 1, p. 10"),
-    O("f1-06", "t1", "¿Cuál es un ejemplo de conocimiento empírico?", ["Saber qué sabor tiene un alimento o cómo se siente el frío", "Calcular el volumen de un contenedor con una fórmula", "Comprobar una hipótesis con un experimento", "Predecir el clima con un modelo matemático"], "El sabor, el dolor, el frío o las texturas se aprenden con la experiencia.", "Ficha 1, p. 10"),
-    CM("f1-07", "t1", "El conocimiento científico es la única forma válida de conocer la realidad", ["Es una forma de conocer la realidad, pero no la única; el conocimiento empírico también es valioso","Es la única, porque el conocimiento empírico es siempre falso y poco confiable","Es la mejor, porque el conocimiento empírico no sirve para nada en la vida","Solo vale si lo dice un científico famoso o de una universidad reconocida"], "El libro aclara que el conocimiento científico no es el único modo de conocer ni el mejor. El empírico no debe menospreciarse.", "Ficha 1, p. 10"),
-    VF("f1-08", "t1", "El conocimiento científico es relativamente nuevo si se compara con la historia de la humanidad.", true, "Verdadero. Antes de que existiera la ciencia, las personas decidían con su experiencia y sus creencias.", "Ficha 1, p. 10"),
-    VF("f1-09", "t1", "Los campesinos que saben cuándo sembrar y qué plantas son comestibles usan conocimiento empírico.", true, "Verdadero. Gracias a este tipo de conocimiento la humanidad aprendió qué alimentos y qué animales convenían o hacían daño.", "Ficha 1, p. 10"),
+    /* t1 · Sistema nervioso central y periférico */
+    O("b1-01", "t1", "¿Qué órganos forman el sistema nervioso central?", ["El encéfalo y la médula espinal", "El cerebro y los nervios", "Los nervios y los ganglios", "El cerebelo y los ganglios"], "El sistema nervioso central (SNC) está formado por el encéfalo y la médula espinal. Los nervios y los ganglios son del sistema periférico.", "Ficha 1, p. 11"),
+    VF("b1-02", "t1", "Los nervios forman parte del sistema nervioso periférico.", true, "Verdadero. Los nervios salen del cerebro y de la médula espinal y se reparten por todo el cuerpo.", "Ficha 1, p. 11"),
+    VF("b1-03", "t1", "Los ganglios son grupos de cuerpos de neuronas que están fuera del sistema nervioso central.", true, "Verdadero. Los ganglios pertenecen al sistema nervioso periférico.", "Ficha 1, p. 10"),
+    O("b1-04", "t1", "¿Qué estructuras óseas protegen al sistema nervioso central?", ["El cráneo y la columna vertebral", "Las costillas y el esternón", "Solo el cráneo", "La pelvis y el fémur"], "El encéfalo está dentro del cráneo y la médula espinal va por dentro de la columna vertebral.", "Ficha 1, p. 11"),
+    CM("b1-05", "t1", "Los nervios forman parte del sistema nervioso central", ["Los nervios son parte del sistema nervioso periférico", "Los nervios son parte del encéfalo", "Los nervios son parte de la médula espinal", "Los nervios no son parte del sistema nervioso"], "El sistema nervioso central es el encéfalo y la médula espinal. Los nervios llevan información entre ese centro y el resto del cuerpo, y son periféricos.", "Ficha 1, p. 11"),
+    VF("b1-06", "t1", "La función del sistema nervioso periférico es llevar información entre el sistema nervioso central y el resto del cuerpo.", true, "Verdadero. Los nervios llevan sensaciones hacia el cerebro y llevan órdenes desde el cerebro hacia músculos y órganos.", "Ficha 1, p. 11"),
+    O("b1-07", "t1", "¿Qué parte del sistema nervioso autónomo prepara al cuerpo para reaccionar ante un peligro (luchar o huir)?", ["El simpático", "El parasimpático", "El cerebelo", "La médula espinal"], "El simpático acelera el corazón y prepara al cuerpo para actuar. El parasimpático favorece el reposo y la digestión.", "Ficha 1, p. 10"),
 
-    /* t2 · Características (Bunge) */
-    O("f1-10", "t2", "Un conocimiento que parte de los hechos de la realidad y vuelve a ellos para confirmar sus afirmaciones es...", ["Fáctico", "Simbólico", "Predictivo", "Abierto"], "Fáctico viene de \"hecho\". La ciencia parte de hechos reales y regresa a ellos.", "Ficha 1, p. 11"),
-    O("f1-11", "t2", "Si el pensamiento científico no se queda con las apariencias y va más allá de los hechos, es...", ["Trascendente", "Fáctico", "Útil", "Comunicable"], "Parte de los hechos, pero no se queda en ellos.", "Ficha 1, p. 11"),
-    O("f1-12", "t2", "Si la ciencia descompone sus objetos de estudio para conocerlos a fondo, es...", ["Analítica", "Abierta", "Útil", "Simbólica"], "Analizar es descomponer algo en partes para entenderlo mejor.", "Ficha 1, p. 11"),
-    O("f1-13", "t2", "El lenguaje científico usa símbolos con significado fijo (como m, kg o s). ¿Qué característica es?", ["Simbólico", "Verificable", "Metódico", "Predictivo"], "Crea su propio lenguaje, con símbolos y reglas.", "Ficha 1, p. 11"),
-    O("f1-14", "t2", "Todo lo que produce el pensamiento científico debe someterse a prueba. ¿Qué característica es?", ["Verificable", "Empírico", "Intuitivo", "Subjetivo"], "No debe aceptarse nada que no se adecue a la realidad.", "Ficha 1, p. 12"),
-    O("f1-15", "t2", "La ciencia no procede desorganizadamente: planea lo que persigue y cómo obtenerlo. ¿Qué característica es?", ["Metódica", "Abierta", "Útil", "Fáctica"], "Dispone de procedimientos ordenados.", "Ficha 1, p. 12"),
-    O("f1-16", "t2", "La ciencia busca las causas de los hechos y los explica con leyes y principios. ¿Qué característica es?", ["Explicativa", "Simbólica", "Comunicable", "Útil"], "No acepta los hechos tal como se dan: investiga por qué son así.", "Ficha 1, p. 12"),
-    O("f1-17", "t2", "El conocimiento científico explica los hechos del presente y también anticipa lo que ocurrirá. ¿Qué característica es?", ["Predictiva", "Fáctica", "Analítica", "Simbólica"], "Por ejemplo, el pronóstico del clima.", "Ficha 1, p. 12"),
-    CM("f1-18", "t2", "Los conceptos y métodos de la ciencia son definitivos y nunca cambian", ["La ciencia es abierta: sus conceptos, métodos y técnicas cambian constantemente","Son definitivos desde la Antigüedad y ya no necesitan revisarse","Solo cambian si un maestro o una autoridad lo ordena","Nunca se corrigen los errores, porque la ciencia siempre acierta"], "Una característica del pensamiento científico es ser abierto: se corrige y se actualiza.", "Ficha 1, p. 12"),
-    VF("f1-19", "t2", "La ciencia comunica sus datos y reflexiones a quien tenga la cultura para entenderlos.", true, "Verdadero. Es comunicable: no está destinada a un número reducido de personas.", "Ficha 1, p. 12"),
-    VF("f1-20", "t2", "Según Mario Bunge, la técnica es ciencia aplicada.", true, "Verdadero. Así lo plantea en el texto citado en la ficha.", "Ficha 1, p. 12"),
+    /* t2 · Encéfalo y médula espinal */
+    O("b1-08", "t2", "¿Qué parte del sistema nervioso regula la respiración, los latidos del corazón y la presión arterial?", ["El bulbo raquídeo", "El cerebelo", "El cuerpo calloso", "La corteza cerebral"], "El bulbo raquídeo, junto con la médula espinal, forma un centro vital que regula respiración, latidos y presión arterial.", "Ficha 1, p. 9"),
+    O("b1-09", "t2", "¿Qué estructura comunica los dos hemisferios del cerebro?", ["El cuerpo calloso", "El bulbo raquídeo", "El cerebelo", "La médula espinal"], "El cerebro tiene un hemisferio derecho y uno izquierdo que se comunican mediante el cuerpo calloso.", "Ficha 1, p. 9"),
+    O("b1-10", "t2", "¿Qué parte del encéfalo ayuda a coordinar los movimientos y el equilibrio?", ["El cerebelo", "El cuerpo calloso", "Los ganglios", "La vaina de mielina"], "El cerebelo está en la parte inferior y posterior del cráneo y coordina el movimiento y el equilibrio.", "Ficha 1, p. 9"),
+    VF("b1-11", "t2", "La médula espinal está dentro del cráneo, junto al cerebro.", false, "Falso. La médula espinal recorre el interior de la columna vertebral; el cráneo protege al encéfalo.", "Ficha 1, p. 10"),
+    VF("b1-12", "t2", "En la médula espinal la sustancia gris está en el exterior y la blanca en el interior.", false, "Falso. Es al revés: en la médula, la sustancia gris está en el interior y la blanca en el exterior. (En el cerebro la sustancia gris forma la corteza, por fuera.)", "Ficha 1, p. 10"),
+    ORD("b1-13", "t2", "Ordena estas estructuras de arriba hacia abajo.", ["Cerebro", "Tallo cerebral", "Médula espinal"], "El cerebro está arriba, el tallo cerebral lo une con la médula y la médula espinal baja por la columna vertebral.", "Ficha 1, p. 9"),
+    CM("b1-14", "t2", "La corteza cerebral está formada por sustancia blanca", ["La corteza cerebral está formada por sustancia gris", "La corteza cerebral está formada por hueso", "La corteza cerebral está formada por nervios del cuerpo", "La corteza cerebral no tiene neuronas"], "La superficie del cerebro, la corteza, tiene pliegues formados por sustancia gris, donde están los cuerpos de las neuronas.", "Ficha 1, p. 9"),
+    VF("b1-15", "t2", "El encéfalo incluye el cerebro, el cerebelo y el tallo cerebral.", true, "Verdadero. El encéfalo es la parte del sistema nervioso central protegida por el cráneo.", "Ficha 1, p. 9"),
 
-    /* t3 · Situaciones */
-    VF("f1-21", "t3", "Clasificar diferentes hojas de árboles por su forma es una actividad que promueve el pensamiento científico.", true, "Verdadero. Observar, comparar y clasificar son acciones científicas.", "Ficha 1, p. 9"),
-    VF("f1-22", "t3", "Presionar un botón para cambiar de estación en la radio promueve el pensamiento científico.", false, "Falso. Es una acción cotidiana que no implica observar, analizar ni comprobar.", "Ficha 1, p. 9"),
-    VF("f1-23", "t3", "Decidir cómo vestirse después de consultar el pronóstico del clima es una decisión con pensamiento científico.", true, "Verdadero. Se basa en un hecho verificable y predictivo.", "Ficha 1, p. 13"),
-    VF("f1-24", "t3", "Leer el horóscopo para saber cómo será el día es pensamiento científico.", false, "Falso. La astrología no es una ciencia: sus afirmaciones no se pueden verificar.", "Ficha 1, p. 13"),
-    VF("f1-25", "t3", "No pisar las rayas de la banqueta para evitar problemas es una conducta basada en pensamiento científico.", false, "Falso. Es una creencia no verificable: una superstición.", "Ficha 1, p. 13"),
-    VF("f1-26", "t3", "Un análisis de sangre y la interpretación de sus resultados requieren pensamiento científico.", true, "Verdadero. Tanto el proceso como la valoración de resultados son científicos.", "Ficha 1, p. 13"),
-    VF("f1-27", "t3", "Invertir en un negocio después de analizar a los compradores y hacer pruebas de mercado es un procedimiento metódico.", true, "Verdadero. Se analizó la información y se hicieron pruebas antes de decidir.", "Ficha 1, p. 13"),
-    VF("f1-28", "t3", "Jugar \"piedra, papel o tijeras\" para decidir quién paga es un ejemplo de pensamiento científico.", false, "Falso. Los juegos de azar no lo son.", "Ficha 1, p. 13"),
-    VF("f1-29", "t3", "Pagar un billete y guardar el cambio sin verificar que sea correcto promueve el pensamiento científico.", false, "Falso. Aquí no se verifica nada. Revisar el cambio sí sería verificable.", "Ficha 1, p. 9"),
+    /* t3 · La neurona y sus partes */
+    O("b1-16", "t3", "¿Qué parte de la neurona recibe las señales de otras neuronas?", ["Las dendritas", "El axón", "La vaina de mielina", "El terminal axónico"], "Las dendritas son prolongaciones cortas y ramificadas que reciben señales.", "Ficha 1, p. 12"),
+    O("b1-17", "t3", "¿Qué parte de la neurona conduce el impulso alejándolo del cuerpo celular?", ["El axón", "Las dendritas", "El núcleo", "El soma"], "El axón es la prolongación larga por donde viaja el impulso nervioso.", "Ficha 1, p. 12"),
+    VF("b1-18", "t3", "La vaina de mielina hace que el impulso nervioso viaje más lento por el axón.", false, "Falso. La mielina envuelve el axón y acelera la conducción del impulso.", "Ficha 1, p. 12"),
+    VF("b1-19", "t3", "Los nodos de Ranvier son los espacios sin mielina entre un segmento de la vaina y el siguiente.", true, "Verdadero. El impulso va saltando de nodo en nodo, y por eso viaja rápido.", "Ficha 1, p. 12"),
+    O("b1-20", "t3", "¿Dónde está el núcleo de la neurona?", ["En el cuerpo celular (soma)", "En el axón", "En las dendritas", "En la vaina de mielina"], "El soma, o cuerpo celular, contiene el núcleo.", "Ficha 1, p. 12"),
+    CM("b1-21", "t3", "El sistema nervioso está formado solamente por neuronas", ["Además de neuronas tiene células gliales, que las apoyan", "Está formado por neuronas y glóbulos rojos", "Está formado por neuronas y músculos", "Está formado por neuronas y huesos"], "Las células que forman el sistema nervioso son las neuronas y las células gliales. Algunas gliales, como las de Schwann, forman la mielina.", "Ficha 1, p. 9"),
+    ORD("b1-22", "t3", "Ordena el camino del impulso nervioso dentro de una neurona.", ["Dendritas", "Cuerpo celular (soma)", "Axón", "Terminal axónico"], "El impulso entra por las dendritas, pasa por el cuerpo celular, viaja por el axón y sale por el terminal axónico.", "Ficha 1, p. 12"),
+    CMOK("b1-23", "t3", "La neurona es una célula especializada en recibir y transmitir señales", "Es correcto: las neuronas son las células del sistema nervioso que reciben, procesan y transmiten información.", "Ficha 1, p. 12"),
 
-    /* t4 · Personajes y origen */
-    O("f1-30", "t4", "¿Quién situó al Sol en el centro del Sistema Solar y cambió la idea de que la Tierra era el centro del universo?", ["Nicolás Copérnico", "Galileo Galilei", "René Descartes", "Mario Bunge"], "Copérnico propuso el modelo con el Sol al centro.", "Ficha 1, p. 11"),
-    O("f1-31", "t4", "¿Qué método empleó Francis Bacon para conocer la realidad?", ["El inductivo", "El deductivo", "El de la superstición", "Ninguno"], "El método inductivo va de casos particulares a conclusiones generales.", "Ficha 1, p. 11"),
-    O("f1-32", "t4", "¿Qué método empleó René Descartes?", ["El deductivo", "El inductivo", "El empírico", "El de azar"], "El método deductivo parte de principios generales para llegar a conclusiones particulares.", "Ficha 1, p. 11"),
-    O("f1-33", "t4", "¿A quién se le atribuye haber instituido el método científico moderno, basado en la razón y en la lógica?", ["A Galileo Galilei", "A Demócrito", "A Marie Curie", "A Alfred Nobel"], "Galileo es considerado uno de los fundadores del método científico moderno.", "Ficha 1, p. 11"),
-    VF("f1-34", "t4", "Mario Bunge fue un científico y filósofo mexicano que escribió más de 40 libros.", false, "Falso. Bunge fue argentino: vivió de 1919 a 2020 y escribió más de 40 libros y cerca de 500 artículos.", "Ficha 1, p. 11"),
-    VF("f1-35", "t4", "El pensamiento científico surgió cuando se empezó a buscar explicaciones de la naturaleza basadas en la razón.", true, "Verdadero. Con el tiempo se desarrollaron métodos para comprobar esas explicaciones.", "Ficha 1, p. 11")
+    /* t4 · La sinapsis */
+    O("b1-24", "t4", "¿Cómo se llama el punto de comunicación entre dos neuronas?", ["Sinapsis", "Mielina", "Ganglio", "Axón"], "La sinapsis es el espacio de comunicación entre una neurona y la siguiente célula.", "Ficha 1, p. 13"),
+    O("b1-25", "t4", "¿Qué son los neurotransmisores?", ["Sustancias químicas que una neurona libera en la sinapsis","Células de apoyo que protegen y alimentan a las neuronas","Prolongaciones largas que conducen el impulso hacia otras células","Fibras musculares que mueven los órganos del cerebro"], "Los neurotransmisores son moléculas que una neurona libera y que se unen a receptores de la célula siguiente.", "Ficha 1, p. 13"),
+    ORD("b1-26", "t4", "Ordena los pasos de la comunicación en una sinapsis.", ["Llega el impulso al terminal axónico", "Se liberan neurotransmisores", "Los neurotransmisores cruzan la sinapsis", "Se unen a receptores de la otra célula", "La célula receptora responde"], "El impulso llega, se liberan los neurotransmisores, cruzan el espacio, se unen a los receptores y la célula receptora responde.", "Ficha 1, p. 13"),
+    CM("b1-27", "t4", "Los neurotransmisores son células que viajan por la sangre", ["Los neurotransmisores son sustancias químicas que cruzan la sinapsis", "Los neurotransmisores son músculos pequeños", "Los neurotransmisores son parte de la médula espinal", "Los neurotransmisores son hormonas de la tiroides"], "Los neurotransmisores no son células: son moléculas que pasan de una neurona a la siguiente célula por la sinapsis.", "Ficha 1, p. 13"),
+    VF("b1-28", "t4", "Luigi Galvani mostró que estimular con luz un nervio hacía contraer un músculo.", false, "Falso. Galvani (1737-1798) usó electricidad: al estimular un nervio con corriente, el músculo se contraía.", "Ficha 1, p. 9"),
+    O("b1-29", "t4", "¿Cuáles son los dos tipos de coordinación de las funciones del cuerpo?", ["Nerviosa y endocrina (hormonal)", "Digestiva y respiratoria", "Muscular y ósea", "Circulatoria y excretora"], "El cuerpo coordina sus funciones con el sistema nervioso y con el sistema endocrino, que usa hormonas.", "Ficha 1, p. 12"),
+    VF("b1-30", "t4", "La sinapsis solo ocurre entre dos neuronas.", false, "Falso. También hay sinapsis entre una neurona y una fibra muscular (unión neuromuscular) o una glándula.", "Ficha 2, p. 14")
   ]
 });

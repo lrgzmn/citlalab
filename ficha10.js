@@ -1,63 +1,57 @@
-/* FÍSICA · 2.º de secundaria
-   Ficha 10: Estados de la materia y cambios de estado (pp. 58 a 63)
-   Correcciones al libro: son seis cambios de estado (fusión, solidificación, vaporización, condensación, sublimación y deposición);
-   "cristalización" no es un cambio de estado (es separar un soluto de una disolución).
-   Omitidos por dudosos: el agua caliente lanzada al aire a menos de 0 °C (p. 63, ejercicio 3) y el hielo en los picos altos
-   (ejercicio 4, el texto confunde vapor con gotas de nubes), y la tabla de estado del agua a "0 °C" y "100 °C" exactos (ahí coexisten dos estados).
+/* BIOLOGÍA · 1.º de secundaria
+   Ficha 10: Los hábitos alimenticios saludables (pp. 57 a 62)
+   Correcciones al libro: el ejercicio de la p. 62 (7) corresponde a F, no a E; la tabla de calorías de la p. 59 es de adultos; la unidad de
+   la vitamina A es mcg y la de C es mg; el total de obesidad en 2018 (12 a 19 años) es 14.6 %, no 14.1 % (que es el de mujeres).
+   Dieta 1 = 2 631 kcal; dieta 2 = 598 kcal (sumas verificadas).
 */
 REPASO.agregar({
-  materia: 'fisica',
-  ficha: { id: 'f10', titulo: 'Ficha 10 · Estados de la materia y cambios de estado', jefe: 'El Hielo Tramposo' },
+  materia: 'biologia',
+  ficha: { id: 'b10', titulo: 'Ficha 10 · Los hábitos alimenticios saludables', jefe: 'El Antojo Gigante' },
   temas: [
-    { id: "t1", nombre: "Los seis cambios de estado", icono: "gota" },
-    { id: "t2", nombre: "Temperatura y movimiento de las partículas" },
-    { id: "t3", nombre: "Experimentos: el globo y la jeringa" },
-    { id: "t4", nombre: "Estados a temperatura ambiente" }
+    { id: "t1", nombre: "Dieta equilibrada y Plato del Bien Comer" },
+    { id: "t2", nombre: "Calorías y balance de energía" },
+    { id: "t3", nombre: "Obesidad y diabetes" },
+    { id: "t4", nombre: "Vitaminas" }
   ],
   preguntas: [
 
-    /* t1 · Cambios de estado */
-    O("f10-01", "t1", "¿Cómo se llama el paso de sólido a líquido?", ["Fusión", "Solidificación", "Vaporización", "Sublimación"], "En la fusión se agrega calor y sube la temperatura.", "Ficha 10, p. 59"),
-    O("f10-02", "t1", "¿Cómo se llama el paso de líquido a gas?", ["Vaporización", "Fusión", "Condensación", "Deposición"], "Se necesita aumentar la temperatura agregando calor.", "Ficha 10, p. 59"),
-    O("f10-03", "t1", "¿Cómo se llama el paso de gas a líquido?", ["Condensación", "Vaporización", "Fusión", "Sublimación"], "Hay que disminuir la temperatura quitando calor.", "Ficha 10, p. 59"),
-    O("f10-04", "t1", "¿Cómo se llama el paso de líquido a sólido?", ["Solidificación", "Fusión", "Deposición", "Condensación"], "Se quita calor, por ejemplo al meter agua al congelador.", "Ficha 10, p. 59"),
-    O("f10-05", "t1", "¿Cómo se llama el paso directo de sólido a gas, sin pasar por líquido?", ["Sublimación", "Deposición", "Fusión", "Condensación"], "Un ejemplo es el hielo seco (CO₂ sólido).", "Ficha 10, p. 59"),
-    O("f10-06", "t1", "¿Cómo se llama el paso directo de gas a sólido?", ["Deposición", "Sublimación", "Condensación", "Solidificación"], "Un ejemplo es la escarcha que se forma sobre una superficie muy fría.", "Ficha 10, p. 59"),
-    ORD("f10-07", "t1", "Ordena el camino que sigue el agua al calentarse desde hielo hasta vapor:", ["Hielo (sólido)", "Fusión", "Agua (líquido)", "Vaporización", "Vapor (gas)"], "El hielo se funde, y luego el agua líquida se vaporiza.", "Ficha 10, p. 59"),
-    VF("f10-08", "t1", "En la fusión, la vaporización y la sublimación se agrega calor.", true, "Verdadero. En la condensación, la solidificación y la deposición se quita calor.", "Ficha 10, p. 59"),
-    VF("f10-09", "t1", "En la condensación, la solidificación y la deposición se quita calor.", true, "Verdadero. La temperatura disminuye.", "Ficha 10, p. 59"),
-    CM("f10-10", "t1", "La cristalización es uno de los seis cambios de estado de la materia", ["No: los seis cambios de estado son otros; cristalizar es separar un soluto de una disolución","Sí, es el séptimo cambio de estado y se agrega a la lista de los demás","Sí, sustituye a la deposición dentro de la lista de los seis cambios","Sí, es el cambio de gas a líquido que ocurre al enfriar un vapor"], "El libro la incluye en un diagrama, pero no es un cambio de estado: se estudió como método de separación de mezclas.", "Ficha 10, p. 59"),
-    O("f10-11", "t1", "El rocío que aparece en las plantas por la mañana se forma por...", ["Condensación del vapor de agua", "Fusión del hielo", "Sublimación", "Solidificación"], "El vapor del aire pasa a gotas de agua líquida.", "Ficha 10, p. 59"),
-    O("f10-12", "t1", "Las bolitas de naftalina se hacen más pequeñas con el tiempo sin dejar líquido. ¿Qué cambio ocurre?", ["Sublimación", "Fusión", "Condensación", "Solidificación"], "Pasan directo de sólido a gas.", "Ficha 10, p. 59"),
+    /* t1 · Dieta equilibrada */
+    O("b10-01", "t1", "¿Cuáles son los cinco componentes nutrimentales que menciona la ficha?", ["Carbohidratos, grasas (lípidos), proteínas, vitaminas y minerales","Azúcar, sal, aceite, agua, pan y otros alimentos de la cocina","Calorías, frío, calor, sed y hambre, entre otras sensaciones","Fibras, hojas, raíces, tallos y flores de las plantas comestibles"], "Una dieta equilibrada necesita los cinco.", "Ficha 10, p. 57"),
+    O("b10-02", "t1", "¿Cuáles son los tres grupos del Plato del Bien Comer?", ["Verduras y frutas; cereales; leguminosas y alimentos de origen animal","Dulces, refrescos y frituras que se venden en la tienda escolar","Carnes, lácteos y grasas de origen animal y vegetal","Pan, tortillas, papas y otros alimentos de harina refinada"], "El Plato del Bien Comer es una guía que muestra los grupos de alimentos y su proporción.", "Ficha 10, p. 58"),
+    O("b10-03", "t1", "En la dieta 1 (refresco, hamburguesa doble, papas fritas, helado, pan dulce...), ¿qué predomina?", ["Alimentos altos en grasas, azúcares y harinas refinadas","Verduras y frutas frescas, con muy pocas grasas y azúcares","Agua natural y alimentos ricos en fibra y en vitaminas","Solo proteínas, como carne, huevo y leguminosas"], "Esa dieta tiene pocas verduras y frutas. Es alta en grasas, azúcares y harinas refinadas.", "Ficha 10, p. 59"),
+    O("b10-04", "t1", "La dieta 2 tiene jugo, papaya, pollo asado, ensalada, manzana, agua, leche y yogur. ¿Por qué se considera más balanceada que la dieta 1?", ["Incluye más variedad y más frutas y verduras", "Porque tiene más azúcar", "Porque no tiene proteínas", "Porque solo tiene líquidos"], "La variedad y las frutas y verduras la hacen más equilibrada. Es solo una lista de ejemplo.", "Ficha 10, p. 59"),
+    VF("b10-05", "t1", "Una dieta equilibrada incluye alimentos variados de todos los grupos.", true, "Verdadero. Ningún alimento tiene todos los nutrimentos que necesitas.", "Ficha 10, p. 59"),
+    O("b10-06", "t1", "¿Quién puede orientarte sobre tus necesidades de alimentación y calorías?", ["Un médico o un nutriólogo", "Cualquier anuncio", "Un compañero que lo vio en redes", "Nadie"], "Un especialista conoce tu edad, actividad y salud.", "Ficha 10, p. 60"),
 
-    /* t2 · Temperatura */
-    O("f10-13", "t2", "¿Qué mide la temperatura?", ["El promedio de la energía que tienen las partículas de un cuerpo","El calor total de un cuerpo, sin importar su tamaño","El peso de las partículas que forman el cuerpo","El volumen que ocupa el cuerpo en el espacio"], "Se mide en grados Celsius con un termómetro.", "Ficha 10, p. 59"),
-    O("f10-14", "t2", "¿Qué es el calor?", ["Energía en tránsito", "La temperatura de un cuerpo", "Una sustancia", "Una partícula"], "Para que la temperatura aumente hay que proporcionar calor, y para que baje hay que quitarlo.", "Ficha 10, p. 59"),
-    VF("f10-15", "t2", "Si la temperatura aumenta, las partículas se mueven más rápido y chocan más.", true, "Verdadero. Con más temperatura las partículas tienen más energía: se mueven más rápido y chocan más veces.", "Ficha 10, p. 60"),
-    VF("f10-16", "t2", "Si aumenta la temperatura, las partículas se mueven más lento.", false, "Falso. Al aumentar la temperatura las partículas se mueven más rápido, no más lento.", "Ficha 10, p. 60"),
-    VF("f10-17", "t2", "Si baja la temperatura, las partículas se mueven más lento y chocan menos.", true, "Verdadero. Al bajar la temperatura las partículas pierden energía: se mueven más lento y chocan menos.", "Ficha 10, p. 60"),
-    VF("f10-18", "t2", "Si baja la temperatura, las partículas se mueven más rápido.", false, "Falso. Al bajar la temperatura las partículas se mueven más lento, no más rápido.", "Ficha 10, p. 60"),
-    VF("f10-19", "t2", "Mientras el agua hierve a nivel del mar, el termómetro se mantiene en 100 °C aunque se siga calentando.", true, "Verdadero. La energía se usa para cambiar de líquido a gas, no para subir la temperatura.", "Ficha 10, p. 62"),
-    O("f10-20", "t2", "Un trozo de hielo se calienta y su temperatura sube. ¿Qué pasa con sus partículas?", ["Se mueven cada vez más rápido y el arreglo ordenado se destruye","Se detienen porque el hielo absorbe toda la energía","Se hacen más grandes conforme el hielo absorbe energía","Desaparecen y su masa se convierte en vapor de agua"], "Por eso el hielo pasa de sólido a líquido.", "Ficha 10, p. 62"),
+    /* t2 · Calorías */
+    O("b10-07", "t2", "¿Cuántas kilocalorías suma la dieta 1?", ["2 631", "598", "1 500", "3 200"], "352 + 234 + 220 + 700 + 240 + 300 + 524 + 61 = 2 631 kcal.", "Ficha 10, p. 57"),
+    O("b10-08", "t2", "¿Cuántas kilocalorías suma la dieta 2?", ["598", "2 631", "1 200", "340"], "54 + 54 + 285 + 11 + 62 + 0 + 61 + 71 = 598 kcal.", "Ficha 10, p. 57"),
+    O("b10-09", "t2", "La obesidad se produce cuando...", ["Se consume más energía de la que se quema", "Se consume menos energía de la que se quema", "Se toma mucha agua", "Se duerme bien"], "El exceso de energía se almacena como grasa.", "Ficha 10, p. 57"),
+    VF("b10-10", "t2", "Si consumes más calorías de las que gastas, el cuerpo almacena el exceso como grasa.", true, "Verdadero. Para compensar, se necesita más actividad física o menos ingesta.", "Ficha 10, p. 60"),
+    O("b10-11", "t2", "Si una persona necesita 2 200 kcal al día pero consume 3 200, ¿cuántas calorías de más ingiere?", ["1 000", "200", "2 000", "5 400"], "3 200 - 2 200 = 1 000 kcal. Si no las gasta, subirá de peso.", "Ficha 10, p. 60"),
+    VF("b10-12", "t2", "Las necesidades de energía dependen de la edad, el sexo y el nivel de actividad física.", true, "Verdadero. Por eso no todas las personas necesitan lo mismo.", "Ficha 10, p. 59"),
+    CM("b10-13", "t2", "Todos los adolescentes deben comer las calorías de la tabla de adultos (2 000 a 4 500)", ["Esa tabla es de adultos; las necesidades de un adolescente se calculan según su edad y actividad","Esa tabla aplica a cualquier edad, así que todos deben comer lo mismo","Hay que comer siempre 4 500 calorías para estar sano y fuerte","No importan las calorías que se consumen mientras se coma sano"], "La tabla del libro es de adultos y no es una meta. Un especialista puede calcular lo que necesita cada persona.", "Ficha 10, p. 59"),
+    O("b10-14", "t2", "¿Por qué los hombres suelen necesitar más calorías que las mujeres, en promedio?", ["Suelen tener más masa muscular y un gasto de energía mayor","Porque comen más rápido y por eso necesitan más energía","Porque son más altos siempre, sin importar su edad ni su actividad","Porque duermen menos horas y gastan más energía en la noche"], "El músculo gasta más energía. Es una diferencia de promedios, no de cada persona.", "Ficha 10, p. 59"),
 
-    /* t3 · Experimentos */
-    O("f10-21", "t3", "Se coloca una botella con un globo desinflado en la boca dentro de agua caliente y el globo se infla. ¿Por qué?", ["Las partículas del aire se mueven más rápido y ocupan más espacio","Aparece más aire dentro de la botella, que entra desde afuera","El globo se derrite con el calor y se hincha","El agua caliente entra a la botella y empuja el globo"], "Al calentar el aire, sus partículas se agitan y empujan el globo.", "Ficha 10, p. 60"),
-    O("f10-22", "t3", "Después, la misma botella pasa a agua con hielo y el globo se desinfla. ¿Por qué?", ["Las partículas se mueven más despacio y ocupan menos espacio","El aire se escapa por el globo hacia el agua fría","El globo se encoge solo, porque el hule se contrae","Las partículas desaparecen al enfriarse y ocupan menos lugar"], "Al enfriarse, el aire se contrae.", "Ficha 10, p. 60"),
-    VF("f10-23", "t3", "Al calentar el aire de una botella, aumenta el número de partículas dentro.", false, "Falso. El número de partículas es el mismo: se mueven más rápido y ocupan más espacio.", "Ficha 10, p. 60"),
-    O("f10-24", "t3", "Una botella tiene una jeringa con agua. Al acercar las manos, sale un poco de agua de la jeringa. ¿Por qué?", ["El aire de la botella se calienta, sus partículas se mueven más rápido y empujan al agua","El agua de la jeringa se evapora toda y sale en forma de vapor","La botella se encoge con el calor de las manos y empuja el agua","El agua se congela dentro de la jeringa y se expande hacia afuera"], "El aire (gas) se expande y desplaza al líquido.", "Ficha 10, p. 61"),
-    O("f10-25", "t3", "En ese experimento, al retirar las manos, ¿qué sucede con el agua?", ["Parte regresa hacia la botella porque el aire se enfría y ocupa menos espacio","Todo el aire de la botella se pierde y ya no queda nada","El agua se congela porque las manos dejan de calentar","No pasa nada, el agua se queda donde se quedó"], "Al enfriarse, el aire se contrae.", "Ficha 10, p. 61"),
+    /* t3 · Obesidad y diabetes */
+    O("b10-15", "t3", "¿Qué factores influyen más en la obesidad?", ["Una dieta inadecuada y el sedentarismo", "El color del cabello", "El tamaño de los zapatos", "El idioma"], "También influyen la genética, el estrés, la falta de sueño y ciertos medicamentos, pero la dieta y el sedentarismo pesan más.", "Ficha 10, p. 59"),
+    VF("b10-16", "t3", "La genética, el estrés y la falta de sueño pueden contribuir a la obesidad.", true, "Verdadero. No son la causa principal, pero influyen.", "Ficha 10, p. 59"),
+    O("b10-17", "t3", "La diabetes ocurre cuando el cuerpo...", ["No produce insulina o no puede usarla adecuadamente","No produce sangre suficiente para llevar el oxígeno al cuerpo","Digiere los alimentos demasiado rápido y no absorbe nada","Produce demasiada saliva y la mezcla con los alimentos"], "La insulina es una hormona que regula el nivel de azúcar en la sangre.", "Ficha 10, p. 62"),
+    VF("b10-18", "t3", "La obesidad aumenta el riesgo de desarrollar diabetes tipo 2.", true, "Verdadero. El exceso de grasa puede disminuir la sensibilidad a la insulina.", "Ficha 10, p. 57"),
+    O("b10-19", "t3", "¿Qué es el sedentarismo?", ["La ausencia o falta de actividad física regular","Hacer ejercicio todos los días durante al menos una hora","Comer solo frutas y verduras en todas las comidas del día","Dormir bien y descansar las horas que el cuerpo necesita"], "Pasar mucho tiempo sentado y sin ejercicio reduce el gasto de energía.", "Ficha 10, p. 62"),
+    O("b10-20", "t3", "¿Qué es la resistencia a la insulina?", ["Una disminución de la capacidad de la insulina para regular el azúcar en la sangre","Un exceso de insulina que aparece en la saliva después de comer","Una vitamina que ayuda a que la glucosa llegue a los músculos","Un ejercicio que se hace para bajar de peso de forma rápida"], "Con resistencia a la insulina, el azúcar se mantiene alta en la sangre.", "Ficha 10, p. 62"),
+    O("b10-21", "t3", "¿Cómo influye la edad en la diabetes?", ["El envejecimiento puede disminuir la capacidad del cuerpo para regular el azúcar","La edad no influye en nada, solo importa la alimentación","Solo afecta a los bebés, porque todavía no regulan el azúcar","La diabetes desaparece sola con los años, al envejecer el cuerpo"], "Es el factor de la edad: la relación correcta en el ejercicio de la p. 62 es 7F, no 7E.", "Ficha 10, p. 62"),
+    CM("b10-22", "t3", "La diabetes solo les da a las personas mayores", ["Puede aparecer a cualquier edad; los hábitos influyen", "Solo aparece en la infancia", "Solo aparece en quienes comen verduras", "No tiene relación con la alimentación"], "La edad es un factor, pero también influyen la dieta, el sedentarismo y la genética.", "Ficha 10, p. 62"),
 
-    /* t4 · Estados a temperatura ambiente */
-    O("f10-26", "t4", "A temperatura ambiente (20 °C), ¿cuál de estas sustancias es líquida?", ["El mercurio", "El acero", "El oxígeno", "La madera"], "El mercurio es el único metal líquido a temperatura ambiente.", "Ficha 10, p. 60"),
-    O("f10-27", "t4", "A temperatura ambiente, ¿cuál de estas sustancias es un gas?", ["El dióxido de carbono", "La cerámica", "El pegamento blanco", "El acero"], "El oxígeno, el aire y el dióxido de carbono son gases.", "Ficha 10, p. 60"),
-    O("f10-28", "t4", "A temperatura ambiente, ¿cuál de estas sustancias es sólida?", ["El acero", "El mercurio", "El oxígeno", "La pintura en su envase"], "El acero, la madera y la cerámica son sólidos.", "Ficha 10, p. 60"),
-    O("f10-29", "t4", "El agua a 20 °C y presión normal está en estado...", ["Líquido", "Sólido", "Gaseoso", "Plasma"], "Entre 0 °C y 100 °C, a nivel del mar, el agua es líquida.", "Ficha 10, p. 61"),
-    O("f10-30", "t4", "El agua a -10 °C y presión normal está en estado...", ["Sólido", "Líquido", "Gaseoso", "Mixto"], "Por debajo de 0 °C el agua es hielo.", "Ficha 10, p. 61"),
-    O("f10-31", "t4", "El agua a 120 °C y presión normal está en estado...", ["Gaseoso (vapor)", "Líquido", "Sólido", "Mixto"], "Por encima de 100 °C el agua líquida se convierte en vapor.", "Ficha 10, p. 61"),
-
-    /* refuerzo · verdadero o falso */
-    VF("f10-32", "t1", "La fusión es el paso de líquido a sólido.", false, "Falso. Es el paso de sólido a líquido. De líquido a sólido es la solidificación.", "Ficha 10, p. 59"),
-    VF("f10-33", "t1", "La deposición es el paso directo de sólido a gas.", false, "Falso. La deposición es el paso directo de gas a sólido, como la escarcha; de sólido a gas es la sublimación.", "Ficha 10, p. 59"),
-    VF("f10-34", "t1", "La condensación es el paso de gas a líquido.", true, "Verdadero. En la condensación las partículas del gas se juntan y forman un líquido; para ello se quita calor.", "Ficha 10, p. 59")
+    /* t4 · Vitaminas */
+    O("b10-24", "t4", "¿En qué unidades se mide la cantidad diaria de vitamina C?", ["Miligramos (mg)", "Microgramos (mcg)", "Kilogramos (kg)", "Litros (L)"], "La vitamina C se mide en miligramos; la vitamina A, en microgramos. El libro las pone al revés.", "Ficha 10, p. 61"),
+    O("b10-25", "t4", "¿En qué unidades se mide la cantidad diaria de vitamina A?", ["Microgramos (mcg)", "Miligramos (mg)", "Kilogramos (kg)", "Gramos (g)"], "Un microgramo es mil veces menor que un miligramo.", "Ficha 10, p. 61"),
+    O("b10-26", "t4", "¿Cuál es una buena fuente de vitamina C?", ["Guayaba", "Aceite", "Sal", "Tortilla"], "Kiwi, guayaba, pimiento rojo, limón, fresa y naranja tienen vitamina C (ácido ascórbico).", "Ficha 10, p. 61"),
+    O("b10-27", "t4", "La vitamina B12 (cobalamina) se encuentra sobre todo en...", ["Alimentos de origen animal", "Frutas", "Cereales", "Aceites"], "Huevo y lácteos son fuentes de B12.", "Ficha 10, p. 61"),
+    O("b10-28", "t4", "¿Qué alimentos aportan vitamina A (retinol)?", ["Zanahoria y espinaca", "Sal y azúcar", "Refresco", "Pan blanco"], "Verduras de colores intensos y de hoja verde son fuentes de vitamina A.", "Ficha 10, p. 61"),
+    O("b10-29", "t4", "¿Qué alimentos son buena fuente de vitamina K?", ["Hojas de verduras verdes", "Refrescos", "Aceites refinados", "Pan dulce"], "La vitamina K abunda en verduras de hoja verde.", "Ficha 10, p. 61"),
+    VF("b10-30", "t4", "La mayoría de las vitaminas se encuentran en verduras y frutas, pero también se necesitan alimentos de origen animal.", true, "Verdadero. Por eso conviene una dieta variada.", "Ficha 10, p. 62"),
+    O("b10-31", "t4", "¿Qué vitamina es el colecalciferol?", ["La D", "La C", "La K", "La B12"], "La vitamina D se encuentra en pescados, huevo y lácteos.", "Ficha 10, p. 61"),
+    CM("b10-32", "t4", "Las vitaminas me dan energía directamente, como los carbohidratos", ["Las vitaminas no aportan calorías: ayudan al cuerpo a funcionar", "Las vitaminas aportan más calorías que el azúcar", "Las vitaminas sustituyen al agua", "Las vitaminas solo sirven en adultos"], "Las vitaminas son necesarias en pequeñas cantidades; la energía viene de carbohidratos, grasas y proteínas.", "Ficha 10, p. 61")
   ]
 });

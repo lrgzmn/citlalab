@@ -109,13 +109,13 @@ REPASO.porque({
     "El rover Curiosity que explora la superficie de Marte": "Curiosity es otro proyecto; Carmen Félix trabajó en PhoneSat."
   },
   "f2-05": {
-    "Es ingeniera geofísica": "La ingeniera geofísica de la ficha es Xioly Pérez Campos.",
+    "Es ingeniera geofísica": "La ingeniera geofísica de la ficha es Xyoli Pérez Campos.",
     "Es neuroquímica": "La neuroquímica es otro campo; Yilen Gómez Maqueo Chew es astrónoma.",
     "Es ingeniera aeroespacial": "La ingeniería aeroespacial es el campo de otra científica de la ficha, no de Yilen."
   },
   "f2-06": {
     "Es astrónoma y se dedica a divulgar la ciencia del universo": "Astrónoma y divulgadora describe a Julieta Fierro.",
-    "Es neuroquímica y estudia cómo se forman las neuronas nuevas": "La neuroquímica es otro campo; Xioly Pérez Campos estudia la estructura de la Tierra.",
+    "Es neuroquímica y estudia cómo se forman las neuronas nuevas": "La neuroquímica es otro campo; Xyoli Pérez Campos estudia la estructura de la Tierra.",
     "Estudia los plásticos y cómo sustituirlos por materiales ecológicos": "Los plásticos y sus sustitutos son tema de Sandra Pascoe Ortiz."
   },
   "f2-07": {

@@ -52,7 +52,7 @@ REPASO.porque({
     "Depende del átomo": "La carga del electrón es siempre negativa, en cualquier átomo."
   },
   "f7-25": {
-    "Los protones": "En el modelo de Thomson los protones forman la masa positiva, el \"panqué\".",
+    "Los protones": "Las pasas son los electrones. La carga positiva es la esfera (el \"panqué\"); los protones se identificaron después.",
     "Los neutrones": "Los neutrones aún no se conocían en el modelo de Thomson.",
     "Los átomos": "Los átomos completos son el panqué con las pasas, no las pasas."
   },

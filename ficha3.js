@@ -1,59 +1,50 @@
-/* FÍSICA · 2.º de secundaria
-   Ficha 3: Unidades de medición en la historia y la vida cotidiana (pp. 19 a 23)
-   Correcciones al libro: el mapa de México está a escala 1:26 000 000 (1 cm = 260 km), no 375 km por cm.
-   El predial se calcula con el valor catastral del inmueble (que depende de su superficie y ubicación).
+/* BIOLOGÍA · 1.º de secundaria
+   Ficha 3: Las adicciones y sus implicaciones (pp. 19 a 23)
+   Corrección al libro: el libro dice que el cerebro "termina de formarse a los 20 años"; las fuentes (NIDA) dicen que
+   el juicio y la toma de decisiones siguen madurando hasta mediados de los 20. Se omiten las actividades personales.
 */
 REPASO.agregar({
-  materia: 'fisica',
-  ficha: { id: 'f3', titulo: 'Ficha 3 · Unidades de medición en la historia y la vida cotidiana', jefe: 'El Codo Cambiante' },
+  materia: 'biologia',
+  ficha: { id: 'b3', titulo: 'Ficha 3 · Las adicciones y sus implicaciones', jefe: 'El Humo Tramposo' },
   temas: [
-    { id: "t1", nombre: "Medir antes del sistema internacional" },
-    { id: "t2", nombre: "Escalas y mapas" },
-    { id: "t3", nombre: "Unidades de uso común", icono: "matraz" },
-    { id: "t4", nombre: "Medir el tiempo y los pagos por servicios" }
+    { id: "t1", nombre: "Hábito, dependencia y adicción" },
+    { id: "t2", nombre: "Por qué se llega a una adicción" },
+    { id: "t3", nombre: "Consecuencias de las adicciones" },
+    { id: "t4", nombre: "El cerebro adolescente y las drogas", icono: "celula" }
   ],
   preguntas: [
 
-    /* t1 · Medir antes del SI */
-    O("f3-01", "t1", "¿Qué es medir o cuantificar?", ["Comparar algo con una unidad para asignarle un valor","Adivinar el tamaño de algo sin compararlo con nada","Contar cuántas personas hay dentro de un mismo lugar","Dibujar un objeto con todos sus detalles en el cuaderno"], "Medir es asignar un valor o una cualidad a lo que se desea medir, comparándolo con una unidad.", "Ficha 3, p. 19"),
-    O("f3-02", "t1", "¿Qué partes del cuerpo se usaron en el pasado como unidades de medida?", ["El pie, el codo y el paso", "El peso, el ojo y la lengua", "El cabello, la uña y el diente", "La nariz y la oreja"], "Eran las unidades más a la mano.", "Ficha 3, p. 19"),
-    VF("f3-03", "t1", "Las unidades basadas en partes del cuerpo eran aceptadas por todo el mundo sin problemas.", false, "Falso. Variaban de persona a persona, y podía haber diferencias en lo que se compraba o se vendía.", "Ficha 3, p. 19"),
-    O("f3-04", "t1", "¿Por qué es importante que todos usen la misma unidad al comprar o vender?", ["Para que el trato sea justo y nadie se sienta estafado","Para que los precios suban y los vendedores ganen más","Para que todo cueste exactamente lo mismo en todas partes","Porque lo manda el maestro y hay que obedecer la regla"], "Todos necesitan recibir la misma cantidad por el mismo precio.", "Ficha 3, p. 19"),
-    VF("f3-05", "t1", "El codo, la distancia del dedo medio al codo, era una unidad de longitud antigua.", true, "Verdadero. El pie y el paso también lo eran.", "Ficha 3, p. 19"),
-    CM("f3-06", "t1", "Usar el codo de cada comprador o vendedor como unidad es justo, porque todos miden lo mismo", ["No es justo: cada persona tiene un codo de distinto tamaño","Es justo porque con el codo se mide siempre exactamente igual","Es mejor que el metro porque todos lo llevan consigo","Todos los codos son iguales, sin importar la persona"], "Por eso se necesitaron unidades universales.", "Ficha 3, p. 19"),
+    /* t1 · Hábito, dependencia y adicción */
+    O("b3-01", "t1", "¿Cómo se llama el modo de proceder que se adquiere por repetición de actos?", ["Hábito", "Placer", "Tolerancia", "Cirrosis"], "Un hábito se adquiere repitiendo una conducta. No todos los hábitos son dañinos.", "Ficha 3, p. 19"),
+    O("b3-02", "t1", "¿Qué es la dependencia?", ["La necesidad compulsiva de una sustancia para sentir sus efectos o calmar el malestar de no tenerla","Dejar de consumir una sustancia por decisión propia y sin ningún malestar","Un hábito saludable que se repite todos los días, como lavarse las manos","La capacidad de cuidar de otra persona y sentirse responsable de ella"], "La dependencia es la necesidad compulsiva de una sustancia, como alcohol, tabaco u otras drogas.", "Ficha 3, p. 19"),
+    VF("b3-03", "t1", "Todos los hábitos son adicciones.", false, "Falso. Lavarse los dientes o hacer ejercicio son hábitos. Una conducta se vuelve problema cuando se pierde el control.", "Ficha 3, p. 20"),
+    VF("b3-04", "t1", "Una conducta se vuelve problemática cuando interfiere con las actividades diarias o con las relaciones con la familia y los amigos.", true, "Verdadero. Esa es una señal clave: se descuidan otras cosas importantes y cuesta trabajo dejarla.", "Ficha 3, p. 20"),
+    CM("b3-05", "t1", "Una adicción es probar algo una sola vez", ["Una adicción es una dependencia de sustancias o actividades nocivas para la salud o el equilibrio psíquico","Una adicción es un hábito que ayuda a la salud y al equilibrio emocional","Una adicción es el placer pasajero que se siente al comer algo rico","Una adicción solo existe con las drogas ilegales, nunca con otras actividades"], "Probar algo una vez no es adicción, aunque sí puede ser un riesgo. La adicción implica dependencia.", "Ficha 3, p. 20"),
+    VF("b3-06", "t1", "Apostar dinero en juegos también puede convertirse en una adicción.", true, "Verdadero. Las adicciones no son solo de sustancias: también pueden ser conductas, como las apuestas.", "Ficha 3, p. 20"),
 
-    /* t2 · Escalas y mapas */
-    O("f3-07", "t2", "En un mapa con escala 1:26 000 000, 1 cm del mapa representa...", ["26 000 000 cm reales, es decir, 260 km", "26 km reales", "2.6 km reales", "26 000 km reales"], "26 000 000 cm ÷ 100 000 = 260 km. La escala dice cuántas veces es mayor la realidad que el mapa.", "Ficha 3, p. 20"),
-    O("f3-08", "t2", "En ese mismo mapa (1 cm = 260 km), dos ciudades están a 4 cm. ¿Qué distancia real hay entre ellas?", ["1 040 km","104 km","650 km","260 km"], "Cada centímetro del mapa equivale a 260 km, así que se multiplica: 4 × 260 = 1 040 km.", "Ficha 3, p. 20"),
-    O("f3-09", "t2", "Para calcular la distancia real entre dos ciudades en un mapa, ¿qué haces primero?", ["Mides con una regla la distancia en el mapa y la conviertes con la escala","Cuentas las ciudades que hay entre ellas en el camino","Adivinas la distancia según lo que tardarías en llegar","Sumas las latitudes de las dos ciudades y divides entre dos"], "Mides en centímetros y multiplicas por lo que representa 1 cm.", "Ficha 3, p. 20"),
-    VF("f3-10", "t2", "Entre más grande es el segundo número de una escala (por ejemplo, 1:26 000 000), más lejos de la realidad se ve el mapa, pero abarca más territorio.", true, "Verdadero. Con escalas muy grandes se muestran países enteros, con poco detalle.", "Ficha 3, p. 20"),
-    O("f3-11", "t2", "Un mapa tiene una barra de 0 a 260 km que mide 2 cm en el papel. ¿A cuántos km equivale 1 cm?", ["130 km", "260 km", "520 km", "65 km"], "260 km ÷ 2 cm = 130 km por cada cm.", "Ficha 3, p. 20"),
+    /* t2 · Causas */
+    O("b3-07", "t2", "Una persona copia lo que hace otra y adopta sus gustos sin saber las consecuencias. ¿Qué causa de adicción es?", ["Imitación social", "Presión social", "Manipulación", "Aceptación"], "En la imitación social se copia lo que hacen otras personas sin conocer las consecuencias.", "Ficha 3, p. 23"),
+    O("b3-08", "t2", "Un grupo insiste en que hagas algo dañino para ser parte de él. ¿Qué causa de adicción es?", ["Presión social", "Imitación social", "Manipulación", "Aceptación"], "En la presión social otras personas insisten con el pretexto de pertenecer a un grupo.", "Ficha 3, p. 23"),
+    O("b3-09", "t2", "Un anuncio presenta una sustancia dañina como símbolo de éxito y diversión. ¿Qué causa de adicción es?", ["Manipulación de los medios y la publicidad", "Presión social", "Imitación social", "Un hábito saludable"], "Los medios y la publicidad pueden presentar ideas falsas sobre productos que en realidad dañan la salud.", "Ficha 3, p. 23"),
+    O("b3-10", "t2", "Alguien cree que consumir algo lo hará más atractivo y lo hará encajar en un grupo, aunque nadie lo presione. ¿Qué causa es?", ["Aceptación", "Presión social", "Manipulación", "Tolerancia"], "Aquí nadie lo obliga: la persona cree que así será aceptada por el grupo.", "Ficha 3, p. 23"),
+    VF("b3-11", "t2", "La publicidad de productos adictivos legales suele asociarlos con éxito, diversión y placer.", true, "Verdadero. Por eso conviene pensar de manera informada los efectos reales de esos productos.", "Ficha 3, p. 21"),
+    CM("b3-12", "t2", "Si todos mis amigos lo hacen, no me puede hacer daño", ["Que muchas personas lo hagan no cambia el daño que causa la sustancia","Si lo hacen mis amigos, el cuerpo se protege solo del daño","El daño depende solo de la edad que tengan mis amigos","Si es popular entre los jóvenes, entonces es una sustancia segura"], "El efecto de una sustancia en el cuerpo no depende de cuántas personas la usen.", "Ficha 3, p. 23"),
+    CMOK("b3-13", "t2", "Decir que no ante una presión negativa es una decisión que cuida mi salud", "Es correcto: decir no a presiones que ponen en riesgo tu salud es una decisión valiente.", "Ficha 4, p. 28"),
 
-    /* t3 · Unidades de uso común */
-    O("f3-12", "t3", "¿Cuál de estas es una unidad de longitud?", ["La pulgada", "El gramo", "El litro", "La docena"], "La pulgada, el kilómetro y el palmo miden longitud.", "Ficha 3, p. 22"),
-    O("f3-13", "t3", "¿Cuál de estas es una unidad de masa?", ["La libra", "El palmo", "El galón", "El acre"], "El gramo, la libra y la arroba miden masa.", "Ficha 3, p. 22"),
-    O("f3-14", "t3", "¿Cuál de estas es una unidad de capacidad?", ["El galón", "La arroba", "La pulgada", "La gruesa"], "El litro, la cántara y el galón miden capacidad (volumen de líquidos).", "Ficha 3, p. 22"),
-    O("f3-15", "t3", "¿Cuál de estas es una unidad de superficie?", ["El acre", "El kilómetro", "La libra", "La docena"], "El área, el acre y la yugada miden superficie.", "Ficha 3, p. 22"),
-    O("f3-16", "t3", "¿Qué tipo de unidades son la docena, la gruesa y el par?", ["De conteo", "De masa", "De longitud", "De superficie"], "Sirven para contar objetos: 12, 144 y 2.", "Ficha 3, p. 22"),
-    VF("f3-17", "t3", "Una gruesa equivale a 100 piezas, es decir, 10 docenas.", false, "Falso. Una gruesa son 144 piezas, es decir, 12 docenas (12 × 12 = 144).", "Ficha 3, p. 22"),
-    CM("f3-18", "t3", "\"Echa un chorrito de aceite\" es una medida precisa y universal", ["Es una medida aproximada: cada persona echa una cantidad distinta","Es exacta porque siempre se echa exactamente la misma cantidad","Equivale a un litro de aceite en cualquier cocina","Es mejor que usar una probeta o una jeringa graduada"], "Las medidas caseras como chorrito, pizca o tantito no son precisas ni universales.", "Ficha 3, p. 21"),
-    O("f3-19", "t3", "Si no tienes utensilios de cocina para medir, ¿qué puedes hacer?", ["Usar equivalencias aproximadas con otros utensilios, como jeringas para líquidos","Adivinar la cantidad sin fijarte en el utensilio que usas para ello","Dejar de cocinar hasta tener todos los utensilios de medición","Usar siempre la misma cantidad sin importar lo que pida la receta"], "Las equivalencias ayudan a acercarse a la medida correcta.", "Ficha 3, p. 21"),
-    VF("f3-20", "t3", "Una balanza de dos platillos compara la masa de un objeto con la de masas conocidas, como balines o pesas.", true, "Verdadero. Cuando se equilibra, las masas son iguales.", "Ficha 3, p. 21"),
+    /* t3 · Consecuencias */
+    O("b3-14", "t3", "¿Qué enfermedad es la inflamación de los bronquios, con tos constante y exceso de moco?", ["Bronquitis", "Enfisema", "Cirrosis", "Diabetes"], "La bronquitis es la inflamación de los bronquios. Es una consecuencia frecuente del tabaco.", "Ficha 3, p. 23"),
+    O("b3-15", "t3", "¿Qué consecuencia del tabaco daña las paredes de los alvéolos y quita elasticidad a los pulmones?", ["Enfisema", "Cirrosis", "Bronquitis aguda", "Tolerancia"], "En el enfisema se dañan los alvéolos, por lo que cuesta más respirar.", "Ficha 3, p. 23"),
+    O("b3-16", "t3", "¿Qué órgano daña la cirrosis causada por el consumo excesivo de alcohol?", ["El hígado", "Los pulmones", "El corazón", "El estómago"], "La cirrosis es un daño grave del hígado, que deja de funcionar bien.", "Ficha 3, p. 23"),
+    O("b3-17", "t3", "¿Qué es la tolerancia a una sustancia?", ["Necesitar una dosis mayor para sentir el mismo efecto", "Poder dejar la sustancia sin molestias", "Que el cuerpo se vuelve inmune al daño", "Que la sustancia deja de afectar al hígado"], "Con la tolerancia se requiere más cantidad para el mismo efecto, y eso aumenta el riesgo de sobredosis.", "Ficha 3, p. 23"),
+    VF("b3-18", "t3", "Con la tolerancia, cada vez se necesita una dosis menor para sentir el mismo efecto.", false, "Falso. Es al revés: cada vez se necesita una dosis mayor.", "Ficha 3, p. 23"),
+    VF("b3-19", "t3", "El tabaco solo daña los pulmones y no tiene ningún efecto en el corazón.", false, "Falso. El tabaco daña pulmones y vías respiratorias y también el corazón y los vasos sanguíneos; aumenta el riesgo de cáncer y de enfermedades cardiovasculares.", "Ficha 3, p. 23"),
+    CM("b3-20", "t3", "La nicotina del tabaco no causa dependencia", ["La nicotina sí causa dependencia", "La nicotina solo causa dependencia en adultos mayores", "La nicotina es una vitamina", "La nicotina solo daña los huesos"], "La nicotina es adictiva: quien deja de consumirla puede sentir irritabilidad, ansiedad y problemas para dormir.", "Ficha 3, p. 23"),
 
-    /* t4 · Tiempo y pagos */
-    O("f3-21", "t4", "¿Por qué el día se divide en 24 horas?", ["Porque los egipcios lo dividieron así, y la Tierra gira sobre su eje en unas 24 horas","Porque el Sol sale 24 veces al día en distintos lugares del mundo","Porque Galileo lo decidió cuando inventó el primer reloj mecánico","Porque la Luna da 24 vueltas alrededor de la Tierra cada día"], "Se pudo haber dividido de otro modo, pero la división de 24 partes se quedó.", "Ficha 3, p. 20"),
-    O("f3-22", "t4", "¿Qué instrumento antiguo usa un indicador y la sombra del Sol para marcar las horas?", ["El reloj de sol", "El cronómetro digital", "El reloj de arena", "La clepsidra"], "La sombra del indicador se mueve conforme el Sol se desplaza.", "Ficha 3, p. 19"),
-    O("f3-23", "t4", "¿Qué es una clepsidra?", ["Un reloj de agua usado en la antigüedad", "Un reloj de sol", "Una balanza", "Un mapa"], "Mide el tiempo con el flujo del agua. A medida que se vacía, el flujo se ralentiza, y eso dificulta calibrarla.", "Ficha 3, p. 23"),
-    O("f3-24", "t4", "El recibo de luz se calcula con base en...", ["Los kilowatts-hora consumidos","Los metros cúbicos","Los litros","Las llamadas realizadas"], "Cada casa tiene un medidor que registra los kilowatts-hora (kWh) consumidos, y el recibo se calcula con esa cantidad.", "Ficha 3, p. 23"),
-    O("f3-25", "t4", "El recibo del agua se calcula con base en...", ["Los metros cúbicos consumidos", "Los kilowatts-hora", "El tamaño del techo", "Los pasos que se dan"], "Un medidor registra el consumo de cada casa.", "Ficha 3, p. 23"),
-    VF("f3-26", "t4", "El impuesto predial se calcula con el valor catastral de la propiedad, que depende de su superficie y su ubicación.", true, "Verdadero. Por eso se paga por vivienda.", "Ficha 3, p. 23"),
-
-    /* refuerzo · verdadero o falso */
-    VF("f3-27", "t1", "El pie y el paso fueron unidades de medida basadas en el cuerpo humano.", true, "Verdadero. Variaban de persona a persona.", "Ficha 3, p. 19"),
-    VF("f3-28", "t2", "En un mapa con escala 1:26 000 000, 1 cm equivale a 2.6 km.", false, "Falso. 26 000 000 cm = 260 km, así que 1 cm del mapa equivale a 260 km.", "Ficha 3, p. 20"),
-    VF("f3-29", "t2", "En un mapa con escala 1:26 000 000, 1 cm equivale a 26 km.", false, "Falso. 1 cm equivale a 26 000 000 cm, o sea 260 km.", "Ficha 3, p. 20"),
-    VF("f3-30", "t3", "La docena equivale a 12 unidades y la gruesa a 144.", true, "Verdadero. Son unidades de conteo.", "Ficha 3, p. 22"),
-    VF("f3-31", "t3", "La arroba es una unidad de longitud.", false, "Falso. La arroba es una unidad antigua de masa, no de longitud.", "Ficha 3, p. 22"),
-    VF("f3-32", "t4", "El recibo del agua se calcula con los kilowatts-hora consumidos.", false, "Falso. El agua se cobra por metros cúbicos; la luz, por kilowatts-hora.", "Ficha 3, p. 23")
+    /* t4 · Cerebro adolescente */
+    O("b3-21", "t4", "¿Hasta aproximadamente qué edad sigue madurando el cerebro, sobre todo las partes del juicio y la toma de decisiones?", ["Hasta mediados de los 20 años", "Hasta los 10 años", "Hasta los 15 años", "Ya está completo desde el nacimiento"], "Algunos libros dicen que el cerebro se termina de formar a los 20 años, pero las fuentes actuales (NIDA) indican que el juicio y la toma de decisiones maduran hasta mediados de los 20.", "Ficha 3, p. 21"),
+    VF("b3-22", "t4", "Consumir drogas en la adolescencia puede afectar el desarrollo del cerebro, porque todavía está madurando.", true, "Verdadero. Como el cerebro sigue en desarrollo, las drogas tienen más posibilidad de alterar su funcionamiento.", "Ficha 3, p. 21"),
+    CM("b3-23", "t4", "A mi edad el cerebro ya está completo, así que las drogas no lo afectan", ["El cerebro adolescente sigue en desarrollo y es más vulnerable a las drogas","A mi edad el cerebro es más fuerte que el de un adulto y resiste mejor","Solo afecta al cerebro de los niños pequeños, no al de los adolescentes","Las drogas no afectan al cerebro a ninguna edad si se usan poco"], "El cerebro sigue madurando durante la adolescencia, por eso el consumo temprano tiene más riesgo.", "Ficha 3, p. 21"),
+    O("b3-24", "t4", "¿Qué capacidades del cerebro son de las últimas en madurar?", ["El juicio y la toma de decisiones", "La capacidad de ver colores", "El latido del corazón", "El reflejo de succión"], "Las partes que controlan el juicio y las decisiones maduran hasta los 20 y tantos.", "Ficha 3, p. 21"),
+    VF("b3-25", "t4", "Las adicciones alteran el comportamiento y pueden afectar también a la familia de la persona.", true, "Verdadero. Los cambios de carácter y de conducta afectan la salud emocional de la persona y de quienes la rodean.", "Ficha 3, p. 22")
   ]
 });

@@ -1,1366 +1,1098 @@
-/* QUÍMICA · Fichas 1-10 · POR QUÉ NO: explicación de las opciones incorrectas
+/* BIOLOGÍA · Fichas 1-11 · POR QUÉ NO: explicación de las opciones incorrectas
    Cuando un estudiante elige una opción equivocada, la app le explica por qué esa opción no es.
    Formato: 'id de la pregunta': { 'texto exacto de la opción incorrecta': 'por qué no es' }
    Redacción mía (no copiada del libro): verifícala junto con las preguntas. */
 REPASO.porque({
-  "q1-01": {
-    "La molienda del maíz seco sin cocerlo ni remojarlo": "Moler el maíz seco sin cocerlo no es nixtamalizar: la nixtamalización incluye cocerlo con cal.",
-    "La fermentación del maíz con levadura y agua tibia": "La fermentación con levadura es otro proceso; el nixtamal se cuece con una disolución de cal.",
-    "El secado del maíz al sol hasta que quede duro": "Secar el maíz al sol no lo transforma como la cocción con cal."
-  },
-  "q1-02": {
-    "CaO (óxido de calcio)": "CaO es la cal viva; al hidratarla se obtiene la cal apagada, Ca(OH)₂.",
-    "CaCO₃ (carbonato de calcio)": "CaCO₃ es el carbonato de calcio, el de la piedra caliza.",
-    "NaOH (sosa)": "NaOH es la sosa, otro compuesto distinto."
-  },
-  "q1-03": {
-    "Al quemar maíz": "Quemar maíz no produce cal apagada.",
-    "Al evaporar agua de mar": "Evaporar agua de mar produce sal, no cal.",
-    "Al mezclar sal con azúcar": "Mezclar sal con azúcar no da cal."
-  },
-  "q1-04": {
-    "Vitamina C": "La cal no aporta vitamina C; aporta calcio.",
-    "Hierro": "La cal no aporta hierro; aporta calcio.",
-    "Azúcar": "La cal no aporta azúcar; aporta calcio, importante para los dientes."
-  },
-  "q1-06": {
-    "Un horno eléctrico moderno con resistencias de metal": "Los mayas no tenían hornos eléctricos: usaban hornos con capas alternas de piedra caliza y leña.",
-    "Una olla de barro con agua y ceniza de leña": "Una olla de barro con agua y ceniza no calienta la piedra caliza lo suficiente.",
-    "Un horno de gas con tubos de acero": "Un horno de gas con tubos de acero no es de la época de los mayas."
-  },
-  "q1-08": {
-    "De cemento puro, sin barro ni fibras, secado al horno": "El adobe se hace con barro y fibras vegetales, no con cemento puro.",
-    "De plástico fundido y moldeado en bloques": "El adobe es un material de tierra, no de plástico.",
-    "De vidrio triturado y mezclado con arena": "El adobe no se hace con vidrio triturado."
-  },
-  "q1-09": {
-    "Porque se disuelve por completo y desaparece de los muros": "La arcilla no se disuelve por completo: se hincha con el agua y resta estabilidad.",
-    "Porque se convierte en metal con la humedad": "La arcilla no se convierte en metal.",
-    "Porque se vuelve más dura y más resistente con el agua": "Con mucha humedad la arcilla no se vuelve más dura: se debilita."
-  },
-  "q1-10": {
-    "Azúcar": "El azúcar no protege al adobe de la humedad.",
-    "Sal": "La sal no protege al adobe de la humedad.",
-    "Aceite de cocina": "El aceite de cocina no se usa para estabilizar el adobe."
-  },
-  "q1-11": {
-    "Con el añil": "El añil da tonos azules y morados.",
-    "Con el cempasúchil": "El cempasúchil da tonos amarillos.",
-    "Con la nuez": "La nuez da tonos cafés."
-  },
-  "q1-12": {
-    "De un insecto": "La grana cochinilla es un insecto que da el rojo.",
-    "De la flor de cempasúchil": "El cempasúchil da amarillos y viene de una flor.",
-    "De la cáscara de nuez": "La cáscara de nuez da tonos cafés."
-  },
-  "q1-13": {
-    "La raíz, para rojos": "La parte usada del cempasúchil es la flor, no la raíz.",
-    "El tronco, para negros": "El tronco no se usa para teñir con cempasúchil.",
-    "La semilla, para azules": "La semilla no se usa para teñir con cempasúchil."
-  },
-  "q1-14": {
-    "Acortando el tiempo de remojo de la materia prima": "Acortar el remojo da tonos más claros, no más intensos.",
-    "Quitando el color de la materia prima antes de teñir": "Quitar el color antes de teñir no hace el tono más intenso.",
-    "Congelando la lana antes de meterla al colorante": "Congelar la lana no intensifica el tono."
-  },
-  "q1-16": {
-    "Penicilina": "La penicilina viene de un hongo, no de la corteza de sauce.",
-    "Morfina": "La morfina viene de la amapola.",
-    "Atropina": "La atropina viene de la belladona."
-  },
-  "q1-17": {
-    "Aspirina": "La aspirina viene de la corteza de sauce.",
-    "Morfina": "La morfina viene de la amapola.",
-    "Ergotamina": "La ergotamina se relaciona con el cornezuelo, no con la belladona."
-  },
-  "q1-18": {
-    "Penicilina": "La penicilina viene de un hongo.",
-    "Aspirina": "La aspirina viene de la corteza de sauce.",
-    "Atropina": "La atropina viene de la belladona."
-  },
-  "q1-19": {
-    "Aspirina": "La aspirina viene de la corteza de sauce.",
-    "Morfina": "La morfina viene de la amapola.",
-    "Atropina": "La atropina viene de la belladona."
-  },
-  "q1-20": {
-    "Infecciones por bacterias": "Las infecciones por bacterias se tratan con antibióticos, no con ergotamina.",
-    "La malaria": "La malaria se trataba con quinina.",
-    "La fiebre": "La ergotamina no es un antipirético común: se usa en ataques de migraña."
-  },
-  "q1-21": {
-    "Lo natural nunca daña, porque todo lo que viene de la naturaleza es sano": "Lo natural no es siempre inocuo.",
-    "Solo lo sintético es peligroso; lo natural siempre es seguro para todos": "Lo natural también puede ser peligroso, no solo lo sintético.",
-    "Todo lo natural cura cualquier enfermedad sin riesgo alguno para el cuerpo": "Lo natural no cura todo ni está libre de riesgos."
-  },
-  "q1-23": {
-    "Con aspirina": "La aspirina es un medicamento moderno; el Códice Florentino registra remedios de plantas.",
-    "Con cal": "La cal se usa para nixtamalizar, no para curar quebraduras según el códice.",
-    "Con azúcar": "El azúcar no es el remedio que menciona el códice."
-  },
-  "q1-25": {
-    "Dos partes de maíz por una de cal": "Es al revés: una parte de maíz por dos de disolución de cal.",
-    "Igual cantidad de cada una": "La disolución necesita más líquido que maíz, no igual cantidad.",
-    "Solo cal sin agua": "Sin agua no hay disolución: la cal se usa disuelta."
-  },
-  "q1-26": {
-    "Para que el nixtamal quede más blanco y más suave": "Retirar el germen y el pericarpio hace perder nutrimentos, no ganar blancura.",
-    "Para que el maíz no tenga sabor ni olor": "Conservar esas partes no quita sabor ni olor.",
-    "Para que la masa dure menos tiempo sin echarse a perder": "Conservar esas partes no acorta la vida de la masa: aprovecha mejor los nutrimentos."
-  },
-  "q1-27": {
-    "Hierven en agua": "Los totopos se fríen, no se hierven.",
-    "Congelan": "Los totopos no se congelan.",
-    "Cuecen en vapor": "Los totopos no se cuecen al vapor: se fríen."
-  },
-  "q1-29": {
-    "Porque sustituyen por completo a la ciencia y a la medicina modernas": "Los saberes tradicionales complementan a la ciencia, no la sustituyen.",
-    "Porque nunca cambian y siempre son mejores que los conocimientos actuales": "Los saberes pueden mejorar y cambiar; no siempre son mejores.",
-    "Porque son más caros y por eso valen más que los productos modernos": "Su valor es cultural y de conocimiento, no de precio."
-  },
-  "q1-30": {
-    "Preparar pinole con maíz tostado y molido": "El pinole es un saber local.",
-    "Usar infusiones de manzanilla para la diarrea": "Las infusiones de manzanilla son un remedio tradicional.",
-    "Cubrir muros con cal apagada": "Cubrir muros con cal apagada es una práctica tradicional."
-  },
-  "q1-31": {
-    "Trigo": "El pozol se hace con maíz, no con trigo.",
-    "Arroz": "El pozol no se hace con arroz.",
-    "Soya": "El pozol no se hace con soya."
-  },
-  "q1-32": {
-    "Café": "El tesgüino no se hace con café.",
-    "Cacao": "El tesgüino no se hace con cacao.",
-    "Uva": "El tesgüino no se hace con uva: se hace con maíz."
-  },
-  "q2-01": {
-    "Los periódicos y las revistas que se publican hoy": "Los periódicos actuales no sirven para conocer culturas de hace siglos.",
-    "Los libros de texto actuales de la escuela": "Los libros de texto actuales no son fuentes de esa época.",
-    "Las películas y los programas de televisión": "Las películas y programas de TV no son documentos de esas culturas."
-  },
-  "q2-02": {
-    "Los mixtecos (cobre) y los tarascos (oro)": "Está invertido: los tarascos fueron del cobre y los mixtecos del oro.",
-    "Los mexicas y los mayas": "Mexicas y mayas no son la pareja que menciona la ficha.",
-    "Los olmecas y los zapotecas": "Olmecas y zapotecas no son la pareja que menciona la ficha."
-  },
-  "q2-03": {
-    "La fundición de oro con carbón dentro de hornos de piedra": "Medina inventó la amalgamación con mercurio para recuperar plata, no la fundición de oro con carbón.",
-    "La extracción de sal marina en charcas con el calor del Sol": "La extracción de sal no dio origen a la industria minera de Pachuca.",
-    "La destilación de petróleo para obtener gasolina y queroseno": "La destilación de petróleo es de otro tiempo y otro tema."
-  },
-  "q2-04": {
-    "El oro": "Del Río no descubrió el oro: descubrió el vanadio.",
-    "El oxígeno": "El oxígeno lo descubrieron otros científicos del siglo XVIII.",
-    "El carbono": "El carbono se conoce desde la antigüedad."
-  },
-  "q2-06": {
-    "21": "El número 21 es del escandio.",
-    "25": "El número 25 es del manganeso.",
-    "50": "El número 50 es del estaño."
-  },
-  "q2-07": {
-    "El Premio Nobel de Química que se entrega en Estocolmo": "El Nobel de Química se entrega en Estocolmo y no lleva ese nombre.",
-    "El Premio Príncipe de Asturias de investigación científica": "El Príncipe de Asturias es un premio español.",
-    "El Premio Kalinga para la divulgación de la ciencia": "El Kalinga es un premio de divulgación científica."
-  },
-  "q2-08": {
-    "La píldora anticonceptiva, a partir de plantas mexicanas": "La píldora anticonceptiva se relaciona con Luis Miramontes.",
-    "El televisor a color y un adaptador para transmitirlo": "El televisor a color se relaciona con González Camarena.",
-    "Un aparato para medir los sismos y su intensidad": "Un aparato para medir sismos no es obra de Bolívar Zapata."
-  },
-  "q2-09": {
-    "La capa de ozono y los gases que la destruyen": "La capa de ozono es tema de Mario Molina.",
-    "El nopal y su uso para purificar agua contaminada": "El nopal y el agua los investiga Norma Alcantar.",
-    "Las proteínas de la leche y su efecto en la nutrición": "Las proteínas de la leche no son tema de Reyes-Valerio."
-  },
-  "q2-10": {
-    "La fabricación de plásticos biodegradables con almidón de maíz": "Con el nopal no fabrica plásticos: estudia su mucílago para purificar agua.",
-    "El tratamiento de la diabetes con insulina producida por bacterias": "El tratamiento de diabetes no es el tema de Alcantar.",
-    "La destilación del petróleo para obtener combustibles": "La destilación de petróleo no es su tema."
-  },
-  "q2-11": {
-    "En el desierto del Sahara, para obtener agua potable de los pozos secos": "En el Sahara no se ha documentado ese uso en la ficha.",
-    "En la Antártida, para limpiar el hielo derretido de las bases científicas": "No se usa en la Antártida según la ficha.",
-    "En el espacio, para purificar el agua dentro de las estaciones orbitales": "No se usa en el espacio según la ficha."
-  },
-  "q2-13": {
-    "El descubrimiento del vanadio": "El vanadio lo descubrió Andrés Manuel del Río en 1801.",
-    "La separación del cloro": "La separación del cloro no es su logro.",
-    "La invención del plástico": "No inventó el plástico: sintetizó la noretisterona."
-  },
-  "q2-14": {
-    "Medicina": "Miramontes no estudió Medicina: se formó en ingeniería química.",
-    "Física": "No se formó en Física.",
-    "Biología": "No se formó en Biología."
-  },
-  "q2-15": {
-    "Los plásticos biodegradables y sus aplicaciones": "No trabajó con plásticos biodegradables.",
-    "Los volcanes y los gases que emiten al hacer erupción": "No estudió volcanes.",
-    "La astronomía y el estudio de las estrellas lejanas": "No estudió astronomía."
-  },
-  "q2-17": {
-    "Eliminó por completo todas las enfermedades de la población": "La píldora no eliminó enfermedades.",
-    "Aumentó la contaminación del agua en las ciudades": "No aumentó la contaminación del agua.",
-    "Sustituyó a la escuela como fuente de educación": "No sustituyó a la escuela."
-  },
-  "q2-18": {
-    "Que el ozono aumenta cuando se liberan los CFC": "Descubrieron lo contrario: los CFC destruyen el ozono, no lo aumentan.",
-    "Que el oxígeno es tóxico para todos los seres vivos": "No descubrieron que el oxígeno sea tóxico para todos los seres vivos.",
-    "Que el cloro es un gas noble que no reacciona": "El cloro no es un gas noble y sí reacciona."
-  },
-  "q2-19": {
-    "Un tipo de plástico que se usa para fabricar botellas": "Los CFC no son un plástico de botellas.",
-    "Un gas natural del aire que respiramos": "Los CFC no son gases naturales del aire: son productos industriales.",
-    "Un medicamento que se usa para tratar infecciones": "Los CFC no son un medicamento."
-  },
-  "q2-20": {
-    "O₂": "O₂ es el oxígeno del aire que respiramos.",
-    "CO₂": "CO₂ es el dióxido de carbono.",
-    "H₂O": "H₂O es el agua."
-  },
-  "q2-21": {
-    "Calienta la Tierra": "La capa de ozono no calienta la Tierra: filtra radiación ultravioleta.",
-    "Produce lluvia": "La capa de ozono no produce lluvia.",
-    "Absorbe CO₂": "Quien absorbe CO₂ no es la capa de ozono."
-  },
-  "q2-22": {
-    "El Premio Nobel de la Paz": "El Nobel de la Paz lo ganó otro mexicano, García Robles.",
-    "El Premio Nobel de Física": "Molina ganó el Nobel de Química, no el de Física.",
-    "El Premio Kalinga": "El Kalinga es otro premio; Molina ganó el Nobel de Química."
-  },
-  "q2-24": {
-    "En la troposfera": "La mayor parte del ozono está en la estratosfera, no en la troposfera.",
-    "En la mesosfera": "La mesosfera está más arriba.",
-    "En la superficie del mar": "En la superficie del mar el ozono es escaso y contaminante."
-  },
-  "q2-25": {
-    "Átomos de oxígeno, que lo fabrican": "Los CFC liberan cloro, y el cloro destruye el ozono; el oxígeno no lo fabrica en ese proceso.",
-    "Átomos de carbono, que lo protegen": "El carbono no protege al ozono en esa reacción.",
-    "Átomos de hierro, que lo atrapan": "El hierro no atrapa ozono en esa reacción."
-  },
-  "q3-01": {
-    "Un metal muy duro formado por átomos de un solo elemento": "Un polímero no es un metal: es una molécula gigante de unidades repetidas.",
-    "Un gas del aire formado por moléculas pequeñas": "Un polímero no es un gas formado por moléculas pequeñas.",
-    "Una sal formada por la unión de un metal y un no metal": "Un polímero no es una sal."
-  },
-  "q3-02": {
-    "El propileno": "El propileno es el monómero del polipropileno.",
-    "El metano": "El metano no es el monómero del polietileno.",
-    "El agua": "El agua no es el monómero del polietileno."
-  },
-  "q3-03": {
-    "CH₂=CH₂": "CH₂=CH₂ es el etileno, monómero del polietileno.",
-    "CH₃–CH₂–CH₃": "CH₃–CH₂–CH₃ es el propano, sin doble enlace.",
-    "CH₂=CH–CH₂–CH₃": "CH₂=CH–CH₂–CH₃ es el buteno."
-  },
-  "q3-06": {
-    "Del agua": "El agua no es materia prima de la mayoría de los plásticos.",
-    "Del maíz siempre": "Del maíz solo se obtienen algunos bioplásticos, no gran parte de los plásticos.",
-    "Del aire": "El aire no es la materia prima principal."
-  },
-  "q3-07": {
-    "Que se disuelven en agua": "Los plásticos no se disuelven en agua; esa es parte del problema.",
-    "Que se queman solos": "Los plásticos no se queman solos.",
-    "Que son muy pesados": "Los plásticos son ligeros, no pesados."
-  },
-  "q3-08": {
-    "Son pesados y frágiles, por eso casi no se usan en los envases": "Los plásticos son ligeros y resistentes, no pesados y frágiles.",
-    "Se degradan en un solo día, por eso no generan residuos": "Los plásticos tardan mucho en degradarse, no un día.",
-    "Son siempre biodegradables y por eso no contaminan el ambiente": "No todos los plásticos son biodegradables."
-  },
-  "q3-09": {
-    "El nailon": "El nailon sustituyó a la seda.",
-    "El polipropileno": "El polipropileno es otro plástico y no es el de las bolas de billar.",
-    "El poliéster": "El poliéster sustituyó fibras naturales, no el marfil."
-  },
-  "q3-10": {
-    "El nailon": "El nailon sustituyó a la seda.",
-    "El PVC": "El PVC no sustituyó al carey.",
-    "La baquelita": "La baquelita sustituyó al marfil de las bolas de billar."
-  },
-  "q3-11": {
-    "El PVC": "El PVC no sustituyó a la seda.",
-    "La baquelita": "La baquelita sustituyó al marfil.",
-    "El unicel": "El unicel no sustituyó a la seda."
-  },
-  "q3-12": {
-    "Aumentó la extinción de especies, como elefantes y tortugas, por usar más recursos": "Al contrario: los plásticos ayudaron a proteger a especies que se cazaban por su marfil o carey.",
-    "Eliminó los residuos del mundo, porque los plásticos desaparecen solos": "Los plásticos no eliminaron los residuos: se acumulan.",
-    "Encareció los materiales y volvió más difícil conseguirlos para todos": "Los plásticos abarataron materiales, no los encarecieron."
-  },
-  "q3-15": {
-    "Para saber el precio y el lugar donde se compró": "El código no indica el precio ni dónde se compró.",
-    "Para indicar quién fabricó el producto y en qué año": "El código indica el tipo de plástico, no quién fabricó el producto.",
-    "Para decorar el envase y darle un mejor aspecto": "El código no es decoración: sirve para separar plásticos."
-  },
-  "q3-16": {
-    "Polipropileno, el de los contenedores y las tapas": "El polipropileno es el PP.",
-    "Poliestireno, el de los vasos y charolas de unicel": "El poliestireno es el PS.",
-    "Policloruro de vinilo, el de las tuberías": "El policloruro de vinilo es el PVC."
-  },
-  "q3-17": {
-    "Polietileno de baja densidad, de bolsas": "El de baja densidad es el PEBD, usado en bolsas.",
-    "Poliestireno": "El poliestireno es el PS.",
-    "Nailon": "El nailon es otro tipo de polímero."
-  },
-  "q3-18": {
-    "Polietilentereftalato, el de las botellas de agua": "El PET es el polietilentereftalato.",
-    "Polipropileno, el de los contenedores y las tapas": "El polipropileno es el PP.",
-    "Poliestireno, el de los vasos y charolas de unicel": "El poliestireno es el PS."
-  },
-  "q3-19": {
-    "PET": "El PET es el de las botellas de agua.",
-    "PEAD": "El PEAD es el de envases de limpieza.",
-    "Polipropileno": "El polipropileno es el PP, de contenedores y tapas."
-  },
-  "q3-20": {
-    "Poliestireno": "El poliestireno es el de los vasos de unicel.",
-    "PVC": "El PVC se usa en tuberías.",
-    "Nailon": "El nailon es una fibra textil."
-  },
-  "q3-21": {
-    "PVC, unicel y nailon": "El PVC, el unicel y el nailon son más difíciles de reciclar.",
-    "Solo el unicel": "No solo el unicel: PET, PEAD y polipropileno son los más fáciles.",
-    "Ninguno": "Sí existen plásticos fáciles de reciclar."
-  },
-  "q3-23": {
-    "Romper, rellenar, reparar y reír": "Romper, rellenar, reparar y reír no son las erres de la ficha.",
-    "Recoger, regalar, rehacer y relajar": "Recoger, regalar, rehacer y relajar no son las erres de la ficha.",
-    "Reducir, repetir, reservar y reponer": "Repetir, reservar y reponer no son las erres de la ficha."
-  },
-  "q3-24": {
-    "Tirar los plásticos en cualquier lugar para que se desechen": "Rechazar no es tirar plásticos: es sustituirlos por otros materiales.",
-    "Quemar los plásticos en casa para que ya no estorben": "Quemar plásticos no es rechazar y contamina el aire.",
-    "Comprar más plástico para tener siempre envases de repuesto": "Comprar más plástico es lo contrario de rechazar."
-  },
-  "q3-25": {
-    "Cortar los plásticos en trozos pequeños para tirarlos": "Reducir no es cortar plásticos: es usar menos.",
-    "Comprar más productos con envases pequeños de plástico": "Comprar más productos con envases pequeños aumenta los residuos.",
-    "Rellenar la basura con plásticos para que quepa más": "Rellenar la basura con plásticos no es reducir."
-  },
-  "q3-26": {
-    "Quemarlo para aprovechar el calor que produce": "Quemar un producto no es reutilizarlo.",
-    "Enterrarlo en el suelo para que no se vea": "Enterrar un producto no es reutilizarlo.",
-    "Fundirlo en una fábrica para fabricar otro producto": "Fundirlo para fabricar otro producto es reciclar, no reutilizar."
-  },
-  "q3-27": {
-    "Tirarlo a la basura común junto con los demás residuos": "Tirar a la basura común no es reciclar.",
-    "Dejarlo al sol para que se degrade con el tiempo": "Dejar al sol no recicla un material.",
-    "Regalarlo siempre a otra persona para que lo use": "Regalar un objeto es reutilizar, no reciclar."
-  },
-  "q3-28": {
-    "Reciclar": "Reciclar implica procesar el material, no solo volver a usar el envase.",
-    "Rechazar": "Rechazar es sustituir por otros materiales.",
-    "Quemar": "Quemar no es una de las cuatro erres."
-  },
-  "q3-29": {
-    "Reutilizar": "Reutilizar es usar de nuevo el mismo producto; aquí se procesan las botellas para hacer fibra.",
-    "Reducir": "Reducir es usar menos plástico.",
-    "Rechazar": "Rechazar es sustituir el plástico por otro material."
-  },
-  "q3-31": {
-    "Se evaporan con el calor del Sol y no dejan rastro": "Los plásticos no se evaporan con el calor del Sol.",
-    "Se convierten en tierra fértil con el paso de las semanas": "Los plásticos no se convierten en tierra fértil.",
-    "Se vuelven alimento para las plantas y los animales": "Los plásticos no son alimento: pueden dañar a los animales."
-  },
-  "q4-01": {
-    "Las que no cambian con la cantidad de materia que haya": "Las que no cambian con la cantidad son las intensivas.",
-    "Las que solo tienen los metales y las rocas": "Las propiedades extensivas no son exclusivas de metales y rocas.",
-    "Las que únicamente se ven al microscopio": "No se ven solo al microscopio: se miden, como la masa o el volumen."
-  },
-  "q4-02": {
-    "Las que dependen de la masa y del volumen de la muestra": "Las que dependen de la masa y el volumen son las extensivas.",
-    "Las que solo tienen los gases y los vapores": "Las propiedades intensivas las tienen todos los materiales, no solo los gases.",
-    "Las que se miden únicamente con una regla": "No se miden únicamente con regla."
-  },
-  "q4-07": {
-    "La densidad se duplica al duplicar la masa": "La densidad no se duplica: al duplicar la masa también se duplica el volumen.",
-    "La densidad disminuye al aumentar la masa": "La densidad no disminuye al aumentar la masa.",
-    "La densidad es igual a la masa": "La densidad es masa entre volumen, no solo la masa."
-  },
-  "q4-08": {
-    "Es extensiva porque depende del volumen": "La densidad no depende del volumen, así que no es extensiva.",
-    "Es extensiva porque depende de la masa": "La densidad no depende de la masa total, así que no es extensiva.",
-    "No es una propiedad": "La densidad sí es una propiedad del material."
-  },
-  "q4-09": {
-    "Volumen entre masa": "Volumen entre masa es lo inverso de la densidad.",
-    "Masa por volumen": "La densidad no se obtiene multiplicando masa por volumen.",
-    "Masa más volumen": "La densidad no se obtiene sumando masa y volumen."
-  },
-  "q4-10": {
-    "Aproximadamente 1.04 g/cm³": "1.04 g/cm³ sale de dividir entre 98 mL, el volumen final; el volumen del mármol es 98 − 60 = 38 mL.",
-    "Aproximadamente 1.7 g/cm³": "1.7 g/cm³ sale de dividir entre 60 mL, el volumen inicial del agua; el volumen del mármol es 38 mL.",
-    "Aproximadamente 0.37 g/cm³": "0.37 g/cm³ sale de dividir al revés: 38 ÷ 102."
-  },
-  "q4-11": {
-    "410 kg": "410 kg es mil veces menos; hay que multiplicar 400 m³ por 1 025 kg/m³.",
-    "4 100 kg": "4 100 kg es cien veces menos de lo correcto.",
-    "390 kg": "390 kg no sale de multiplicar 400 × 1 025."
-  },
-  "q4-12": {
-    "1.18 g/mL": "1.18 g/mL no sale de dividir 4 g entre 0.29529 mL.",
-    "0.07 g/mL": "0.07 g/mL sale de dividir al revés.",
-    "135.5 g/mL": "135.5 g/mL corre la coma: el mercurio tiene 13.55 g/mL."
-  },
-  "q4-13": {
-    "246.99 g": "246.99 g sale de dividir 225 entre 0.911; para obtener la masa se multiplica.",
-    "0.004 g": "0.004 g sale de dividir 0.911 entre 225.",
-    "225.911 g": "225.911 g sale de sumar; hay que multiplicar densidad por volumen."
-  },
-  "q4-14": {
-    "47 500 m³": "47 500 m³ sale de multiplicar 950 × 50; para el volumen se divide.",
-    "19 m³": "19 m³ sale de dividir 950 entre 50.",
-    "0.5 m³": "0.5 m³ no corresponde a 50 kg con esa densidad."
-  },
-  "q4-15": {
-    "27 g": "27 g corresponde a 10 cm³ (10 × 2.7); un cubo de 1 cm de arista tiene 1 cm³.",
-    "0.27 g": "0.27 g es diez veces menos de lo que corresponde a 2.7 g/cm³.",
-    "1 g": "1 g sería la masa del mismo volumen de agua, no de aluminio."
-  },
-  "q4-16": {
-    "Porque es un metal y todos los metales se hunden": "No todos los metales se hunden por ser metales: depende de su densidad.",
-    "Porque está más frío que el agua en que se coloca": "El que se hunda no depende de que esté más frío.",
-    "Porque su color gris es más oscuro que el del agua": "El color no determina si algo se hunde."
-  },
-  "q4-17": {
-    "Midiendo con una regla el largo, el ancho y la altura de la probeta": "Con una regla se mediría un sólido regular; con la probeta se usa el desplazamiento de agua.",
-    "Pesándolo en una balanza y anotando su masa en gramos": "La masa se mide en la balanza; el volumen se obtiene por el agua que desplaza.",
-    "Sumando el volumen inicial del agua y el volumen final con el objeto": "Se resta el volumen inicial al final; sumar daría un volumen que no corresponde."
-  },
-  "q4-18": {
-    "La mínima cantidad de soluto que se necesita para formar una mezcla": "La solubilidad es la cantidad máxima, no mínima, de soluto que se disuelve.",
-    "La velocidad con que hierve un líquido al calentarse": "La velocidad de ebullición no es solubilidad.",
-    "El color que toma la disolución cuando se prepara": "El color de la disolución no es solubilidad."
-  },
-  "q4-19": {
-    "Disminuye al subir la temperatura": "La solubilidad de la sacarosa aumenta, no disminuye, con la temperatura.",
-    "No cambia": "Sí cambia con la temperatura.",
-    "Solo cambia con la masa": "No depende solo de la masa."
-  },
-  "q4-20": {
-    "260 g": "260 g es lo que se disuelve a 50 °C; sobra lo demás: 300 − 260 = 40 g.",
-    "300 g": "300 g es todo el azúcar; solo se disuelven 260 g.",
-    "0 g": "Sí sobra azúcar sin disolver: 40 g."
-  },
-  "q4-21": {
-    "Porque el hielo se derrite más rápido en el agua con azúcar": "El motivo no es el derretimiento del hielo: es que al bajar la temperatura disminuye la solubilidad.",
-    "Porque el limón se endulza solo con el frío del hielo": "El limón no se endulza solo con el frío.",
-    "Porque el azúcar flota sobre el agua y no se mezcla": "El azúcar no flota sobre el agua."
-  },
-  "q4-22": {
-    "Aumenta": "La solubilidad de un gas disminuye con la temperatura.",
-    "No cambia": "Sí cambia con la temperatura.",
-    "Se hace cero siempre": "No se hace cero siempre: disminuye."
-  },
-  "q4-23": {
-    "Disminuye": "Al aumentar la presión, la solubilidad de un gas aumenta.",
-    "No cambia": "Sí cambia con la presión.",
-    "Se vuelve cero": "No se vuelve cero con la presión."
-  },
-  "q4-25": {
-    "La temperatura a la que un sólido se vuelve líquido al calentarse": "Esa es la temperatura de fusión.",
-    "La temperatura normal del cuerpo de una persona sana": "La temperatura corporal normal no es una ebullición.",
-    "La temperatura a la que el agua se congela en el congelador": "Eso es la congelación del agua."
-  },
-  "q4-26": {
-    "La temperatura a la que un líquido hierve y pasa a gas": "Esa es la temperatura de ebullición.",
-    "La temperatura de un gas dentro de un recipiente cerrado": "La temperatura de un gas en un recipiente no es la de fusión.",
-    "La temperatura a la que se sublima el hielo seco": "Eso describe la sublimación, no la fusión."
-  },
-  "q4-27": {
-    "A mayor presión, menor temperatura de ebullición": "Al contrario: a mayor presión, el agua hierve a mayor temperatura.",
-    "No hay relación": "Sí hay relación entre la presión externa y la ebullición.",
-    "Solo importa la masa": "La masa no es lo único que importa."
-  },
-  "q4-28": {
-    "Más de 100 °C, y la comida se cuece más rápido": "A gran altura hay menos presión y el agua hierve a menos de 100 °C.",
-    "100 °C exactos, sin cambios": "El agua no hierve a más de 100 °C en las alturas.",
-    "0 °C": "0 °C es la temperatura de congelación."
-  },
-  "q4-29": {
-    "0 °C": "0 °C es la congelación del agua.",
-    "50 °C": "50 °C no es la ebullición.",
-    "212 °C": "212 °F equivalen a 100 °C; 212 °C no es la ebullición del agua."
-  },
-  "q4-30": {
-    "Ninguna, porque todas tienen una temperatura de fusión menor que 20 °C": "Las tres son sólidas a 20 °C porque funden por encima de esa temperatura.",
-    "Solo el alcanfor, porque las otras dos son líquidas": "No solo el alcanfor: también el fenol y el naftaleno funden por encima de 20 °C.",
-    "Las tres son gases, porque hierven por debajo de 20 °C": "No son gases: hierven muy por encima de 20 °C."
-  },
-  "q4-31": {
-    "Las tres son sólidas, porque funden por encima de 20 °C": "Son líquidas porque funden por debajo de 20 °C y hierven por encima.",
-    "Las tres son gases, porque hierven por debajo de 20 °C": "No son gases: hierven por encima de 20 °C.",
-    "Solo el benceno, porque los otros dos son sólidos": "No solo el benceno: las tres son líquidas."
-  },
-  "q4-32": {
-    "Ninguna": "Sí hay gases: las cuatro hierven por debajo de 20 °C.",
-    "Solo el metano": "No solo el metano: las cuatro son gases.",
-    "Solo el butano": "No solo el butano: las cuatro son gases."
-  },
-  "q4-33": {
-    "CH₃–CH₃–CH₃": "CH₃–CH₃–CH₃ no es una fórmula posible: el carbono central no puede tener tantos enlaces.",
-    "CH₃–CH₃": "CH₃–CH₃ es el etano.",
-    "CH₄": "CH₄ es el metano."
-  },
-  "q4-34": {
-    "La temperatura de un líquido": "La temperatura de un líquido no es viscosidad.",
-    "El color": "El color no es viscosidad.",
-    "La cantidad de soluto": "La cantidad de soluto no es viscosidad."
-  },
-  "q4-35": {
-    "Que es el menos viscoso": "Tardó más, no menos: es el más viscoso.",
-    "Que es el más ligero": "Tardar más no indica que sea más ligero.",
-    "Que es el más caliente": "Tardar más no indica que esté más caliente."
-  },
-  "q4-36": {
-    "La glicerina": "La glicerina fue la que tardó más, 14.9 s.",
-    "El mercurio": "El mercurio no es el que menos tardó en ese experimento.",
-    "El vinagre": "El vinagre no es el que menos tardó en ese experimento."
-  },
-  "q4-37": {
-    "Tiene una densidad muy baja": "Lento no significa de baja densidad: significa alta viscosidad.",
-    "Es un gas": "La melaza no es un gas.",
-    "Tiene un punto de fusión alto": "Lento no tiene que ver con el punto de fusión."
-  },
-  "q4-38": {
-    "Sí, la sal siempre es segura y no hace daño a nadie": "Que la sal sea segura no significa que todo polvo blanco lo sea.",
-    "Sí, pero solo un poco para no enfermarse": "Ni un poco es seguro: algunas sustancias son tóxicas en cantidades pequeñas.",
-    "Sí, si huele bien y no tiene un color extraño": "El olor y el color no garantizan que una sustancia sea segura."
-  },
-  "q5-01": {
-    "Que las rectas cambian de tamaño según el lugar donde se ven": "Las rectas no cambian de tamaño: es el cerebro el que se confunde.",
-    "Que no se debe medir, porque los sentidos nunca fallan": "Sí se debe medir justamente porque los sentidos pueden engañarse.",
-    "Que la regla siempre se equivoca cuando hay figuras de por medio": "La regla no se equivoca por la figura."
-  },
-  "q5-02": {
-    "Agregar una pizca de sal a un guisado": "Una pizca de sal se agrega a ojo.",
-    "Elegir el color de una camisa": "Elegir un color no requiere medir.",
-    "Decidir qué canción escuchar": "Elegir una canción no requiere medir."
-  },
-  "q5-03": {
-    "Mirando su color, porque el oro es más brillante que la pirita": "El color puede engañar: la pirita también brilla.",
-    "Mordiéndola para saber si es blanda, sin usar instrumentos": "Morder una pepita no es seguro ni confiable.",
-    "Pesándola sin medir su volumen, porque el oro pesa más": "Para la densidad hace falta también el volumen."
-  },
-  "q5-05": {
-    "La analítica mide masas grandes y la granataria masas pequeñas": "La balanza analítica mide masas pequeñas; la granataria, grandes.",
-    "Son iguales": "No son iguales: tienen distinta precisión.",
-    "La granataria mide volúmenes": "Ninguna mide volumen."
-  },
-  "q5-06": {
-    "La granataria": "La granataria no tiene precisión suficiente para 100 mg.",
-    "Ninguna": "Sí hay una balanza adecuada: la analítica.",
-    "Una báscula de baño": "Una báscula de baño no tiene precisión para 100 mg."
-  },
-  "q5-07": {
-    "La analítica": "Una manzana pesa mucho para una balanza analítica.",
-    "Ninguna": "Sí hay una balanza adecuada: la granataria.",
-    "Un cronómetro": "Un cronómetro mide tiempo."
-  },
-  "q5-08": {
-    "La probeta": "La probeta tiene muchas marcas.",
-    "El vaso de precipitados": "El vaso de precipitados tiene marcas aproximadas.",
-    "La bureta": "La bureta tiene una escala completa."
-  },
-  "q5-09": {
-    "El vaso de precipitados": "El vaso de precipitados no dosifica gotas.",
-    "El matraz aforado": "El matraz aforado mide un volumen fijo, no gotas.",
-    "La balanza": "La balanza no agrega gotas."
-  },
-  "q5-10": {
-    "Un amperímetro": "El amperímetro mide corriente eléctrica.",
-    "Una balanza analítica": "La balanza analítica mide masas muy pequeñas.",
-    "Un densímetro": "El densímetro mide densidad."
-  },
-  "q5-11": {
-    "Bureta, balanza y vaso de precipitados": "La balanza mide masa, no volumen.",
-    "Densímetro, termómetro y jeringa": "El densímetro y el termómetro no miden volumen.",
-    "Manómetro, aerómetro y vaso dosificador": "El manómetro mide presión y el aerómetro, densidad."
-  },
-  "q5-12": {
-    "El de laboratorio": "El de laboratorio requiere contacto y no está hecho para personas.",
-    "El de mercurio de laboratorio": "El de mercurio de laboratorio requiere contacto y no está hecho para personas.",
-    "El de vidrio": "El de vidrio exige tocar a la persona."
-  },
-  "q5-13": {
-    "El de laboratorio": "El de laboratorio no es para personas.",
-    "El de horno": "El de horno mide temperaturas muy altas.",
-    "El de alcohol industrial": "El de alcohol industrial no es para personas."
-  },
-  "q5-14": {
-    "El clínico": "El clínico llega solo a temperaturas corporales.",
-    "El infrarrojo de frente": "El infrarrojo de frente no mide la ebullición.",
-    "El de pared": "El de pared mide la temperatura ambiente."
-  },
-  "q5-15": {
-    "Un termómetro clínico": "El clínico es para personas.",
-    "Una balanza": "La balanza no mide temperatura.",
-    "Un densímetro": "El densímetro no mide temperatura."
-  },
-  "q5-16": {
-    "La masa de los sólidos": "La masa de los sólidos se mide con balanzas.",
-    "La temperatura del aire": "La temperatura del aire se mide con termómetro.",
-    "La presión": "La presión se mide con un manómetro."
-  },
-  "q5-17": {
-    "Más denso": "En un líquido más denso el densímetro se hunde menos.",
-    "Más oscuro": "El color del líquido no determina cuánto se hunde.",
-    "Más caliente siempre": "La temperatura no es el criterio."
-  },
-  "q5-18": {
-    "El alcoholímetro": "El alcoholímetro mide alcohol.",
-    "El salinómetro": "El salinómetro mide sal.",
-    "El sacarómetro": "El sacarómetro mide azúcar."
-  },
-  "q5-19": {
-    "La cantidad de azúcar": "El azúcar se mide con un sacarómetro.",
-    "La cantidad de sal": "La sal se mide con un salinómetro.",
-    "La acidez": "La acidez no la mide un alcoholímetro."
-  },
-  "q5-20": {
-    "El nivel de alcohol": "El alcohol se mide con un alcoholímetro.",
-    "La densidad de la leche": "La densidad de la leche se mide con un lactómetro.",
-    "La salinidad": "La salinidad se mide con un salinómetro."
-  },
-  "q5-21": {
-    "Un termómetro y una regla graduada en centímetros": "Un termómetro y una regla no dan masa ni volumen.",
-    "Un cronómetro y un transportador de ángulos": "Un cronómetro y un transportador no sirven para la densidad.",
-    "Un amperímetro y un voltímetro de laboratorio": "Un amperímetro y un voltímetro miden electricidad."
-  },
-  "q5-22": {
-    "Se suman las unidades de las dos cantidades que se comparan": "Las unidades no se suman.",
-    "Se resta la unidad vieja de la nueva que se quiere obtener": "Las unidades no se restan.",
-    "Se elimina la unidad y se deja solo el número de la medida": "No se elimina la unidad: se cancela la vieja y queda la nueva."
-  },
-  "q5-23": {
-    "934 g": "934 g no corresponde a 0.9534 kg.",
-    "95.34 g": "95.34 g es diez veces menos.",
-    "9 534 g": "9 534 g es diez veces más."
-  },
-  "q5-24": {
-    "32 g": "32 g es diez veces más de lo correcto.",
-    "0.32 g": "0.32 g es diez veces menos de lo correcto.",
-    "3 200 g": "3 200 g es mil veces más: hay que dividir entre 1 000."
-  },
-  "q5-25": {
-    "200 mL": "200 mL es diez veces menos.",
-    "20 mL": "20 mL es cien veces menos.",
-    "20 000 mL": "20 000 mL es diez veces más."
-  },
-  "q5-26": {
-    "12 L": "12 L es diez veces más.",
-    "0.12 L": "0.12 L es diez veces menos.",
-    "1 200 L": "1 200 L no resulta de dividir entre 1 000."
-  },
-  "q5-27": {
-    "0.034 kg": "0.034 kg es diez veces menos.",
-    "3.4 kg": "3.4 kg es diez veces más.",
-    "0.0034 kg": "0.0034 kg es cien veces menos."
-  },
-  "q5-28": {
-    "1 085 L": "1 085 L es diez veces menos: 1 m³ son 1 000 L.",
-    "108.5 L": "108.5 L es cien veces menos.",
-    "10.85 L": "10.85 L no hace la conversión: 1 m³ son 1 000 L."
-  },
-  "q6-01": {
-    "Una sustancia pura formada por un solo tipo de componente": "Una sustancia pura tiene un solo tipo de materia, no es una mezcla.",
-    "Un compuesto químico con composición fija y propiedades nuevas": "Un compuesto tiene composición fija, a diferencia de la mezcla.",
-    "Una reacción química en la que se forman otras sustancias": "Una reacción química forma sustancias nuevas; una mezcla es unión física."
-  },
-  "q6-04": {
-    "Que es un compuesto, porque su composición es constante": "Un compuesto tiene composición constante y el lago no.",
-    "Que es un elemento, porque tiene un solo tipo de átomos": "Un elemento tiene un solo tipo de átomo; el lago tiene agua y sales.",
-    "Que es una sustancia pura, porque tiene sal disuelta": "No es sustancia pura: su composición cambia con la profundidad."
-  },
-  "q6-05": {
-    "Un tipo de reacción": "Una fase no es un tipo de reacción.",
-    "Un instrumento": "Una fase no es un instrumento.",
-    "Una temperatura": "Una fase no es una temperatura."
-  },
-  "q6-07": {
-    "Soluto: agua; disolvente: sal": "Está invertido: el soluto es la sal y el disolvente es el agua.",
-    "Ambos son solutos": "No hay dos solutos: el agua es el disolvente.",
-    "Ambos son disolventes": "No hay dos disolventes: la sal es el soluto."
-  },
-  "q6-08": {
-    "Heterogénea": "Si se ve una sola fase, la mezcla es homogénea.",
-    "Un compuesto": "Una mezcla no es un compuesto.",
-    "Un elemento": "Una mezcla no es un elemento."
-  },
-  "q6-09": {
-    "Una": "Hay dos fases: el agua salada y el huevo.",
-    "Tres": "Hay dos fases, no tres: el agua salada es una sola.",
-    "Cuatro": "No son cuatro fases."
-  },
-  "q6-10": {
-    "La homogénea tiene más fases visibles que la heterogénea": "La homogénea tiene una sola fase visible, no más.",
-    "No hay diferencia, solo cambia el nombre que se les da": "Sí hay diferencia: el número de fases visibles.",
-    "La heterogénea siempre es líquida y la homogénea es sólida": "La heterogénea no siempre es líquida."
-  },
-  "q6-11": {
-    "La homogénea de agua con sal disuelta en el recipiente": "Con agua salada la sal está disuelta y atraviesa el filtro.",
-    "El aire que respiramos, formado por varios gases": "El aire es una mezcla de gases y no se filtra con papel.",
-    "La naranjada mineral con gas y azúcar disuelta": "La naranjada tiene todo disuelto y atraviesa el filtro."
-  },
-  "q6-14": {
-    "Heterogénea": "El aire limpio se ve como una sola fase: es homogéneo.",
-    "Un compuesto": "Una mezcla no es un compuesto.",
-    "Un elemento": "Una mezcla no es un elemento."
-  },
-  "q6-15": {
-    "Homogénea": "La mayonesa tiene fases (emulsión), no es homogénea.",
-    "Un compuesto": "Una mezcla no es un compuesto.",
-    "Un elemento": "Una mezcla no es un elemento."
-  },
-  "q6-16": {
-    "Heterogénea": "El latón es una aleación uniforme: homogénea.",
-    "Un compuesto": "Una aleación no es un compuesto.",
-    "Un elemento": "Una aleación no es un elemento."
-  },
-  "q6-17": {
-    "Heterogénea": "El acero es una aleación uniforme, no heterogénea.",
-    "Un compuesto": "El acero no es un compuesto.",
-    "Un elemento": "El acero no es un elemento."
-  },
-  "q6-18": {
-    "Heterogénea": "El bronce es una aleación uniforme: homogénea.",
-    "Un compuesto": "El bronce no es un compuesto.",
-    "Un elemento": "El bronce no es un elemento."
-  },
-  "q6-19": {
-    "Homogénea": "En el granito se distinguen cuarzo, feldespato y mica: es heterogéneo.",
-    "Un compuesto": "El granito no es un compuesto.",
-    "Un elemento": "El granito no es un elemento."
-  },
-  "q6-20": {
-    "Heterogénea": "El refresco se ve como una sola fase: es homogéneo.",
-    "Un compuesto": "El refresco no es un compuesto.",
-    "Un elemento": "El refresco no es un elemento."
-  },
-  "q6-21": {
-    "Homogénea": "El jugo sin colar tiene pulpa visible: son dos fases y la mezcla es heterogénea.",
-    "Un compuesto": "El jugo de naranja no es un compuesto.",
-    "Un elemento": "El jugo no es un elemento."
-  },
-  "q6-22": {
-    "Homogénea": "La sopa de verduras tiene trozos visibles: es heterogénea.",
-    "Un compuesto": "La sopa no es un compuesto.",
-    "Un elemento": "La sopa no es un elemento."
-  },
-  "q6-23": {
-    "Heterogénea, con el agua como soluto de las sales": "El agua mineral no es heterogénea: las sales están disueltas.",
-    "Un compuesto, porque tiene sales y agua unidas por enlaces": "No es un compuesto: tiene sales y agua mezcladas sin proporción fija.",
-    "Un elemento, porque está formada solo por agua": "No es un elemento: contiene agua y sales."
-  },
-  "q6-24": {
-    "Mezcla homogénea, porque se ve uniforme a simple vista": "A simple vista parece uniforme, pero al microscopio se ven sus componentes: es heterogénea.",
-    "Un compuesto, porque tiene una composición siempre fija": "La sangre no tiene composición fija como un compuesto.",
-    "Un elemento, porque está formada por un solo tipo de átomo": "La sangre no es un elemento."
-  },
-  "q6-25": {
-    "Mezcla homogénea, porque se ve uniforme a simple vista": "A simple vista parece uniforme, pero al microscopio se ven sus componentes: es heterogénea.",
-    "Un compuesto, porque tiene una composición siempre fija": "La leche no es un compuesto.",
-    "Un elemento, porque está formada por un solo tipo de átomo": "La leche no es un elemento."
-  },
-  "q6-26": {
-    "Sí, siempre es homogénea, porque no se distinguen sus partes": "Aunque no se distingan las partes, una mezcla puede ser heterogénea.",
-    "Las mezclas nunca se ven uniformes, ni a simple vista": "Algunas mezclas se ven uniformes y son heterogéneas.",
-    "El microscopio no sirve para estudiar las mezclas de líquidos": "El microscopio sí sirve para estudiar mezclas."
-  },
-  "q6-27": {
-    "El oxígeno": "El oxígeno es el segundo componente, con cerca del 21 %.",
-    "El vapor de agua": "El vapor de agua es un componente variable y poco abundante.",
-    "El dióxido de carbono": "El dióxido de carbono es un componente muy poco abundante."
-  },
-  "q6-28": {
-    "12 g": "12 g es diez veces más de lo correcto.",
-    "120 g": "120 g es cien veces más de lo correcto.",
-    "0.012 g": "0.012 g es cien veces menos."
-  },
-  "q6-29": {
-    "Dispersa: aire; dispersante: gotas de agua": "Está invertido: las gotas de agua están dispersas en el aire.",
-    "Ambas son sólidas": "Las dos fases no son sólidas.",
-    "Ambas son gases": "En la niebla hay agua líquida, no solo gases."
-  },
-  "q6-30": {
-    "Dispersa: gas; dispersante: sólido": "Está invertido: las partículas sólidas están dispersas en el gas.",
-    "Ambas líquidas": "El humo no es de dos líquidos.",
-    "Ambas gases": "El humo tiene partículas sólidas, no solo gases."
-  },
-  "q6-31": {
-    "Un gas disperso en un sólido, como el pan": "Un gas en un sólido es una espuma sólida, como el pan.",
-    "Un sólido disperso en un gas, como el humo": "Un sólido en un gas es un aerosol, como el humo.",
-    "Un líquido disperso en un sólido, como la gelatina": "Un líquido en un sólido es un gel."
-  },
-  "q6-32": {
-    "Un gas disperso en un líquido, como la crema batida": "Un gas en un líquido es una espuma líquida.",
-    "Un sólido disperso en un gas, como el humo": "Un sólido en un gas es un aerosol, como el humo.",
-    "Un gas disperso en un sólido, como el pan": "Un gas en un sólido es una espuma sólida."
-  },
-  "q6-33": {
-    "Un gas disperso en un líquido, como la espuma de jabón": "Un gas en un líquido es una espuma líquida.",
-    "Un líquido disperso en un gas, como la niebla": "Un líquido en un gas es un aerosol líquido, como la niebla.",
-    "Un sólido disperso en un líquido, como el lodo": "Un sólido en un líquido es una suspensión, como el lodo."
-  },
-  "q6-34": {
-    "Un líquido disperso en un sólido, como la gelatina": "Un líquido en un sólido es un gel.",
-    "Un sólido disperso en un gas, como el humo": "Un sólido en un gas es un aerosol, como el humo.",
-    "Un líquido disperso en un gas, como la niebla": "Un líquido en un gas es un aerosol líquido, como la niebla."
-  },
-  "q7-01": {
-    "La destilación": "La destilación separa líquidos por su ebullición.",
-    "La cromatografía": "La cromatografía separa componentes que se mueven distinto en un papel.",
-    "La decantación": "La decantación separa un líquido de un sólido o de otro líquido."
-  },
-  "q7-02": {
-    "En la temperatura de ebullición": "La temperatura de ebullición se usa en la destilación.",
-    "En la carga eléctrica": "La carga eléctrica no interviene en el tamizado.",
-    "En el color": "El color no es la base del tamizado."
-  },
-  "q7-03": {
-    "La sal": "La sal no es atraída por un imán.",
-    "Las virutas": "Las virutas de madera no son atraídas por un imán.",
-    "Ninguno": "Sí se separa un componente: los clips."
-  },
-  "q7-04": {
-    "Las virutas se disuelven": "Las virutas de madera no se disuelven.",
-    "Todo se disuelve": "No todo se disuelve: solo la sal.",
-    "Nada cambia": "Sí cambia algo: la sal se disuelve."
-  },
-  "q7-05": {
-    "El agua salada": "El agua salada pasa por el colador.",
-    "La sal disuelta": "La sal disuelta pasa con el agua.",
-    "Los clips": "Los clips ya se habían retirado con el imán."
-  },
-  "q7-06": {
-    "Separar líquidos mezclados usando sus distintos puntos de ebullición": "Eso describe la destilación o la decantación.",
-    "Separar materiales que tienen hierro usando un imán potente": "Eso describe la imantación.",
-    "Separar los componentes de una mezcla por su color": "Eso describe la cromatografía."
-  },
-  "q7-07": {
-    "Imantación": "El imán no atrae ni sal ni virutas.",
-    "Tamizado": "El tamizado separa por tamaño, no por solubilidad.",
-    "Destilación": "La destilación separa líquidos."
-  },
-  "q7-08": {
-    "La destilación": "La destilación separa líquidos.",
-    "La cromatografía": "La cromatografía no se usa para separar basura.",
-    "La cristalización": "La cristalización separa sólidos disueltos."
-  },
-  "q7-11": {
-    "Separar dos líquidos mezclados por su temperatura de ebullición": "Separar dos líquidos por su temperatura es destilación.",
-    "Separar un gas de un sólido mediante un filtro de papel": "La cristalización no usa un filtro para separar un gas.",
-    "Pasar un sólido directamente a gas sin que se vuelva líquido": "Pasar de sólido a gas sin ser líquido es sublimación."
-  },
-  "q7-12": {
-    "Por imantación": "La sal no es magnética.",
-    "Por tamizado": "El tamizado separa por tamaño; la sal está disuelta.",
-    "Por cromatografía": "La cromatografía no se usa para obtener sal del mar."
-  },
-  "q7-13": {
-    "La filtración": "La filtración separa sólidos de líquidos.",
-    "La decantación": "La decantación separa un líquido de un sólido.",
-    "La destilación": "La destilación separa líquidos."
-  },
-  "q7-14": {
-    "Imantación": "El yodo no es atraído por el imán.",
-    "Filtración": "La filtración separa sólidos de líquidos.",
-    "Decantación": "La decantación separa un líquido de un sólido."
-  },
-  "q7-15": {
-    "La destilación": "La destilación separa líquidos.",
-    "La centrifugación": "La centrifugación separa por densidad con giro.",
-    "La sublimación": "La sublimación pasa un sólido a gas."
-  },
-  "q7-16": {
-    "La destilación": "La destilación no se usa al preparar café o té.",
-    "La imantación": "La imantación no interviene.",
-    "La sublimación": "La sublimación no interviene."
-  },
-  "q7-18": {
-    "La imantación": "La imantación solo atrae materiales con hierro.",
-    "La destilación": "La destilación separa líquidos.",
-    "La sublimación": "La sublimación pasa un sólido a gas."
-  },
-  "q7-19": {
-    "Por filtración": "La filtración no separa dos líquidos.",
-    "Por imantación": "La imantación no separa líquidos.",
-    "Por cromatografía": "La cromatografía no separa agua y aceite."
-  },
-  "q7-20": {
-    "El agua": "El agua es más densa que el aceite y queda abajo.",
-    "Ninguno": "Sí queda uno arriba: el aceite.",
-    "Ambos están mezclados": "El agua y el aceite no se mezclan: forman dos capas."
-  },
-  "q7-21": {
-    "La destilación": "La destilación separa líquidos por ebullición.",
-    "La cromatografía": "La cromatografía no se usa para este caso.",
-    "La sublimación": "La sublimación pasa un sólido a gas."
-  },
-  "q7-22": {
-    "Por filtración, con un papel que retiene al alcohol": "La filtración no separa líquidos solubles.",
-    "Por decantación, dejando reposar la mezcla en un vaso": "La decantación solo sirve con líquidos que no se mezclan.",
-    "Por imantación, con un imán sobre el recipiente": "El imán no actúa sobre líquidos."
-  },
-  "q7-23": {
-    "Heterogénea": "El agua con alcohol es homogénea porque se mezclan por completo.",
-    "Un compuesto": "Una mezcla no es un compuesto.",
-    "Un elemento": "Una mezcla no es un elemento."
-  },
-  "q7-24": {
-    "Homogénea": "Agua y aceite no se mezclan: forman fases, es heterogénea.",
-    "Un compuesto": "Una mezcla no es un compuesto.",
-    "Un elemento": "Una mezcla no es un elemento."
-  },
-  "q7-25": {
-    "Sal y agua, que se separan al hervir el petróleo": "En la destilación del petróleo no se separan sal y agua.",
-    "Oro y plata, que vienen mezclados con el petróleo crudo": "El oro y la plata no vienen mezclados con el petróleo.",
-    "Oxígeno y nitrógeno del aire que se disuelven en el petróleo": "El oxígeno y el nitrógeno se separan del aire, no del petróleo."
-  },
-  "q7-26": {
-    "La filtración": "La filtración no separa gases.",
-    "La decantación": "La decantación no separa gases.",
-    "La imantación": "La imantación no separa gases."
-  },
-  "q7-27": {
-    "En el color únicamente, sin importar el papel ni el disolvente": "La cromatografía no se basa solo en el color.",
-    "En la masa total de la mezcla que se pone en el papel": "No depende de la masa total de la mezcla.",
-    "En la atracción de un imán sobre los componentes": "Un imán no interviene en la cromatografía."
-  },
-  "q7-28": {
-    "Un solo color que se corre por todo el papel": "En una cromatografía los colores se separan; no queda uno solo.",
-    "Cristales blancos que se forman al evaporarse el agua": "No se forman cristales blancos.",
-    "Burbujas de gas que suben por el papel mojado": "No se forman burbujas de gas."
-  },
-  "q7-29": {
-    "La filtración": "La filtración no separa el plasma de la sangre.",
-    "La destilación": "La destilación no se usa con sangre.",
-    "La sublimación": "La sublimación no se usa con sangre."
-  },
-  "q7-32": {
-    "Por filtración con papel, porque el aceite se queda en el papel": "La filtración con papel no separa bien aceite y vinagre.",
-    "Por imantación, porque el aceite es atraído por el imán": "El aceite no es atraído por un imán.",
-    "Por cristalización, evaporando el aceite hasta ver cristales": "La cristalización no separa líquidos."
-  },
-  "q7-33": {
-    "La destilación": "La destilación no se usa al pasar agua por arena.",
-    "La cromatografía": "La cromatografía no se usa en el tratamiento de aguas residuales de esa forma.",
-    "La sublimación": "La sublimación no es un paso de ese tratamiento."
-  },
-  "q7-34": {
-    "Filtración": "La filtración no separa líquidos solubles.",
-    "Imantación": "La imantación no actúa sobre líquidos.",
-    "Tamizado": "El tamizado separa sólidos por tamaño."
-  },
-  "q7-35": {
-    "Destilación, calentando el líquido hasta que hierva": "La destilación se usa para líquidos solubles.",
-    "Cromatografía, usando papel y un disolvente": "La cromatografía no es el método general para un sólido y un líquido insolubles.",
-    "Sublimación, calentando el sólido hasta que pase a gas": "La sublimación no aplica a un sólido insoluble común."
-  },
-  "q8-01": {
-    "La cantidad de disolvente solamente, sin considerar el soluto": "La concentración compara soluto y disolución; no solo disolvente.",
-    "El color que se observa en la disolución preparada": "El color no es la concentración.",
-    "La temperatura a la que se prepara la disolución": "La temperatura no es la concentración."
-  },
-  "q8-02": {
-    "0.12 g/mL": "0.12 g/mL sería diez veces más: 12 g ÷ 1 000 mL = 0.012.",
-    "12 g/mL": "12 g/mL es mil veces más.",
-    "0.0012 g/mL": "0.0012 g/mL es diez veces menos."
-  },
-  "q8-03": {
-    "0.26 g/mL": "0.26 g/mL sería diez veces más: 26 ÷ 1 000 = 0.026.",
-    "26 g/mL": "26 g/mL es mil veces más.",
-    "0.0026 g/mL": "0.0026 g/mL es diez veces menos."
-  },
-  "q8-04": {
-    "0.026 g/mL": "0.026 g/mL sería diez veces más: 2.6 ÷ 1 000 = 0.0026.",
-    "0.26 g/mL": "0.26 g/mL sería cien veces más.",
-    "2.6 g/mL": "2.6 g/mL es la masa por litro, no por mililitro."
-  },
-  "q8-06": {
-    "La que disuelve": "La que disuelve es el disolvente.",
-    "El recipiente": "El recipiente no es el soluto.",
-    "El calor": "El calor no es el soluto."
-  },
-  "q8-07": {
-    "(masa del disolvente ÷ masa del soluto) × 100": "Dividir el disolvente entre el soluto no da el porcentaje en masa.",
-    "masa del soluto × masa de la disolución": "No se multiplican las masas.",
-    "(volumen ÷ masa) × 100": "Con volumen no se calcula el porcentaje en masa."
-  },
-  "q8-08": {
-    "24.8 %": "24.8 % sale de dividir el cobre entre solo la plata; hay que dividir entre la masa total.",
-    "80.1 %": "80.1 % es el porcentaje de plata, no de cobre.",
-    "3.5 %": "3.5 es la masa de cobre, no el porcentaje."
-  },
-  "q8-09": {
-    "Cada 100 mL de agua del acuario tienen 36 g de cloruro de sodio": "36 g sería el 36 %.",
-    "Cada litro de agua del acuario tiene 3.6 g de agua": "Es por cada 100 mL, no por litro; y sería sal, no agua.",
-    "Cada 3.6 mL de agua del acuario tienen 100 g de sal": "3.6 mL de agua con 100 g de sal sería una disolución distinta."
-  },
-  "q8-10": {
-    "9 g de NaCl por cada 100 mL": "9 g por cada 100 mL sería el 9 %.",
-    "0.09 g por cada 100 mL": "0.09 g por cada 100 mL sería el 0.09 %.",
-    "0.9 mL de agua": "El porcentaje no se refiere a mililitros de agua."
-  },
-  "q8-11": {
-    "13.9 %": "13.9 % es diez veces más: 2.5 ÷ 180 × 100 = 1.39.",
-    "0.72 %": "0.72 % no corresponde a 2.5 ÷ 180 × 100; el resultado es 1.39 %.",
-    "72 %": "72 % resulta de dividir 180 entre 2.5."
-  },
-  "q8-12": {
-    "6.3 %": "6.3 % es diez veces más: 1.5 ÷ 240 × 100 = 0.625.",
-    "16 %": "16 % no corresponde a 1.5 ÷ 240 × 100; el resultado es 0.625 %.",
-    "1.5 %": "1.5 es la masa de fibra, no el porcentaje."
-  },
-  "q8-13": {
-    "4.17 %": "4.17 % sale de dividir entre 240 g; hay que dividir entre la masa de la disolución: 250 g.",
-    "10 %": "10 % confunde los 10 g de soluto con el porcentaje.",
-    "24 %": "24 % no corresponde a la fórmula."
-  },
-  "q8-14": {
-    "5.2 g": "5.2 g es diez veces menos: la botella tiene cinco porciones de 100 mL.",
-    "10.4 g": "10.4 g son solo para 100 mL.",
-    "104 g": "104 g es el doble de lo correcto."
-  },
-  "q8-15": {
-    "0.32 %": "0.32 % olvida convertir los miligramos a gramos.",
-    "0.0032 %": "0.0032 % es diez veces más.",
-    "0.048 %": "0.048 % no resulta del cálculo con 150 mL."
-  },
-  "q8-16": {
-    "Está dentro del rango": "0.00032 % no está dentro del rango de 0.1 % a 0.145 %.",
-    "Queda por arriba del rango": "No queda por arriba: queda muy por debajo.",
-    "No se puede comparar": "Sí se puede comparar: ambos son porcentajes."
-  },
-  "q8-18": {
-    "(masa del soluto ÷ masa de la disolución) × 100": "Esa es la fórmula del porcentaje en masa.",
-    "volumen del soluto × 100, sin dividir entre nada": "Hay que dividir entre el volumen de la disolución.",
-    "(volumen del disolvente ÷ masa del soluto) × 100": "No se divide el disolvente entre la masa del soluto."
-  },
-  "q8-19": {
-    "25 mL": "25 mL sería diez veces menos.",
-    "2.5 mL": "2.5 mL sería cien veces menos.",
-    "2 500 mL": "2 500 mL sería diez veces más."
-  },
-  "q8-20": {
-    "75 mL de H₂O₂": "75 mL sería el 30 %.",
-    "0.75 mL de H₂O₂": "0.75 mL sería el 0.3 %.",
-    "3 mL de H₂O₂": "3 mL sería el 3 % de 100 mL, no de 250 mL."
-  },
-  "q8-21": {
-    "175 mL": "175 mL sería el 10 %.",
-    "1.75 mL": "1.75 mL sería el 0.1 %.",
-    "1 750 mL": "1 750 mL es todo el envase."
-  },
-  "q8-22": {
-    "Significa 3 mL de agua por cada 100 mL de H₂O₂ concentrada": "Eso invierte las proporciones: son 3 mL de H₂O₂ por cada 100 mL.",
-    "Significa 3 g de agua por cada mL de H₂O₂ que se agrega": "El porcentaje es en volumen de H₂O₂, no gramos de agua.",
-    "Significa 100 mL de H₂O₂ por cada 3 mL de agua que se agrega": "Eso invierte las proporciones del 3 %."
-  },
-  "q8-23": {
-    "Menor que 100 °C": "La temperatura de ebullición sube, no baja, al disolver un soluto.",
-    "Igual": "No es igual: cambia con el soluto.",
-    "Siempre 0 °C": "0 °C es la congelación."
-  },
-  "q8-24": {
-    "Aumenta": "Al disolver sal baja la temperatura de congelación.",
-    "No cambia": "Sí cambia: disminuye.",
-    "Se vuelve 100 °C": "100 °C es la ebullición."
-  },
-  "q8-25": {
-    "Porque la sal calienta el hielo y acelera que se derrita": "La sal no calienta el hielo: lo derrite y lo enfría más.",
-    "Porque el hielo se vuelve más duro y dura más tiempo": "El hielo no se hace más duro.",
-    "Porque la sal le da sabor a la nieve que se prepara": "La sal no es para dar sabor a la nieve."
-  },
-  "q8-26": {
-    "Es 0 °C": "No se congela a 0 °C: con tanta sal se congela por debajo.",
-    "Es mayor que 0 °C": "No sube por arriba de 0 °C.",
-    "No se congela porque hierve": "No es que no se congele: se congela a una temperatura muy baja."
-  },
-  "q8-27": {
-    "0 °C": "0 °C es la congelación del agua pura.",
-    "−5 °C": "−5 °C no es la temperatura más baja de la mezcla eutéctica.",
-    "−50 °C": "−50 °C es demasiado baja para esa mezcla."
-  },
-  "q8-30": {
-    "Echar los ingredientes a ojo, sin medirlos con instrumentos": "Hay que medir con instrumentos, no a ojo.",
-    "Usar siempre una cucharada de soluto en cualquier disolución": "Una cucharada no sirve para cualquier volumen.",
-    "Mezclar cualquier cantidad de soluto y de disolvente": "No se puede mezclar cualquier cantidad: hay que medir."
-  },
-  "q8-35": {
-    "11.1 %": "11.1 % sale de dividir entre 180 g de agua; hay que dividir entre 200 g de disolución.",
-    "20 %": "20 es la masa de sal, no el porcentaje.",
-    "9 %": "9 % no corresponde a 20 ÷ 200 × 100."
-  },
-  "q8-36": {
-    "11.1 %": "11.1 % sale de dividir entre 270 g de agua; hay que dividir entre 300 g de disolución.",
-    "30 %": "30 es la masa de azúcar, no el porcentaje.",
-    "9 %": "9 % no corresponde a 30 ÷ 300."
-  },
-  "q8-37": {
-    "70 mL": "70 mL sería el porcentaje tomado de 100 mL, no de 250 mL.",
-    "17.5 mL": "17.5 mL sería el 7 %.",
-    "250 mL": "250 mL es todo el frasco."
-  },
-  "q8-38": {
-    "0.9 g": "0.9 g es la cantidad para solo 100 mL.",
-    "45 g": "45 g es diez veces más.",
-    "0.45 g": "0.45 g es diez veces menos."
-  },
-  "q8-39": {
-    "10.4 veces": "10.4 veces no sale de 52 ÷ 0.5.",
-    "52 veces": "52 es la masa de azúcar de la cola normal, no cuántas veces más.",
-    "0.5 veces": "0.5 es la masa de la light."
-  },
-  "q8-40": {
-    "Aumenta, porque hay más líquido": "Más agua no aumenta la concentración: la diluye.",
-    "No cambia nunca": "La concentración sí cambia al agregar agua.",
-    "Se vuelve cero de inmediato": "No se vuelve cero: disminuye."
-  },
-  "q9-01": {
-    "Menos de 20 %": "Menos de 20 % no es suficiente para desinfectar.",
-    "Más de 95 %": "Más de 95 % queda fuera del rango recomendado de 60 % a 80 %.",
-    "Cualquiera": "No cualquier concentración sirve: debe estar entre 60 % y 80 %."
-  },
-  "q9-02": {
-    "Se vuelve más eficaz": "Con menos alcohol el gel es menos eficaz, no más.",
-    "No cambia": "Sí cambia: disminuye su eficacia.",
-    "Se convierte en jabón": "No se convierte en jabón."
-  },
-  "q9-03": {
-    "No hay ningún riesgo, porque mientras más concentrado, mejor": "Más concentración no siempre es mejor: puede ser riesgoso.",
-    "El gel es más agradable y se siente más fresco": "La sensación de frescura no es el criterio.",
-    "Se evapora más lento y deja más protección sobre las manos": "Una mayor concentración no deja más protección."
-  },
-  "q9-06": {
-    "El color y el olor que tiene un medicamento cuando se abre el frasco": "El color y el olor no son la dosis.",
-    "El nombre comercial con el que se vende el producto en las farmacias": "El nombre comercial no es la dosis.",
-    "El envase en el que se guarda la sustancia mientras se transporta": "El envase no es la dosis."
-  },
-  "q9-07": {
-    "Cloro puro gaseoso que se vende en tanques de gas para las casas": "El cloro comercial no es cloro gaseoso en tanques.",
-    "Sal de mesa disuelta en agua que se usa para limpiar los pisos": "El cloro comercial no es sal de mesa en agua.",
-    "Agua con jabón y un poco de colorante que se usa para blanquear": "El cloro comercial no es agua con jabón."
-  },
-  "q9-08": {
-    "Agua pura": "Mezclar cloro con ácidos no produce agua pura.",
-    "Una sal inofensiva": "No se produce una sal inofensiva, sino un gas tóxico.",
-    "Un perfume": "No se produce un perfume."
-  },
-  "q9-13": {
-    "Es mejor usar el doble siempre, porque así se desinfecta más": "Usar el doble no desinfecta más y aumenta los riesgos.",
-    "Es mejor usar la mitad siempre, porque el cloro es muy peligroso": "Usar la mitad no garantiza desinfectar bien.",
-    "No importa la dosis, porque el cloro siempre limpia igual": "La dosis sí importa."
-  },
-  "q9-14": {
-    "Pesos por minuto": "ppm no significa pesos por minuto.",
-    "Por medio de pipeta": "ppm no significa por medio de pipeta.",
-    "Porcentaje por masa": "ppm no es porcentaje por masa."
-  },
-  "q9-15": {
-    "Cuando son muy grandes": "ppm sirve para concentraciones muy pequeñas, no muy grandes.",
-    "Para medir temperaturas": "ppm no se usa para temperaturas.",
-    "Para medir tiempos": "ppm no se usa para tiempos."
-  },
-  "q9-16": {
-    "En grados": "Los grados no expresan concentración.",
-    "En segundos": "Los segundos no expresan concentración.",
-    "En metros": "Los metros no expresan concentración."
-  },
-  "q9-17": {
-    "Del color del agua": "El color del agua no determina la eficacia del ozono.",
-    "De la hora del día": "La hora del día no determina la eficacia del ozono.",
-    "De la forma del recipiente": "La forma del recipiente no determina la eficacia del ozono."
-  },
-  "q9-18": {
-    "290 ppm": "290 ppm es cien veces más: 290 µg por 100 g son 2.9 mg por kg.",
-    "0.29 ppm": "0.29 ppm es diez veces menos.",
-    "29 ppm": "29 ppm es diez veces más."
-  },
-  "q9-19": {
-    "Porcentaje en volumen": "Por cada 100 g de polvo no es porcentaje en volumen.",
-    "ppm": "No son ppm: son gramos por cada 100 g.",
-    "g/mL": "g/mL no aplica a un polvo."
-  },
-  "q9-20": {
-    "8.7 %": "8.7 % es diez veces menos.",
-    "0.87 %": "0.87 % es cien veces menos.",
-    "870 %": "870 % excede el total."
-  },
-  "q9-21": {
-    "145 %": "145 % excede el total: hay que convertir miligramos a gramos.",
-    "1.45 %": "1.45 % es diez veces más.",
-    "0.0145 %": "0.0145 % es diez veces menos."
-  },
-  "q9-22": {
-    "0.29 %": "0.29 % es mil veces más: hay que convertir microgramos a gramos.",
-    "0.0029 %": "0.0029 % es diez veces más.",
-    "29 %": "29 % excede lo razonable."
-  },
-  "q9-23": {
-    "0.145 %": "Si hay 0 g, el porcentaje es 0 %, no 0.145 %.",
-    "1 %": "Si hay 0 g, el porcentaje es 0 %, no 1 %.",
-    "100 %": "100 % sería que todo es grasas trans."
-  },
-  "q9-24": {
-    "1.22 %": "1.22 % es mil veces más: hay que convertir microgramos a gramos.",
-    "0.0122 %": "0.0122 % es diez veces más.",
-    "12.2 %": "12.2 % es diez mil veces más."
-  },
-  "q9-25": {
-    "Para decorar el empaque y que el producto se vea más atractivo en la tienda": "El etiquetado frontal no es decoración.",
-    "Para indicar el precio y el lugar donde se produjo el alimento": "No indica precio ni lugar de venta.",
-    "Para indicar la marca y la fecha de caducidad del producto": "No indica marca ni fecha de caducidad."
-  },
-  "q9-26": {
-    "Saber el color y el sabor que tiene el producto cuando se abre el envase": "La declaración nutrimental no habla de color ni sabor.",
-    "Saber quién lo vende y en qué tienda conviene comprarlo más barato": "No dice quién lo vende.",
-    "Saber la fecha en que se compró y cuánto tiempo lleva guardado en casa": "No indica la fecha de compra."
-  },
-  "q9-27": {
-    "Blanquear los dientes de por vida con un solo uso": "La clorhexidina no blanquea los dientes.",
-    "Curar el resfriado y la tos que se dan en el invierno": "No cura el resfriado ni la tos.",
-    "Sustituir el cepillado y el uso del hilo dental": "No sustituye al cepillado ni al hilo dental."
-  },
-  "q9-28": {
-    "Pica los ojos y quema la piel de las manos": "No pica los ojos ni quema la piel de las manos.",
-    "Provoca fiebre alta y dolor en las articulaciones": "No provoca fiebre ni dolor en las articulaciones.",
-    "Produce sueño y baja la presión de quien lo usa": "No produce sueño ni baja la presión."
-  },
-  "q10-01": {
-    "Minería de subsuelo": "En Las Coloradas no se hace minería de subsuelo.",
-    "Electrólisis": "La electrólisis no se usa en las salinas.",
-    "Destilación": "La destilación no se usa en las salinas."
-  },
-  "q10-02": {
-    "Se hierve en grandes ollas de acero hasta que se acaba el agua": "No se hierve el agua de mar: se evapora con el Sol.",
-    "Se congela en cámaras frías para separar la sal": "No se congela el agua de mar para obtener sal.",
-    "Se filtra con carbón activado y se deja secar": "No se filtra con carbón activado para obtener sal."
-  },
-  "q10-03": {
-    "El carbonato de calcio": "El carbonato de calcio no es el principal compuesto de las salinas.",
-    "El cloruro de potasio": "El cloruro de potasio no es el que cristaliza principalmente.",
-    "El azúcar": "El azúcar no cristaliza en las salinas."
-  },
-  "q10-04": {
-    "Ninguno: se vende tal cual sale de las charcas, con todo y lodo": "No se vende sin tratamiento: se lava, centrifuga, seca y refina.",
-    "Solo se tritura con piedras y se guarda en costales": "No solo se tritura: tiene varios pasos.",
-    "Se quema en hornos para obtener cenizas blancas": "No se quema en hornos para obtener cenizas."
-  },
-  "q10-05": {
-    "Aumenta la lluvia de la zona y esto favorece a todas las especies": "La industria salinera no aumenta la lluvia.",
-    "Disminuye la salinidad del agua y del suelo de toda la laguna": "No disminuye la salinidad del agua y del suelo: la cambia.",
-    "No tiene ningún impacto sobre el agua, el suelo ni las especies": "Sí puede tener impactos en el agua y el suelo."
-  },
-  "q10-06": {
-    "Para espolvorear los alimentos que se sirven en la mesa": "La sal de mesa se refina; la sal de grano no se espolvorea en la mesa.",
-    "Para fabricar medicamentos de alta pureza": "La sal de grano común no sirve para medicamentos de alta pureza.",
-    "Para preparar las soluciones inyectables de los hospitales": "No sirve para soluciones inyectables."
-  },
-  "q10-07": {
-    "Hierro, cobre y zinc": "Hierro, cobre y zinc son micronutrientes, no los tres principales.",
-    "Oxígeno, hidrógeno y carbono": "Oxígeno, hidrógeno y carbono las plantas los toman del aire y el agua.",
-    "Sodio, cloro y calcio": "Sodio, cloro y calcio no son los tres principales de los fertilizantes."
-  },
-  "q10-08": {
-    "Los fungicidas": "Los fungicidas combaten hongos.",
-    "Los insecticidas": "Los insecticidas combaten insectos.",
-    "Los fertilizantes": "Los fertilizantes aportan nutrientes."
-  },
-  "q10-09": {
-    "Los herbicidas": "Los herbicidas combaten hierbas.",
-    "Los fertilizantes": "Los fertilizantes aportan nutrientes.",
-    "Los insecticidas": "Los insecticidas combaten insectos."
-  },
-  "q10-10": {
-    "Los fertilizantes": "Los fertilizantes aportan nutrientes.",
-    "Los herbicidas": "Los herbicidas combaten hierbas.",
-    "Las películas comestibles": "Las películas comestibles conservan frutos."
-  },
-  "q10-11": {
-    "Para teñirlos de colores más vivos y atractivos": "No se usan para teñir los frutos.",
-    "Para darles más sabor y aroma al madurar": "No dan más sabor ni aroma.",
-    "Para cambiar su tamaño y hacerlos crecer más rápido": "No cambian el tamaño de los frutos."
-  },
-  "q10-12": {
-    "Más lluvia en las regiones donde se aplican en grandes cantidades": "No aumentan la lluvia.",
-    "Más oxígeno disponible para los peces de los ríos cercanos": "No dan más oxígeno a los peces: contaminan el agua.",
-    "Ninguna consecuencia, porque son productos naturales y seguros": "Aunque se usen en el campo, pueden dañar el ambiente si son excesivos."
-  },
-  "q10-13": {
-    "Gasolina": "La gasolina no es un fertilizante.",
-    "Plástico triturado": "El plástico triturado no es un fertilizante.",
-    "Cloro": "El cloro no es un fertilizante."
-  },
-  "q10-14": {
-    "Cloro": "El cloro no es un plaguicida natural.",
-    "Gasolina": "La gasolina no es un plaguicida natural.",
-    "Sosa": "La sosa no es un plaguicida natural."
-  },
-  "q10-16": {
-    "Hidráulica, nuclear y solar": "Hidráulica, nuclear y solar aportaron menos.",
-    "Biomasa, viento y carbón": "Biomasa y viento aportaron menos que los fósiles.",
-    "Gas natural, nuclear y viento": "La nuclear y el viento no estuvieron entre las tres principales."
-  },
-  "q10-17": {
-    "Alrededor de 31 %": "31 % es mucho menos de lo real.",
-    "Alrededor de 50 %": "50 % es menos que los fósiles.",
-    "Alrededor de 10 %": "10 % es muy poco."
-  },
-  "q10-18": {
-    "Una sustancia que se disuelve en agua y libera frío al mezclarse": "Un combustible no se define por disolverse en agua.",
-    "Una sustancia sin energía que solo sirve para decorar los edificios": "Un combustible sí tiene energía almacenada.",
-    "Un mineral muy duro que se usa para construir edificios y puentes": "Un combustible no es un mineral para construir."
-  },
-  "q10-19": {
-    "La energía eléctrica que llega a los hogares por los cables": "La energía eléctrica doméstica es secundaria.",
-    "La energía que obtienen las personas al consumir comida": "La energía primaria no es la que obtienen los seres vivos al comer.",
-    "Únicamente la energía que viene del Sol": "No solo la del Sol: hay más fuentes en la naturaleza."
-  },
-  "q10-20": {
-    "Son renovables y se regeneran en pocos años en la naturaleza": "No son renovables: tardaron millones de años en formarse.",
-    "No producen energía al quemarse, solo humo y cenizas negras": "Sí producen energía al quemarse.",
-    "No contaminan, porque vienen de la naturaleza y no de fábricas": "Sí contaminan al quemarse."
-  },
-  "q10-22": {
-    "Solo sonora": "No produce solo sonora.",
-    "Solo magnética": "No produce solo magnética.",
-    "Ninguna": "Sí produce energía al quemarse."
-  },
-  "q10-23": {
-    "El agua": "El agua no es la materia prima más usada para productos químicos.",
-    "El carbón de leña": "El carbón de leña no es la materia prima más usada.",
-    "La madera": "La madera no es la materia prima más usada."
-  },
-  "q10-24": {
-    "México y Chile": "México y Chile no tienen las mayores reservas.",
-    "Japón y Corea": "Japón y Corea no tienen las mayores reservas.",
-    "España y Portugal": "España y Portugal no tienen las mayores reservas."
-  },
-  "q10-25": {
-    "Petróleo que ya se extrajo y se vendió en el mercado": "Reservas probadas no son petróleo ya vendido.",
-    "Petróleo que no existe y solo se supone en el subsuelo": "Sí existen: se calcularon con alta probabilidad.",
-    "Cualquier cantidad de petróleo que se calcule en el subsuelo": "No es cualquier cantidad calculada: requiere alta probabilidad de extracción."
-  },
-  "q10-27": {
-    "Para quemarlo en los autos, porque no existe otra forma de moverlos": "El petróleo no es la única opción para los autos.",
-    "Para encender focos en las casas, porque no hay otra fuente de luz": "Hay otras formas de generar electricidad.",
-    "Para calentar las casas en invierno, porque no hay otra opción": "Hay otras formas de calentar las casas."
-  },
-  "q10-28": {
-    "Las hojas de un cuaderno de papel": "Las hojas de papel vienen de la madera.",
-    "Una camisa de algodón": "El algodón es fibra vegetal.",
-    "Una hebilla de metal": "Una hebilla de metal no proviene del petróleo."
-  },
-  "q10-29": {
-    "Producir cada vez más sin cuidar los recursos naturales ni el ambiente": "Producir sin cuidar los recursos no es el reto: el reto es producir con menos daño.",
-    "Dejar de producir todo lo que se fabrica con sustancias químicas": "No se trata de dejar de producir todo lo que se fabrica con sustancias químicas.",
-    "Producir solamente plásticos, porque son los más baratos de fabricar": "No es producir solo plásticos."
-  },
-  "q10-30": {
-    "Tirar todo junto": "Tirar todo junto dificulta el manejo de residuos.",
-    "Quemar la basura": "Quemar la basura contamina.",
-    "Enterrarla sin separar": "Enterrar sin separar no resuelve el problema."
+  "b1-01": {
+    "El cerebro y los nervios": "Los nervios no son parte del sistema nervioso central: son periféricos.",
+    "Los nervios y los ganglios": "Los nervios y los ganglios son del sistema periférico.",
+    "El cerebelo y los ganglios": "El cerebelo sí es parte del encéfalo, pero los ganglios son periféricos."
+  },
+  "b1-04": {
+    "Las costillas y el esternón": "Las costillas y el esternón protegen al corazón y a los pulmones.",
+    "Solo el cráneo": "El cráneo protege al encéfalo, pero la médula espinal va por la columna vertebral.",
+    "La pelvis y el fémur": "La pelvis y el fémur no protegen al sistema nervioso central."
+  },
+  "b1-05": {
+    "Los nervios son parte del encéfalo": "El encéfalo es central; los nervios salen de él hacia el cuerpo.",
+    "Los nervios son parte de la médula espinal": "La médula espinal es central; los nervios son periféricos.",
+    "Los nervios no son parte del sistema nervioso": "Los nervios sí son parte del sistema nervioso: son periféricos."
+  },
+  "b1-07": {
+    "El parasimpático": "El parasimpático favorece el reposo y la digestión.",
+    "El cerebelo": "El cerebelo coordina movimiento y equilibrio, no es parte del sistema autónomo.",
+    "La médula espinal": "La médula espinal conduce señales, pero no prepara al cuerpo para luchar o huir."
+  },
+  "b1-08": {
+    "El cerebelo": "El cerebelo coordina movimiento y equilibrio.",
+    "El cuerpo calloso": "El cuerpo calloso comunica los dos hemisferios.",
+    "La corteza cerebral": "La corteza cerebral participa en el pensamiento, no regula latidos ni respiración."
+  },
+  "b1-09": {
+    "El bulbo raquídeo": "El bulbo raquídeo regula respiración, latidos y presión arterial.",
+    "El cerebelo": "El cerebelo coordina movimiento y equilibrio.",
+    "La médula espinal": "La médula espinal está en la columna, no entre los hemisferios."
+  },
+  "b1-10": {
+    "El cuerpo calloso": "El cuerpo calloso comunica los dos hemisferios.",
+    "Los ganglios": "Los ganglios son grupos de cuerpos de neuronas fuera del sistema central.",
+    "La vaina de mielina": "La vaina de mielina envuelve al axón y acelera el impulso."
+  },
+  "b1-14": {
+    "La corteza cerebral está formada por hueso": "La corteza es tejido nervioso, no hueso.",
+    "La corteza cerebral está formada por nervios del cuerpo": "La corteza forma parte del cerebro, no es nervio del cuerpo.",
+    "La corteza cerebral no tiene neuronas": "La corteza sí tiene neuronas: ahí están sus cuerpos."
+  },
+  "b1-16": {
+    "El axón": "El axón conduce el impulso hacia fuera del cuerpo celular.",
+    "La vaina de mielina": "La vaina de mielina envuelve al axón y acelera la conducción.",
+    "El terminal axónico": "El terminal axónico libera neurotransmisores."
+  },
+  "b1-17": {
+    "Las dendritas": "Las dendritas reciben señales y las llevan al cuerpo celular.",
+    "El núcleo": "El núcleo está en el cuerpo celular y guarda el material genético.",
+    "El soma": "El soma es el cuerpo celular, no conduce el impulso hacia afuera."
+  },
+  "b1-20": {
+    "En el axón": "El axón es la prolongación larga; el núcleo está en el soma.",
+    "En las dendritas": "Las dendritas son prolongaciones cortas; el núcleo está en el soma.",
+    "En la vaina de mielina": "La mielina es una envoltura del axón, no contiene el núcleo."
+  },
+  "b1-21": {
+    "Está formado por neuronas y glóbulos rojos": "Los glóbulos rojos son células de la sangre, no del sistema nervioso.",
+    "Está formado por neuronas y músculos": "Los músculos son otro tejido, no parte del sistema nervioso.",
+    "Está formado por neuronas y huesos": "Los huesos protegen al sistema nervioso pero no lo forman."
+  },
+  "b1-23": {
+    "Te equivocas": "Sí tiene razón: las neuronas reciben, procesan y transmiten señales."
+  },
+  "b1-24": {
+    "Mielina": "La mielina es una envoltura del axón.",
+    "Ganglio": "Un ganglio es un grupo de cuerpos de neuronas.",
+    "Axón": "El axón es una parte de la neurona, no el punto entre dos."
+  },
+  "b1-25": {
+    "Células de apoyo que protegen y alimentan a las neuronas": "Esas son las células gliales.",
+    "Prolongaciones largas que conducen el impulso hacia otras células": "Eso describe al axón.",
+    "Fibras musculares que mueven los órganos del cerebro": "Los neurotransmisores son sustancias, no fibras musculares."
+  },
+  "b1-27": {
+    "Los neurotransmisores son músculos pequeños": "Los neurotransmisores son sustancias químicas, no músculos.",
+    "Los neurotransmisores son parte de la médula espinal": "No son parte de la médula espinal: son moléculas que cruzan la sinapsis.",
+    "Los neurotransmisores son hormonas de la tiroides": "Las hormonas de la tiroides viajan por la sangre; no son neurotransmisores."
+  },
+  "b1-29": {
+    "Digestiva y respiratoria": "La digestiva y la respiratoria son sistemas que realizan funciones, no los dos tipos de coordinación.",
+    "Muscular y ósea": "El sistema muscular y el óseo no coordinan las funciones.",
+    "Circulatoria y excretora": "La circulatoria y la excretora no coordinan las funciones."
+  },
+  "b2-01": {
+    "Lento y con efectos muy duraderos": "Los neurotransmisores actúan rápido y por poco tiempo.",
+    "Solo viajando por la sangre": "Los neurotransmisores cruzan la sinapsis; las hormonas viajan por la sangre.",
+    "Sin unirse a ningún receptor": "Para actuar se unen a receptores de la célula siguiente."
+  },
+  "b2-03": {
+    "Insulina": "La insulina es una hormona del páncreas.",
+    "Melatonina": "La melatonina se relaciona con el sueño.",
+    "Testosterona": "La testosterona es una hormona de los testículos."
+  },
+  "b2-04": {
+    "Disminuye la actividad de la neurona que lo recibe": "Eso lo hace un neurotransmisor inhibitorio.",
+    "Destruye la neurona": "Un neurotransmisor no destruye la neurona.",
+    "Produce mielina": "La mielina la forman células gliales, no el glutamato."
+  },
+  "b2-05": {
+    "Insulina": "La insulina regula el azúcar en la sangre.",
+    "Tiroxina": "La tiroxina regula el metabolismo.",
+    "Adrenalina del páncreas": "La adrenalina viene de las suprarrenales, no del páncreas."
+  },
+  "b2-06": {
+    "La dopamina solo sirve para regular la digestión del estómago": "La dopamina no regula la digestión.",
+    "La dopamina es una hormona producida por la glándula tiroides": "La dopamina es un neurotransmisor, no una hormona de la tiroides.",
+    "La dopamina no existe en el cerebro, solo en la sangre": "La dopamina sí existe en el cerebro."
+  },
+  "b2-07": {
+    "Te equivocas": "Sí tiene razón: es lo que ocurre en la sinapsis."
+  },
+  "b2-09": {
+    "Por los nervios": "Los nervios llevan impulsos; las hormonas van por la sangre.",
+    "Por los huesos": "Los huesos no transportan hormonas.",
+    "Por el aire de los pulmones": "El aire de los pulmones no transporta hormonas."
+  },
+  "b2-10": {
+    "Una célula especializada del sistema nervioso central": "Eso describe una neurona.",
+    "Un tejido que forma parte del esqueleto del cuerpo": "Eso no describe una hormona: no es un tejido del esqueleto.",
+    "Una prolongación que conecta una neurona con otra": "Eso describe una sinapsis."
+  },
+  "b2-13": {
+    "El sistema digestivo": "El sistema digestivo no produce las hormonas sexuales.",
+    "El sistema óseo": "El sistema óseo no desarrolla esas características.",
+    "El sistema respiratorio": "El sistema respiratorio no desarrolla esas características."
+  },
+  "b2-15": {
+    "El páncreas": "El páncreas regula el azúcar de la sangre.",
+    "Los ovarios": "Los ovarios producen hormonas sexuales femeninas.",
+    "La tiroides": "La tiroides regula el metabolismo."
+  },
+  "b2-16": {
+    "Testosterona y estrógenos": "Testosterona y estrógenos son hormonas sexuales.",
+    "Adrenalina y cortisol": "Adrenalina y cortisol vienen de las suprarrenales.",
+    "Melatonina y tiroxina": "Melatonina y tiroxina vienen de la pineal y la tiroides."
+  },
+  "b2-17": {
+    "Las hormonas del estrés las produce el hipotálamo; el páncreas produce solo insulina": "Las hormonas del estrés no vienen del hipotálamo, y el páncreas produce insulina y glucagón.",
+    "Las hormonas del estrés las producen los ovarios y los testículos en todas las personas": "Las hormonas del estrés vienen de las suprarrenales, no de ovarios ni testículos.",
+    "El páncreas no produce ninguna hormona; solo ayuda a digerir los alimentos": "El páncreas sí produce hormonas: insulina y glucagón."
+  },
+  "b2-18": {
+    "Regulan el nivel de azúcar en la sangre": "Eso lo hace el páncreas con la insulina y el glucagón.",
+    "Producen espermatozoides": "Los espermatozoides se producen en los testículos.",
+    "Controlan la presión de los ojos": "La presión de los ojos no depende de la tiroides."
+  },
+  "b2-20": {
+    "Insulina": "La insulina es del páncreas.",
+    "Progesterona": "La progesterona es de los ovarios.",
+    "Melatonina": "La melatonina es de la glándula pineal."
+  },
+  "b2-21": {
+    "El azúcar de la sangre": "El azúcar lo regula el páncreas.",
+    "La presión de los ojos": "La presión de los ojos no depende de las paratiroides.",
+    "El nivel de oxígeno": "El oxígeno no lo regulan las paratiroides."
+  },
+  "b2-22": {
+    "El páncreas": "El páncreas produce insulina y glucagón.",
+    "La tiroides": "La tiroides produce hormonas del metabolismo.",
+    "Los testículos": "Los testículos producen testosterona."
+  },
+  "b2-23": {
+    "El leucocito": "El leucocito es una célula de la sangre.",
+    "La dendrita": "La dendrita es una parte de la neurona.",
+    "El estoma": "El estoma es una estructura de las plantas."
+  },
+  "b2-24": {
+    "El endocrino controla al nervioso sin que este participe": "El nervioso también participa: ambos sistemas se coordinan.",
+    "Solo trabajan juntos durante el sueño": "Trabajan juntos siempre, no solo durante el sueño.",
+    "El nervioso reemplaza al endocrino": "El nervioso no reemplaza al endocrino: se complementan."
+  },
+  "b2-26": {
+    "El hígado": "El hígado no produce insulina.",
+    "La tiroides": "La tiroides produce hormonas del metabolismo.",
+    "El hipotálamo": "El hipotálamo controla a la hipófisis, no produce insulina."
+  },
+  "b2-27": {
+    "El páncreas": "El páncreas se relaciona con la diabetes.",
+    "Los ovarios": "Los ovarios producen hormonas sexuales.",
+    "La pineal": "La glándula pineal produce melatonina."
+  },
+  "b2-28": {
+    "Te equivocas": "Sí tiene razón: ambos factores pueden influir en las hormonas."
+  },
+  "b3-01": {
+    "Placer": "El placer es una sensación, no un modo de proceder.",
+    "Tolerancia": "La tolerancia es necesitar más dosis.",
+    "Cirrosis": "La cirrosis es una enfermedad del hígado."
+  },
+  "b3-02": {
+    "Dejar de consumir una sustancia por decisión propia y sin ningún malestar": "Dejar de consumir sin malestar no es dependencia.",
+    "Un hábito saludable que se repite todos los días, como lavarse las manos": "Un hábito saludable no es dependencia.",
+    "La capacidad de cuidar de otra persona y sentirse responsable de ella": "Cuidar a otra persona no es dependencia de una sustancia."
+  },
+  "b3-05": {
+    "Una adicción es un hábito que ayuda a la salud y al equilibrio emocional": "Una adicción no ayuda a la salud: es dañina.",
+    "Una adicción es el placer pasajero que se siente al comer algo rico": "El placer pasajero no es adicción.",
+    "Una adicción solo existe con las drogas ilegales, nunca con otras actividades": "Hay adicciones a sustancias legales y a actividades."
+  },
+  "b3-07": {
+    "Presión social": "La presión social es cuando insisten en que lo hagas.",
+    "Manipulación": "La manipulación viene de medios o publicidad.",
+    "Aceptación": "La aceptación es creer que consumir ayuda a encajar."
+  },
+  "b3-08": {
+    "Imitación social": "La imitación es copiar sin que nadie insista.",
+    "Manipulación": "La manipulación viene de medios o publicidad.",
+    "Aceptación": "La aceptación es querer encajar sin que te presionen."
+  },
+  "b3-09": {
+    "Presión social": "La presión social viene de personas que insisten.",
+    "Imitación social": "La imitación es copiar a alguien.",
+    "Un hábito saludable": "Un anuncio que muestra algo dañino no es un hábito saludable."
+  },
+  "b3-10": {
+    "Presión social": "Aquí nadie presiona: la persona cree que así encajará.",
+    "Manipulación": "No hay un anuncio: la idea es de la persona.",
+    "Tolerancia": "La tolerancia es necesitar más dosis, no una causa."
+  },
+  "b3-12": {
+    "Si lo hacen mis amigos, el cuerpo se protege solo del daño": "El cuerpo no se protege solo porque los amigos lo hagan.",
+    "El daño depende solo de la edad que tengan mis amigos": "El daño no depende de la edad de los amigos.",
+    "Si es popular entre los jóvenes, entonces es una sustancia segura": "Ser popular no hace segura a una sustancia."
+  },
+  "b3-13": {
+    "Te equivocas": "Sí tiene razón: decir que no cuida la salud."
+  },
+  "b3-14": {
+    "Enfisema": "El enfisema daña las paredes de los alvéolos.",
+    "Cirrosis": "La cirrosis afecta al hígado.",
+    "Diabetes": "La diabetes se relaciona con la insulina."
+  },
+  "b3-15": {
+    "Cirrosis": "La cirrosis afecta al hígado.",
+    "Bronquitis aguda": "La bronquitis es la inflamación de los bronquios.",
+    "Tolerancia": "La tolerancia es necesitar más dosis."
+  },
+  "b3-16": {
+    "Los pulmones": "Los pulmones se dañan con el tabaco.",
+    "El corazón": "La cirrosis no daña al corazón.",
+    "El estómago": "La cirrosis se asocia con el hígado, no con el estómago."
+  },
+  "b3-17": {
+    "Poder dejar la sustancia sin molestias": "Eso es lo contrario de la tolerancia.",
+    "Que el cuerpo se vuelve inmune al daño": "El cuerpo no se vuelve inmune al daño.",
+    "Que la sustancia deja de afectar al hígado": "La sustancia sigue dañando al hígado."
+  },
+  "b3-20": {
+    "La nicotina solo causa dependencia en adultos mayores": "La nicotina causa dependencia a cualquier edad.",
+    "La nicotina es una vitamina": "La nicotina no es una vitamina.",
+    "La nicotina solo daña los huesos": "La nicotina no solo daña los huesos."
+  },
+  "b3-21": {
+    "Hasta los 10 años": "A los 10 años el cerebro sigue madurando.",
+    "Hasta los 15 años": "A los 15 años el cerebro aún no termina de madurar.",
+    "Ya está completo desde el nacimiento": "El cerebro no está completo al nacer."
+  },
+  "b3-23": {
+    "A mi edad el cerebro es más fuerte que el de un adulto y resiste mejor": "El cerebro adolescente no es más fuerte: es más vulnerable.",
+    "Solo afecta al cerebro de los niños pequeños, no al de los adolescentes": "También afecta a los adolescentes.",
+    "Las drogas no afectan al cerebro a ninguna edad si se usan poco": "Aun usadas poco, las drogas pueden dañar al cerebro."
+  },
+  "b3-24": {
+    "La capacidad de ver colores": "Ver colores se desarrolla desde antes.",
+    "El latido del corazón": "El latido del corazón es una función básica.",
+    "El reflejo de succión": "El reflejo de succión aparece desde el nacimiento."
+  },
+  "b4-01": {
+    "Inhibitorio": "El glutamato es excitatorio; el inhibitorio es el GABA.",
+    "Una hormona": "El glutamato es un neurotransmisor, no una hormona.",
+    "Una vitamina": "El glutamato no es una vitamina."
+  },
+  "b4-02": {
+    "Excitatorio": "El excitatorio es el glutamato; el GABA es inhibitorio.",
+    "Una proteína de los huesos": "El GABA es un neurotransmisor, no una proteína de los huesos.",
+    "Una enzima de la saliva": "El GABA no es una enzima de la saliva."
+  },
+  "b4-04": {
+    "Insulina": "La insulina regula el azúcar de la sangre.",
+    "Melatonina": "La melatonina se relaciona con el sueño.",
+    "Testosterona": "La testosterona es una hormona sexual."
+  },
+  "b4-06": {
+    "Las drogas solo cambian el color de la piel": "Las drogas actúan en el cerebro, no en el color de la piel.",
+    "Las drogas solo afectan al hígado": "Las drogas no afectan solo al hígado: alteran la comunicación entre neuronas.",
+    "Las drogas fortalecen las neuronas": "Las drogas no fortalecen las neuronas: las dañan."
+  },
+  "b4-07": {
+    "Te equivocas": "Sí tiene razón: es la tolerancia."
+  },
+  "b4-09": {
+    "Estimulante del sistema nervioso central": "El alcohol no estimula: vuelve más lenta la actividad del cerebro.",
+    "Vitamina del cerebro": "El alcohol no es una vitamina.",
+    "Neurotransmisor natural": "El alcohol no es un neurotransmisor natural."
+  },
+  "b4-10": {
+    "Disminuye la actividad del sistema nervioso": "La cocaína estimula, no disminuye, la actividad del sistema nervioso.",
+    "Sirve como vitamina": "La cocaína no es una vitamina.",
+    "Solo daña los huesos": "La cocaína afecta al cerebro, no solo a los huesos."
+  },
+  "b4-11": {
+    "Estimula el sistema nervioso y quita el sueño": "La heroína deprime el sistema nervioso; no lo estimula.",
+    "Fortalece el corazón": "La heroína no fortalece el corazón.",
+    "Mejora la memoria": "La heroína no mejora la memoria."
+  },
+  "b4-14": {
+    "El café": "El café no se asocia con cáncer de pulmón.",
+    "El agua mineral": "El agua mineral no daña los pulmones.",
+    "La vitamina C": "La vitamina C no es una droga ni daña los pulmones."
+  },
+  "b4-15": {
+    "El alcohol aumenta la memoria y la concentración de quien lo toma": "El alcohol no aumenta la memoria ni la concentración.",
+    "El alcohol mejora la coordinación y los reflejos al conducir": "El alcohol empeora la coordinación y los reflejos.",
+    "El alcohol aumenta el buen juicio para tomar decisiones": "El alcohol disminuye el buen juicio."
+  },
+  "b4-16": {
+    "Te equivocas": "Sí tiene razón: la nicotina aumenta la dopamina y eso favorece la dependencia."
+  },
+  "b4-18": {
+    "Solo la economía": "Afecta más que la economía: también la convivencia en la familia.",
+    "El clima": "El consumo no cambia el clima.",
+    "Ninguno": "Sí afecta: la salud familiar se deteriora."
+  },
+  "b4-20": {
+    "La salud familiar": "La salud familiar se refiere a conflictos y separaciones en casa.",
+    "Las relaciones de amistad": "Los costos médicos no se refieren a las amistades.",
+    "La memoria": "La memoria no es un aspecto económico."
+  },
+  "b4-23": {
+    "Se resuelve esperando sin hacer nada": "Esperar sin hacer nada no resuelve una adicción.",
+    "Se resuelve consumiendo menos de manera improvisada": "Consumir menos de manera improvisada no la resuelve.",
+    "No tiene solución": "Sí tiene solución con ayuda adecuada."
+  },
+  "b4-24": {
+    "Probar para saber cómo se siente": "Probar para saber puede iniciar una adicción.",
+    "Preguntar a un desconocido en internet y creerle todo": "Un desconocido en internet puede dar información falsa.",
+    "No pensar en ello": "No pensar en ello no resuelve las dudas."
+  },
+  "b4-25": {
+    "Probar solo una vez": "Probar una sola vez ya expone al daño y a la dependencia.",
+    "Aceptar para no quedar mal": "Aceptar para no quedar mal pone en riesgo tu salud.",
+    "Decir que sí, pero a escondidas": "Hacerlo a escondidas sigue siendo consumir."
+  },
+  "b4-26": {
+    "Menos de 5 horas": "Menos de 5 horas es muy poco para un adolescente.",
+    "Con 7 horas basta siempre": "Con 7 horas no siempre basta: se recomiendan de 8 a 10.",
+    "Más de 14 horas": "Más de 14 horas es excesivo."
+  },
+  "b4-29": {
+    "Te equivocas": "Sí tiene razón: conocer los riesgos ayuda a decidir mejor."
+  },
+  "b5-01": {
+    "A las costumbres y los roles que una sociedad espera de las personas": "Eso describe el género.",
+    "A los gustos y las preferencias personales de cada individuo": "Eso describe la orientación sexual o las preferencias, no el sexo.",
+    "A la forma de vestir y de comportarse en el entorno social": "Eso describe la expresión de género."
+  },
+  "b5-02": {
+    "Solo con los cromosomas": "El género no depende solo de los cromosomas.",
+    "Solo con las hormonas": "El género no depende solo de las hormonas.",
+    "Con la forma del cuerpo": "El género no se define por la forma del cuerpo."
+  },
+  "b5-05": {
+    "Los roles de género se heredan en los genes": "Los roles de género no se heredan en los genes.",
+    "Los roles de género aparecen con las vitaminas": "Las vitaminas no producen roles de género.",
+    "Los roles de género son iguales en todas las culturas": "Los roles cambian entre culturas y épocas."
+  },
+  "b5-06": {
+    "El Y": "El óvulo no aporta el cromosoma Y.",
+    "Puede ser X o Y": "El óvulo siempre aporta X; el espermatozoide puede aportar X o Y.",
+    "Ninguno": "El óvulo sí aporta un cromosoma sexual."
+  },
+  "b5-07": {
+    "Te equivocas": "Sí tiene razón: así se definen los roles de género."
+  },
+  "b5-08": {
+    "Abstinencia": "La abstinencia es la decisión de no tener relaciones sexuales.",
+    "Anticoncepción": "La anticoncepción evita el embarazo.",
+    "Género": "El género no es el proceso de fecundación."
+  },
+  "b5-09": {
+    "Una enfermedad": "La abstinencia no es una enfermedad.",
+    "Un método que se usa durante la relación": "La abstinencia no es un método que se usa durante la relación.",
+    "Una forma de reproducción": "La abstinencia no es una forma de reproducción."
+  },
+  "b5-10": {
+    "Orientación sexual": "La orientación sexual es la atracción hacia otras personas.",
+    "Reproducción": "La reproducción es el proceso de tener hijos.",
+    "Abstinencia": "La abstinencia es no tener relaciones sexuales."
+  },
+  "b5-11": {
+    "La forma de vestir y de expresarse ante los demás": "Eso describe la expresión de género.",
+    "El conjunto de roles que una sociedad espera de cada persona": "Eso describe los roles de género.",
+    "El proceso de fecundación del óvulo por el espermatozoide": "Eso describe la fecundación."
+  },
+  "b5-15": {
+    "La abstinencia es una obligación de la familia": "No es una obligación de la familia: es una decisión de la persona.",
+    "La abstinencia es una enfermedad": "La abstinencia no es una enfermedad.",
+    "La abstinencia es un método quirúrgico": "La abstinencia no es un método quirúrgico."
+  },
+  "b5-16": {
+    "Hacer lo que dicen los amigos para ser aceptado": "Hacer lo que dicen los amigos no es decidir con responsabilidad.",
+    "No informarse para no tener miedo de las consecuencias": "No informarse aumenta los riesgos.",
+    "Dejar que otra persona decida por mí en todo momento": "Dejar que otra persona decida todo no es responsabilidad propia."
+  },
+  "b5-17": {
+    "Que se puede insistir con cariño hasta que la otra persona acepte": "Insistir hasta que la otra persona acepte es presión.",
+    "Que solo importa lo que quiere una persona y la otra debe aceptar": "Si solo importa una persona, hay coerción.",
+    "Que se acepta por miedo a perder la relación o a que se enojen": "Aceptar por miedo no es una decisión libre."
+  },
+  "b5-18": {
+    "Hacerlo sin informarse, confiando en lo que dicen los amigos o las redes": "Sin información confiable aumentan los riesgos.",
+    "No hablar del tema nunca para evitar problemas con la familia": "No hablar del tema no previene riesgos.",
+    "Confiar en que no pasará nada si es la primera vez que ocurre": "Los riesgos existen también la primera vez."
+  },
+  "b5-21": {
+    "Informarme es peligroso porque da ideas que antes no se tenían": "Informarse en fuentes confiables no es peligroso.",
+    "Informarme debe esperar hasta ser adulto para no confundirse": "No hay que esperar a ser adulto para informarse bien.",
+    "Informarme es lo mismo que decidir sin pensar en las consecuencias": "Informarse ayuda a decidir pensando en las consecuencias."
+  },
+  "b5-22": {
+    "Quedarte callado y aceptar": "Quedarte callado y aceptar no resuelve la presión.",
+    "Ocultarlo a todos": "Ocultarlo a todos te deja sin apoyo.",
+    "Culparte a ti": "Tú no tienes la culpa de que te presionen."
+  },
+  "b5-24": {
+    "A las costumbres de la familia y a las normas de la comunidad": "Eso se relaciona con la dimensión social y cultural.",
+    "A la ropa y los modos de comportarse que se esperan de cada persona": "Eso se relaciona con roles de género.",
+    "A la religión y a los valores que se enseñan en casa": "Eso se relaciona con valores y cultura, no con lo biológico."
+  },
+  "b5-25": {
+    "Solo los cromosomas sexuales y las características del cuerpo": "Eso describe lo biológico.",
+    "Únicamente las hormonas y los órganos que participan en la reproducción": "Eso es solo la parte biológica de la reproducción.",
+    "El color de ojos, el tipo de sangre y otras características heredadas": "Eso son características heredadas, no actitud ni conducta."
+  },
+  "b5-26": {
+    "Los vínculos afectivos": "Los vínculos afectivos sí forman parte del sistema de la sexualidad.",
+    "El género": "El género sí forma parte del sistema de la sexualidad.",
+    "La reproductividad": "La reproductividad sí forma parte del sistema de la sexualidad."
+  },
+  "b5-27": {
+    "El proceso biológico por el cual se une el óvulo con el espermatozoide": "Eso describe la fecundación.",
+    "Las reglas de la escuela y de la familia para convivir": "Las reglas no son vínculos afectivos.",
+    "Los músculos y órganos que participan en la reproducción": "Los músculos y órganos no son vínculos afectivos."
+  },
+  "b5-28": {
+    "El deseo de ser aceptado y querido por las demás personas": "Querer ser aceptado se relaciona con los vínculos afectivos.",
+    "Una enfermedad que afecta los órganos del aparato reproductor": "No es una enfermedad.",
+    "Un método anticonceptivo que se usa antes de la relación sexual": "No es un método anticonceptivo."
+  },
+  "b6-01": {
+    "Un dato comprobado por la ciencia que describe a todas las personas": "Un estereotipo no es un dato comprobado.",
+    "Una ley que obliga a hombres y mujeres a comportarse igual": "Un estereotipo no es una ley.",
+    "Una enfermedad que se contagia por convivir con otras personas": "Un estereotipo no se contagia como una enfermedad."
+  },
+  "b6-02": {
+    "Un descubrimiento científico que se comprueba con experimentos": "Un mito no se comprueba con experimentos.",
+    "Una opinión demostrada con datos y con estudios confiables": "Un mito no está demostrado con datos.",
+    "Una enfermedad que se transmite entre las personas por contacto": "Un mito no es una enfermedad."
+  },
+  "b6-08": {
+    "Las mujeres no pueden trabajar fuera de casa porque deben cuidar a la familia": "Las mujeres sí pueden trabajar fuera de casa.",
+    "Las mujeres nunca pueden decidir por sí mismas sin la opinión de un hombre": "Las mujeres pueden decidir por sí mismas.",
+    "Las mujeres deben depender siempre de los hombres para estar seguras": "Las mujeres no tienen que depender de los hombres."
+  },
+  "b6-09": {
+    "Las mujeres no pueden dirigir porque les falta carácter para mandar": "No les falta carácter: hay barreras que limitan su acceso.",
+    "A las mujeres solo les interesa la familia y no quieren más responsabilidades": "No es cierto que solo les interese la familia.",
+    "Los cargos importantes son solo para hombres porque así ha sido siempre": "Que haya sido así antes no lo hace justo."
+  },
+  "b6-10": {
+    "Características del cuerpo que distinguen a los hombres de las mujeres": "Eso describe el sexo biológico.",
+    "Enfermedades que se transmiten por el contacto entre personas": "Los roles de género no son enfermedades.",
+    "Leyes de la escuela que organizan los grupos de hombres y mujeres": "Los roles de género no son leyes de la escuela."
+  },
+  "b6-11": {
+    "Les da más oportunidades de estudiar y de crecer profesionalmente": "Ese pensamiento limita sus oportunidades.",
+    "Hace que todos en la casa compartan las tareas de manera justa": "Si el cuidado fuera compartido, sí se repartirían las tareas.",
+    "No tiene ningún efecto en su vida ni en la de su familia": "Sí tiene efectos en su vida y en la de su familia."
+  },
+  "b6-14": {
+    "El acoso solo ocurre de noche": "El acoso puede ocurrir a cualquier hora.",
+    "El acoso es un halago": "El acoso no es un halago.",
+    "El acoso se arregla con ignorar a todos": "Ignorar a todos no resuelve el acoso."
+  },
+  "b6-15": {
+    "Aplicar la ley": "Culpar a la víctima no es aplicar la ley.",
+    "Cuidar a la persona": "Culpar a alguien no es cuidar.",
+    "Resolver el problema": "Culpar a la víctima no resuelve el problema."
+  },
+  "b6-16": {
+    "Verbales": "Las conductas verbales usan palabras.",
+    "Físicas": "Las conductas físicas implican contacto.",
+    "Virtuales": "Las virtuales ocurren por medios digitales."
+  },
+  "b6-17": {
+    "No verbales": "Las no verbales son gestos, miradas o dibujos.",
+    "Físicas": "Las conductas físicas implican contacto.",
+    "Virtuales": "Las virtuales ocurren por medios digitales."
+  },
+  "b6-18": {
+    "Verbales": "Las verbales usan palabras.",
+    "No verbales": "Las no verbales son gestos, miradas o dibujos.",
+    "Virtuales": "Las virtuales ocurren por medios digitales."
+  },
+  "b6-19": {
+    "Verbales": "Las verbales usan palabras habladas o escritas cara a cara.",
+    "Físicas": "Las físicas implican contacto.",
+    "No verbales": "Las no verbales son gestos, miradas o dibujos."
+  },
+  "b6-22": {
+    "Guardar silencio para que el problema se olvide con el tiempo": "Guardar silencio no resuelve el problema.",
+    "Responder con violencia para que no vuelvan a molestarte": "Responder con violencia genera más violencia.",
+    "Hacer como si no pasara nada y esperar a que se resuelva solo": "Esperar sin hacer nada no lo resuelve."
+  },
+  "b6-23": {
+    "Que hombres y mujeres sean idénticos y hagan exactamente lo mismo": "Igualdad no significa ser idénticos, sino tener los mismos derechos.",
+    "Que los hombres sean superiores y tengan más derechos que las mujeres": "Los hombres no son superiores.",
+    "Que las mujeres sean superiores y tengan más derechos que los hombres": "Las mujeres no son superiores: la igualdad es para todas las personas."
+  },
+  "b6-26": {
+    "Solo la educación en las escuelas, porque las demás no sirven": "Las demás actividades también sirven.",
+    "Solo las leyes, porque la educación no cambia las costumbres": "La educación sí cambia las costumbres.",
+    "Ninguna, porque la igualdad ya se logró y no hace falta nada": "La igualdad aún no se ha logrado por completo."
+  },
+  "b6-28": {
+    "Te equivocas": "Sí tiene razón: acceder a la educación es una acción por la igualdad."
+  },
+  "b7-01": {
+    "Que solo una persona decida y la otra obedezca sin opinar": "Compartir la responsabilidad significa decidir entre las dos personas.",
+    "Que nadie se informe para evitar preocuparse por las consecuencias": "No informarse aumenta los riesgos.",
+    "Que la responsabilidad sea solo de las mujeres en toda circunstancia": "La responsabilidad no es solo de las mujeres."
+  },
+  "b7-04": {
+    "Los juguetes tienen género por naturaleza": "Los juguetes no tienen género por naturaleza.",
+    "Solo los niños deben aprender a construir": "Cualquier persona puede aprender a construir.",
+    "Los juegos de niñas no sirven para aprender": "Todos los juegos pueden enseñar algo."
+  },
+  "b7-05": {
+    "Te equivocas": "Sí tiene razón: liderar y cuidar no dependen del sexo."
+  },
+  "b7-06": {
+    "Dejando todo el trabajo de cuidados a las mujeres, como se ha hecho siempre": "Dejar el cuidado solo a las mujeres mantiene la desigualdad.",
+    "Dejando que cada familia lo resuelva sin cambiar ninguna regla ni política": "Sin cambiar reglas ni políticas el problema sigue.",
+    "Evitando hablar del tema para no generar conflictos en las familias": "Evitar hablar del tema no lo resuelve."
+  },
+  "b7-07": {
+    "Aceptarlo porque así es en muchas familias y no se puede cambiar": "Que sea común no significa que no se pueda cambiar.",
+    "Dar más libertad al hijo y menos a la hija para protegerla": "Dar más libertad a uno y menos a otra no es igualdad.",
+    "Prohibirle la vida social a los dos, sin hablar ni dar explicaciones": "Prohibirles a los dos sin hablar no aplica la igualdad."
+  },
+  "b7-08": {
+    "Dejar todo igual porque así lo ha decidido la madre": "Que lo decida la madre no hace justo el reparto.",
+    "Que el hijo no haga nunca tareas para que pueda descansar": "No hacer tareas tampoco es justo para el resto.",
+    "Que la hija haga más porque es mujer y aprende más rápido": "Ser mujer no significa saber más de tareas del hogar."
+  },
+  "b7-09": {
+    "Unirse a las burlas para que el grupo también lo acepte a uno": "Unirse a las burlas lastima al compañero.",
+    "Quedarse callado y alejarse para no meterse en problemas": "Callarse deja solo al compañero.",
+    "Burlarse también para no quedar mal con los demás compañeros": "Burlarse también es participar en la agresión."
+  },
+  "b7-10": {
+    "Reírte con ellos para no pelear ni quedar mal con el grupo": "Reírte refuerza los comentarios sexistas.",
+    "Compartir los comentarios con otras personas para que se enteren": "Compartir esos comentarios los difunde.",
+    "No hacer nada, porque son solo bromas y no le hacen daño a nadie": "Los comentarios degradantes sí hacen daño."
+  },
+  "b7-12": {
+    "Aceptar que así deben ser todas las relaciones entre adolescentes": "No todas las relaciones son así: la sana es equitativa.",
+    "Obedecer en todo para evitar problemas y que no haya peleas": "Obedecer en todo mantiene el control.",
+    "Guardarlo en secreto para que nadie se entere de lo que pasa": "Guardarlo en secreto deja a la persona sin apoyo."
+  },
+  "b7-13": {
+    "Valoro y respeto las necesidades de otros": "Este principio trata de respetar a los demás.",
+    "Si no puedo resolver las cosas, busco ayuda": "Aquí no se pide ayuda: la persona controla su impulso.",
+    "Conozco las consecuencias": "Aquí no se trata de conocer consecuencias, sino de controlar el impulso."
+  },
+  "b7-14": {
+    "Manejo de forma positiva mis emociones": "Manejar emociones no es lo que describe avisar dónde estás.",
+    "No obligo a nadie a hacer algo que no quiere": "Aquí nadie obliga a nadie.",
+    "Valoro mis necesidades": "Aquí no se habla de las propias necesidades, sino del efecto en otros."
+  },
+  "b7-15": {
+    "Sé controlar mis impulsos": "Aquí no se trata de controlar un impulso, sino de respetar a la pareja.",
+    "Mis decisiones pueden afectar a otros": "Aquí no se habla del efecto de las decisiones.",
+    "Conozco las consecuencias": "Aquí no se habla de conocer las consecuencias."
+  },
+  "b7-16": {
+    "Si no puedo resolver las cosas por mí mismo, busco ayuda con alguien de confianza": "Aquí no se pide ayuda.",
+    "Manejo mis emociones y pienso antes de actuar en cada situación": "Manejar emociones no describe parar al notar incomodidad.",
+    "Valoro mis necesidades, como mi salud mental y mi autocuidado": "Aquí no se habla de las propias necesidades, sino de las de la otra persona."
+  },
+  "b7-17": {
+    "Mis decisiones pueden afectar a otros": "Aquí no se habla del efecto en otras personas, sino de conocer las consecuencias.",
+    "Valoro mis necesidades": "Aquí no se habla de las propias necesidades.",
+    "No permito que alguien ponga en riesgo mi bienestar": "Aquí no se habla de que alguien ponga en riesgo tu bienestar."
+  },
+  "b7-18": {
+    "Sé controlar mis impulsos": "Aquí no se trata de controlar un impulso.",
+    "Conozco las consecuencias": "Aquí no se trata de conocer consecuencias, sino de pedir ayuda.",
+    "Manejo de forma positiva mis emociones": "Aquí no se trata de manejar emociones, sino de buscar ayuda."
+  },
+  "b7-19": {
+    "Mis decisiones pueden afectar a otras personas y a mí mismo": "Aquí se habla de las propias necesidades, no del efecto en otros.",
+    "Si no puedo resolver las cosas por mí mismo, busco ayuda": "Aquí no se pide ayuda.",
+    "Valoro y respeto las necesidades de otras personas también": "Aquí se valoran las propias necesidades, no las de otros."
+  },
+  "b7-22": {
+    "Perder la memoria": "Las ITS no causan pérdida de memoria como riesgo directo.",
+    "Un resfriado": "Un resfriado no es riesgo de una relación sexual.",
+    "Ninguno": "Sí hay riesgo: las ITS."
+  },
+  "b7-23": {
+    "Solo cambia el peso corporal durante los meses del embarazo": "Un embarazo cambia mucho más que el peso.",
+    "Solo cambia el humor de la persona durante esos meses": "Un embarazo cambia mucho más que el humor.",
+    "No cambia nada si la familia tiene dinero suficiente": "Aunque haya dinero, el proyecto de vida cambia."
+  },
+  "b7-25": {
+    "Decidir rápido y sin pensar para no arrepentirse después de dudar": "Decidir rápido sin pensar aumenta el riesgo.",
+    "Hacer lo que hacen los demás para sentirse parte del grupo": "Hacer lo que hacen los demás no es decidir por ti.",
+    "Dejar que otra persona decida por ti para no equivocarte": "Dejar que otro decida le quita el control a tu vida."
+  },
+  "b8-01": {
+    "Un medicamento que cura las infecciones del aparato reproductor": "Un anticonceptivo no cura infecciones.",
+    "Una vitamina que ayuda a que el cuerpo sea más fértil": "Un anticonceptivo no es una vitamina.",
+    "Un método para aumentar la fertilidad y lograr un embarazo": "Aumentar la fertilidad es lo contrario."
+  },
+  "b8-02": {
+    "Sigue a la vejez": "La vejez es una etapa muy posterior.",
+    "Es antes del nacimiento": "Antes del nacimiento es la etapa prenatal.",
+    "Es después de la juventud": "Después de la juventud viene la adultez."
+  },
+  "b8-04": {
+    "Te equivocas": "Sí tiene razón: un médico especialista orienta mejor."
+  },
+  "b8-05": {
+    "Naturales": "Los métodos naturales no usan cirugía.",
+    "De barrera": "Los de barrera bloquean el paso de los espermatozoides.",
+    "De emergencia": "Los de emergencia se usan después de la relación."
+  },
+  "b8-06": {
+    "Hormonales": "Los hormonales usan hormonas.",
+    "Quirúrgicos": "Los quirúrgicos requieren cirugía.",
+    "Naturales": "Los naturales no usan objetos como barrera."
+  },
+  "b8-07": {
+    "De barrera": "Los de barrera impiden el paso físico de los espermatozoides.",
+    "Definitivos": "Los definitivos requieren cirugía.",
+    "Naturales": "Los naturales no usan hormonas."
+  },
+  "b8-08": {
+    "Quirúrgicos": "Los quirúrgicos requieren cirugía.",
+    "Hormonales": "Los hormonales usan hormonas.",
+    "De barrera": "Los de barrera usan un objeto como el condón."
+  },
+  "b8-11": {
+    "Te equivocas": "Sí tiene razón: así es el DIU."
+  },
+  "b8-12": {
+    "Elimina los espermatozoides": "La píldora no elimina espermatozoides.",
+    "Corta las trompas": "Cortar las trompas es una cirugía.",
+    "Mata las bacterias": "La píldora no mata bacterias."
+  },
+  "b8-13": {
+    "Cada día": "El parche no se cambia cada día.",
+    "Cada año": "Cada año sería muy tarde para el parche.",
+    "Cada hora": "No se cambia cada hora."
+  },
+  "b8-14": {
+    "Todos los días": "Eso sería una pastilla, no la inyección.",
+    "Una vez en la vida": "La inyección debe repetirse.",
+    "Cada hora": "No se aplica cada hora."
+  },
+  "b8-15": {
+    "En el estómago": "El anillo no va en el estómago.",
+    "En el pene": "El anillo no se coloca en el pene.",
+    "En el oído": "El anillo no se coloca en el oído."
+  },
+  "b8-16": {
+    "Evita la ovulación al cambiar las hormonas de la mujer": "Eso lo hacen los métodos hormonales.",
+    "Elimina los espermatozoides con una sustancia química": "Eso lo hacen los espermicidas.",
+    "Corta las trompas para que el óvulo no pueda pasar": "Eso describe una cirugía."
+  },
+  "b8-17": {
+    "Los espermicidas hacen que el óvulo salga": "Los espermicidas no hacen que salga el óvulo.",
+    "Los espermicidas curan infecciones": "Los espermicidas no curan infecciones.",
+    "Los espermicidas alargan la vida de los espermatozoides": "Los espermicidas no alargan la vida de los espermatozoides."
+  },
+  "b8-18": {
+    "Las trompas de Falopio": "Las trompas de Falopio se ligan en las mujeres.",
+    "Los uréteres": "Los uréteres llevan orina de los riñones a la vejiga.",
+    "Los bronquios": "Los bronquios son parte de los pulmones."
+  },
+  "b8-19": {
+    "Vasectomía": "La vasectomía se hace en los hombres.",
+    "Histerectomía": "La histerectomía es la extirpación del útero.",
+    "Cesárea": "La cesárea es una forma de parto."
+  },
+  "b8-22": {
+    "Se puede usar varias veces si se lava": "El condón no se debe lavar ni reutilizar.",
+    "Solo se reutiliza si no se rompió": "Aunque no se haya roto, no se reutiliza.",
+    "Dura una semana": "El condón se usa una sola vez."
+  },
+  "b8-23": {
+    "Es la mejor opción para usar todos los días de la semana": "No debe usarse todos los días.",
+    "Previene las ITS igual que lo hace el condón": "No previene ITS.",
+    "Es un método natural que no contiene hormonas": "Sí contiene hormonas."
+  },
+  "b8-24": {
+    "La píldora": "La píldora no protege de las ITS.",
+    "El parche": "El parche no protege de las ITS.",
+    "La inyección": "La inyección no protege de las ITS."
+  },
+  "b8-27": {
+    "El condón masculino (13 embarazos por cada 100 mujeres al año)": "El condón masculino falla 13 veces por cada 100 en uso típico.",
+    "La píldora (7 embarazos por cada 100 mujeres al año)": "La píldora falla 7 veces por cada 100 en uso típico.",
+    "Los espermicidas (hasta 28 embarazos por cada 100 mujeres al año)": "Los espermicidas fallan hasta 28 veces por cada 100."
+  },
+  "b8-30": {
+    "Usarlo dos veces para tener más protección entre relaciones": "Un condón no se usa dos veces.",
+    "Guardarlo al sol para que se mantenga en buen estado": "Guardarlo al sol lo daña.",
+    "Usarlo sin revisar la fecha de caducidad ni el empaque": "Hay que revisar la fecha de caducidad y el empaque."
+  },
+  "b9-01": {
+    "Enfermedades que solo se contagian por el aire y por compartir el salón": "Las ITS no se contagian por el aire.",
+    "Alergias de la piel que aparecen por usar ropa o jabones nuevos": "Una alergia no es una ITS.",
+    "Deficiencias de vitaminas que se corrigen con una mejor alimentación": "Una deficiencia de vitaminas no es una ITS."
+  },
+  "b9-03": {
+    "Lavarse las manos y el cuerpo con jabón después de cada relación": "Lavarse después de la relación no previene las ITS.",
+    "Tomar vitaminas y comer sano para fortalecer las defensas": "Comer sano no previene las ITS.",
+    "Usar pastillas anticonceptivas de manera regular cada mes": "Las pastillas anticonceptivas no previenen las ITS."
+  },
+  "b9-06": {
+    "Los jóvenes están protegidos por su edad": "La edad no protege de las ITS.",
+    "Solo se contagian los adultos": "Las ITS también afectan a jóvenes.",
+    "Las ITS no existen en adolescentes": "Las ITS sí existen en adolescentes."
+  },
+  "b9-07": {
+    "Un virus": "La sífilis la causa una bacteria, no un virus.",
+    "Un piojo": "Un piojo causa las ladillas.",
+    "Un hongo del pan": "La sífilis no la causa un hongo del pan."
+  },
+  "b9-08": {
+    "Un virus": "La gonorrea es bacteriana.",
+    "Un protista": "Un protista causa la tricomoniasis.",
+    "Un piojo": "Los piojos causan ladillas, no gonorrea."
+  },
+  "b9-09": {
+    "Caries": "El VPH no causa caries.",
+    "Fracturas": "El VPH no causa fracturas.",
+    "Anemia": "El VPH no causa anemia."
+  },
+  "b9-10": {
+    "Una bacteria": "El herpes lo causa un virus, no una bacteria.",
+    "Un protista": "Un protista causa la tricomoniasis.",
+    "Un parásito del intestino": "No es un parásito del intestino."
+  },
+  "b9-11": {
+    "Una bacteria del intestino": "El VIH es un virus, no una bacteria.",
+    "Un piojo": "No es un piojo.",
+    "Una vitamina": "No es una vitamina."
+  },
+  "b9-12": {
+    "Un virus": "La tricomoniasis la causa un protista, no un virus.",
+    "Una bacteria": "No la causa una bacteria.",
+    "Un hongo": "No la causa un hongo."
+  },
+  "b9-13": {
+    "Virus": "Las ladillas no las causa un virus.",
+    "Bacterias": "Las ladillas no las causan bacterias.",
+    "Protistas": "Las ladillas no las causan protistas."
+  },
+  "b9-14": {
+    "El herpes": "El herpes es viral.",
+    "El VIH": "El VIH es viral.",
+    "El VPH": "El VPH es viral."
+  },
+  "b9-21": {
+    "El sida desaparece solo con el paso del tiempo, sin necesidad de tratamiento": "El sida no desaparece solo.",
+    "El sida solo afecta a los adultos mayores y nunca a los jóvenes": "El sida afecta a personas de cualquier edad.",
+    "El sida se cura por completo con vitaminas y una buena alimentación": "Las vitaminas no curan el sida."
+  },
+  "b9-22": {
+    "Alrededor de 20 %": "20 % sería una eficacia muy baja.",
+    "Alrededor de 50 %": "50 % sería una eficacia baja.",
+    "100 %": "Ningún método es 100 % seguro."
+  },
+  "b9-23": {
+    "La píldora": "La píldora no protege contra ITS.",
+    "El DIU": "El DIU no protege contra ITS.",
+    "La píldora de emergencia": "La píldora de emergencia no protege contra ITS."
+  },
+  "b9-24": {
+    "Solo la píldora anticonceptiva, tomada todos los días": "La píldora no previene ITS.",
+    "Solo el parche anticonceptivo, usado de forma correcta": "El parche no previene ITS.",
+    "Ninguna, porque no existe un método que haga las dos cosas": "Sí existe: la abstinencia o el condón."
+  },
+  "b9-25": {
+    "Las ladillas": "Las ladillas no causan esas complicaciones al bebé.",
+    "La tricomoniasis": "La tricomoniasis no causa ceguera ni sordera.",
+    "El resfriado común": "El resfriado común no es una ITS."
+  },
+  "b9-28": {
+    "Confiar en que no pasará nada": "Confiar en que no pasará nada es un riesgo.",
+    "Usar la píldora de emergencia como método habitual": "La píldora de emergencia no es un método habitual.",
+    "Preguntar solo a los amigos": "Los amigos no siempre dan información confiable."
+  },
+  "b10-01": {
+    "Azúcar, sal, aceite, agua, pan y otros alimentos de la cocina": "Azúcar, sal y aceite son alimentos o ingredientes, no los cinco componentes nutrimentales.",
+    "Calorías, frío, calor, sed y hambre, entre otras sensaciones": "Calorías, frío o calor no son componentes nutrimentales.",
+    "Fibras, hojas, raíces, tallos y flores de las plantas comestibles": "Fibras, hojas o raíces son partes de plantas, no los cinco componentes."
+  },
+  "b10-02": {
+    "Dulces, refrescos y frituras que se venden en la tienda escolar": "Dulces, refrescos y frituras no forman un grupo del Plato del Bien Comer.",
+    "Carnes, lácteos y grasas de origen animal y vegetal": "Esa lista mezcla alimentos, no los tres grupos del plato.",
+    "Pan, tortillas, papas y otros alimentos de harina refinada": "Pan, tortillas y papas son solo parte del grupo de cereales."
+  },
+  "b10-03": {
+    "Verduras y frutas frescas, con muy pocas grasas y azúcares": "Esa descripción corresponde a una dieta con más frutas y verduras.",
+    "Agua natural y alimentos ricos en fibra y en vitaminas": "La dieta 1 no tiene agua natural ni fibra como base.",
+    "Solo proteínas, como carne, huevo y leguminosas": "La dieta 1 no tiene solo proteínas."
+  },
+  "b10-04": {
+    "Porque tiene más azúcar": "Más azúcar no hace más balanceada una dieta.",
+    "Porque no tiene proteínas": "La dieta 2 sí tiene proteínas: pollo, leche y yogur.",
+    "Porque solo tiene líquidos": "La dieta 2 tiene alimentos sólidos además de líquidos."
+  },
+  "b10-06": {
+    "Cualquier anuncio": "Un anuncio busca vender, no orientar.",
+    "Un compañero que lo vio en redes": "Un compañero no es una fuente confiable.",
+    "Nadie": "Sí hay quien orienta: un médico o un nutriólogo."
+  },
+  "b10-07": {
+    "598": "598 kcal es la suma de la dieta 2.",
+    "1 500": "1 500 kcal no corresponde a la suma de la dieta 1.",
+    "3 200": "3 200 kcal no corresponde a la suma de la dieta 1."
+  },
+  "b10-08": {
+    "2 631": "2 631 kcal es la suma de la dieta 1.",
+    "1 200": "1 200 kcal no corresponde a la suma de la dieta 2.",
+    "340": "340 kcal no corresponde a la suma de la dieta 2."
+  },
+  "b10-09": {
+    "Se consume menos energía de la que se quema": "Si se consume menos energía de la que se quema, se baja de peso.",
+    "Se toma mucha agua": "Tomar agua no produce obesidad.",
+    "Se duerme bien": "Dormir bien no produce obesidad."
+  },
+  "b10-11": {
+    "200": "200 kcal no es la diferencia entre 3 200 y 2 200.",
+    "2 000": "2 000 kcal no es la diferencia entre 3 200 y 2 200.",
+    "5 400": "5 400 kcal sale de sumar los dos valores en lugar de restarlos."
+  },
+  "b10-13": {
+    "Esa tabla aplica a cualquier edad, así que todos deben comer lo mismo": "Esa tabla es de adultos y no aplica igual a todas las edades.",
+    "Hay que comer siempre 4 500 calorías para estar sano y fuerte": "Comer siempre 4 500 calorías no es lo sano.",
+    "No importan las calorías que se consumen mientras se coma sano": "Las calorías también importan, no solo que el alimento sea sano."
+  },
+  "b10-14": {
+    "Porque comen más rápido y por eso necesitan más energía": "Comer más rápido no explica una mayor necesidad de calorías.",
+    "Porque son más altos siempre, sin importar su edad ni su actividad": "No siempre son más altos: depende de la persona, su edad y actividad.",
+    "Porque duermen menos horas y gastan más energía en la noche": "Dormir menos no es la razón del mayor gasto de energía."
+  },
+  "b10-15": {
+    "El color del cabello": "El color del cabello no influye en la obesidad.",
+    "El tamaño de los zapatos": "El tamaño de los zapatos no influye en la obesidad.",
+    "El idioma": "El idioma no influye en la obesidad."
+  },
+  "b10-17": {
+    "No produce sangre suficiente para llevar el oxígeno al cuerpo": "Eso describe un problema de la sangre, no la diabetes.",
+    "Digiere los alimentos demasiado rápido y no absorbe nada": "La diabetes no es digerir muy rápido.",
+    "Produce demasiada saliva y la mezcla con los alimentos": "La diabetes no se relaciona con la saliva."
+  },
+  "b10-19": {
+    "Hacer ejercicio todos los días durante al menos una hora": "Hacer ejercicio diario es lo contrario del sedentarismo.",
+    "Comer solo frutas y verduras en todas las comidas del día": "Comer frutas y verduras no es sedentarismo.",
+    "Dormir bien y descansar las horas que el cuerpo necesita": "Dormir bien no es sedentarismo."
+  },
+  "b10-20": {
+    "Un exceso de insulina que aparece en la saliva después de comer": "La resistencia a la insulina no es un exceso en la saliva.",
+    "Una vitamina que ayuda a que la glucosa llegue a los músculos": "La insulina no es una vitamina.",
+    "Un ejercicio que se hace para bajar de peso de forma rápida": "La resistencia a la insulina no es un ejercicio."
+  },
+  "b10-21": {
+    "La edad no influye en nada, solo importa la alimentación": "La edad sí influye en la regulación del azúcar.",
+    "Solo afecta a los bebés, porque todavía no regulan el azúcar": "No afecta solo a los bebés.",
+    "La diabetes desaparece sola con los años, al envejecer el cuerpo": "La diabetes no desaparece sola con los años."
+  },
+  "b10-22": {
+    "Solo aparece en la infancia": "No aparece solo en la infancia.",
+    "Solo aparece en quienes comen verduras": "Comer verduras no causa diabetes.",
+    "No tiene relación con la alimentación": "Sí tiene relación con la alimentación."
+  },
+  "b10-24": {
+    "Microgramos (mcg)": "La vitamina C se mide en miligramos.",
+    "Kilogramos (kg)": "Los kilogramos son demasiado grandes para una vitamina.",
+    "Litros (L)": "Los litros miden volumen, no cantidad de vitamina."
+  },
+  "b10-25": {
+    "Miligramos (mg)": "La vitamina A se mide en microgramos.",
+    "Kilogramos (kg)": "Los kilogramos son demasiado grandes para una vitamina.",
+    "Gramos (g)": "Los gramos son demasiado grandes para la vitamina A."
+  },
+  "b10-26": {
+    "Aceite": "El aceite no es fuente de vitamina C.",
+    "Sal": "La sal no es fuente de vitamina C.",
+    "Tortilla": "La tortilla no es buena fuente de vitamina C."
+  },
+  "b10-27": {
+    "Frutas": "Las frutas no son la fuente principal de B12.",
+    "Cereales": "Los cereales no son la fuente principal de B12.",
+    "Aceites": "Los aceites no son la fuente principal de B12."
+  },
+  "b10-28": {
+    "Sal y azúcar": "La sal y el azúcar no aportan vitamina A.",
+    "Refresco": "El refresco no aporta vitamina A.",
+    "Pan blanco": "El pan blanco no aporta vitamina A."
+  },
+  "b10-29": {
+    "Refrescos": "Los refrescos no aportan vitamina K.",
+    "Aceites refinados": "Los aceites refinados no son buena fuente de vitamina K.",
+    "Pan dulce": "El pan dulce no aporta vitamina K."
+  },
+  "b10-31": {
+    "La C": "La vitamina C es el ácido ascórbico.",
+    "La K": "La vitamina K es la filoquinona.",
+    "La B12": "La B12 es la cobalamina."
+  },
+  "b10-32": {
+    "Las vitaminas aportan más calorías que el azúcar": "Las vitaminas no aportan calorías.",
+    "Las vitaminas sustituyen al agua": "Las vitaminas no sustituyen al agua.",
+    "Las vitaminas solo sirven en adultos": "Las vitaminas sirven a personas de todas las edades."
+  },
+  "b11-01": {
+    "Porque los refrescos hidratan mejor que el agua": "Los refrescos no hidratan mejor: aportan mucha azúcar.",
+    "Porque el agua tiene más calorías": "El agua no tiene calorías.",
+    "No hay ninguna diferencia": "Sí hay diferencia: el azúcar y las calorías."
+  },
+  "b11-04": {
+    "Huesos más fuertes": "Los refrescos no fortalecen los huesos.",
+    "Mayor estatura": "Los refrescos no aumentan la estatura.",
+    "Mejor digestión": "Los refrescos no mejoran la digestión."
+  },
+  "b11-05": {
+    "Crecerá más rápido": "Con menos calcio no crecerá más rápido.",
+    "No pasa nada, el calcio no sirve en la infancia": "El calcio sí sirve en la infancia para crecer.",
+    "Tendrá más energía": "Los refrescos no dan energía sana."
+  },
+  "b11-06": {
+    "Mayor estatura": "No aumenta la estatura: aumenta el riesgo de fracturas.",
+    "Más masa muscular": "No aumenta la masa muscular.",
+    "Mejor visión": "No mejora la visión."
+  },
+  "b11-07": {
+    "Los refrescos hidratan mejor porque tienen sabor": "Los refrescos no hidratan mejor por tener sabor.",
+    "El agua no hidrata, solo los jugos": "El agua sí hidrata.",
+    "No importa qué se tome": "Sí importa qué se tome."
+  },
+  "b11-08": {
+    "Te equivocas": "Sí tiene razón: el agua ayuda a funciones como la digestión."
+  },
+  "b11-09": {
+    "Estatura dividida entre el peso": "Esa fórmula está invertida.",
+    "Peso multiplicado por la estatura": "El IMC no se obtiene multiplicando.",
+    "Peso dividido entre la estatura, sin elevarla al cuadrado": "Falta elevar la estatura al cuadrado."
+  },
+  "b11-11": {
+    "3.20": "3.20 sale de multiplicar 1.60 × 2, no de elevar al cuadrado.",
+    "1.60": "1.60 es la estatura sin elevarla al cuadrado.",
+    "0.256": "0.256 se corrió un lugar el punto decimal."
+  },
+  "b11-12": {
+    "40.0": "40.0 sale de dividir 60 entre 1.5 sin elevar al cuadrado.",
+    "90.0": "90.0 sale de multiplicar 60 × 1.5.",
+    "30.0": "30.0 no corresponde a 60 ÷ 1.5²."
+  },
+  "b11-13": {
+    "40.0": "40.0 sale de dividir 70 entre 1.75 sin elevar al cuadrado.",
+    "12.2": "12.2 no corresponde a 70 ÷ 1.75².",
+    "52.5": "52.5 no corresponde a 70 ÷ 1.75²."
+  },
+  "b11-14": {
+    "30.0": "30.0 sale de dividir 45 entre 1.5 sin elevar al cuadrado.",
+    "67.5": "67.5 sale de multiplicar 45 × 1.5.",
+    "10.0": "10.0 no corresponde a 45 ÷ 1.5²."
+  },
+  "b11-17": {
+    "Exactamente cuánta grasa tiene una persona": "El IMC no mide la grasa exacta.",
+    "Si una persona es buena o mala": "El IMC no dice si alguien es buena o mala persona.",
+    "Qué enfermedades tendrá": "El IMC no predice qué enfermedades tendrá."
+  },
+  "b11-19": {
+    "El músculo no pesa": "El músculo sí pesa.",
+    "El IMC solo mide la estatura": "El IMC usa peso y estatura.",
+    "Las personas atléticas no tienen peso": "Las personas atléticas sí tienen peso."
+  },
+  "b11-20": {
+    "Mirando a la persona": "Mirar a la persona no mide la grasa con precisión.",
+    "Preguntando a los compañeros": "Preguntar a los compañeros no es un método confiable.",
+    "Pesándose cada hora": "Pesarse cada hora no mide el exceso de grasa."
+  },
+  "b11-21": {
+    "El IMC siempre acierta": "El IMC no siempre acierta.",
+    "Si es alto, no hay que hacer nada": "Un IMC alto es motivo de revisión con un especialista.",
+    "El IMC mide el músculo y no el peso": "El IMC no mide el músculo en lugar del peso."
+  },
+  "b11-23": {
+    "5 minutos a la semana": "5 minutos a la semana es muy poco.",
+    "Solo los fines de semana": "Hay que moverse todos los días, no solo en fin de semana.",
+    "Ninguna si se come sano": "Comer sano no sustituye la actividad física."
+  },
+  "b11-25": {
+    "Comer verduras y frutas": "Comer verduras y frutas protege la salud.",
+    "Tomar agua simple": "Tomar agua simple protege la salud.",
+    "Comer porciones moderadas": "Las porciones moderadas protegen la salud."
+  },
+  "b11-26": {
+    "El aislamiento social": "El aislamiento es un factor de riesgo.",
+    "El estrés crónico sin control": "El estrés crónico es un factor de riesgo.",
+    "La vida sedentaria": "La vida sedentaria es un factor de riesgo."
+  },
+  "b11-27": {
+    "Son lo mismo": "No son lo mismo: uno aumenta y el otro disminuye la probabilidad.",
+    "El de riesgo siempre causa una enfermedad": "Un factor de riesgo no siempre causa la enfermedad.",
+    "El protector solo sirve en adultos": "El factor protector sirve a todas las edades."
+  },
+  "b11-30": {
+    "Moverse solo sirve para bajar de peso": "Moverse sirve además para la salud del corazón y de los huesos.",
+    "La actividad física hace daño a la salud": "La actividad física protege la salud.",
+    "Comer sano reemplaza dormir": "Comer sano no reemplaza dormir."
+  },
+  "b11-31": {
+    "Frutas y verduras frescas": "Juan no comía frutas y verduras frescas antes de cambiar.",
+    "Carnes magras y granos integrales": "Las carnes magras y los granos integrales son más saludables.",
+    "Solo agua y fruta": "Solo agua y fruta no describe su alimentación."
+  },
+  "b11-32": {
+    "Hipertensión pulmonar y cáncer de mama": "Esas enfermedades no son las relacionadas con sus hábitos.",
+    "Escorbuto y ceguera nocturna": "El escorbuto y la ceguera nocturna vienen de falta de vitaminas.",
+    "Ninguna": "Sí podía enfermar si no cambiaba sus hábitos."
+  },
+  "b11-33": {
+    "Dejó de comer por completo": "Dejar de comer no es un cambio sano.",
+    "Solo tomó vitaminas": "Solo tomar vitaminas no cambia los hábitos.",
+    "Se cambió de médico": "Cambiar de médico no es un cambio de hábitos."
+  },
+  "b11-34": {
+    "Frituras y dulces": "Frituras y dulces no son botana saludable.",
+    "Refresco de dieta": "El refresco de dieta no es una botana saludable.",
+    "Pan dulce": "El pan dulce no es una botana saludable."
+  },
+  "b11-35": {
+    "Cambiar todo de golpe": "Cambiar todo de golpe es difícil de sostener.",
+    "Ignorar los gustos de la persona": "Hay que considerar los gustos de la persona.",
+    "Esperar a enfermarse": "Esperar a enfermarse es tarde."
+  },
+  "b11-37": {
+    "3 días": "3 días no bastan para que un hábito se asiente.",
+    "1 día": "Un día no forma un hábito.",
+    "1 año": "No hace falta un año: bastan unos 30 días."
+  },
+  "b11-38": {
+    "Te equivocas": "Sí tiene razón: Juan se siente mejor tras sus cambios."
+  },
+  "b11-39": {
+    "Solo en los libros de texto": "No solo en los libros de texto.",
+    "Solo en el consultorio médico": "No solo en el consultorio médico.",
+    "En ningún lugar": "Sí se observa en medios y publicidad."
+  },
+  "b11-41": {
+    "Porque un solo alimento tiene todos los nutrimentos": "Ningún alimento tiene todos los nutrimentos.",
+    "Porque así se come más": "No se trata de comer más.",
+    "Para gastar menos": "Variar no es para gastar menos."
+  },
+  "b11-42": {
+    "Pan dulce y dulces": "El pan dulce y los dulces no son parte de una dieta equilibrada.",
+    "Refresco y pastelitos": "Los refrescos y pastelitos no son parte de una dieta equilibrada.",
+    "Frituras y helado": "Las frituras y el helado no son parte de una dieta equilibrada."
+  },
+  "b11-43": {
+    "Escorbuto y ceguera nocturna": "El escorbuto y la ceguera nocturna vienen de falta de vitaminas.",
+    "Anemia y caries": "La anemia y las caries no son las enfermedades del sobrepeso.",
+    "Resfriado y varicela": "El resfriado y la varicela son infecciones."
+  },
+  "b11-44": {
+    "Ofrecer comida rápida y bebidas azucaradas": "La comida rápida y las bebidas azucaradas no fomentan hábitos sanos.",
+    "Limitar el acceso al agua potable": "Limitar el agua potable es dañino.",
+    "No hablar del tema": "No hablar del tema no promueve hábitos."
+  },
+  "b11-45": {
+    "Hay que comer solo una vez al día": "Comer una sola vez al día pone en riesgo la salud.",
+    "Basta con tomar un té milagroso": "Un té milagroso no sirve para bajar de peso.",
+    "Hay que evitar el agua": "Evitar el agua es dañino."
   }
 });

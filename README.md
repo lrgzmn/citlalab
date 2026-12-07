@@ -203,6 +203,95 @@ Se editan en un solo lugar: el objeto `CREDITOS` al final de `js/catalogo.js`. C
 
 - **Aviso para familias (versión 9-33)**: en Ajustes, "Para familias", la línea "Científicas" aclara que el espacio destaca a mujeres que aparecen en los libros de clase y que la ciencia es para todas las personas.
 - **Científica del día**: tarjeta en el inicio, una por día (la misma todo el día) y de la materia activa. Al abrirla queda guardada en el **estante "Científicas"** del Álbum (se guarda en el perfil, solo en el dispositivo). El 11 de febrero (Día Internacional de la Mujer y la Niña en la Ciencia, ONU 2016) la tarjeta y el texto lo mencionan.
-- **Contenido**: todo sale de los libros de la clase y cada texto repite lo que dice la fuente. Física, ficha 2 (pp. 14 y 15): Julieta Fierro, Carmen Victoria Félix Chaidez, Ali Guarneros, Antígona Segura, Yilen Gómez Maqueo, Xioly Pérez Campos, Julia Tagüeña, Laura Oropeza; esas mismas páginas aportan a Biología (María Esperanza Martínez Romero, Ana María López Colomé, Sandra Luz Gómez Arroyo) y Química (Sandra Pascoe). Química, ficha 2: Norma Alcantar y el dato de la Facultad de Química. Biología, ficha 6: el estereotipo "a las mujeres no les interesa la ciencia". Marie Curie (ya estaba en el álbum de Física) aparece en Física y Química.
+- **Contenido**: todo sale de los libros de la clase y cada texto repite lo que dice la fuente. Física, ficha 2 (pp. 14 y 15): Julieta Fierro, Carmen Victoria Félix Chaidez, Ali Guarneros, Antígona Segura, Yilen Gómez Maqueo, Xyoli Pérez Campos, Julia Tagüeña, Laura Oropeza; esas mismas páginas aportan a Biología (María Esperanza Martínez Romero, Ana María López Colomé, Sandra Luz Gómez Arroyo) y Química (Sandra Pascoe). Química, ficha 2: Norma Alcantar y el dato de la Facultad de Química. Biología, ficha 6: el estereotipo "a las mujeres no les interesa la ciencia". Marie Curie (ya estaba en el álbum de Física) aparece en Física y Química.
 - **Valentina Tereshkova** (primera mujer en el espacio: 16 de junio de 1963, nave Vostok 6; Britannica, ESA e History.com coinciden): llega como científica del día cuando se usa el personaje Cosmonauta, y después entra al azar en la rotación de Física.
 - **No se incluyó** a Eva Ramón Gallegos (la lista del libro, por tratar de un virus de transmisión sexual) ni se inventaron científicas para Biología: el libro de Biología 1 no nombra a ninguna, por eso Biología usa las tres del libro de Física y el estereotipo de la ficha 6.
+
+
+## Erratas del libro corregidas en la app
+
+- Física, ficha 2 (p. 15): el libro escribe "Xioly Pérez Campos" y "Julia Tagueña Parga"; la app usa la grafía correcta, **Xyoli** Pérez Campos y Julia **Tagüeña** Parga.
+- Física, ficha 2 (p. 17): Mario Molina nació en 1943 (el repaso decía 1940 por error, ya corregido).
+- Química, ficha 4 (p. 28): el libro da 62.2 °C como temperatura de ebullición del cloroformo; el valor aceptado es 61.2 °C.
+- Química, ficha 6: la composición del agua en masa es 88.8 % de oxígeno y 11.2 % de hidrógeno (suman 100 %).
+- Física, ficha 8 (p. 46): los quarks no se "descubrieron en el LHC": se propusieron en 1964 y se detectaron en aceleradores desde 1968; el LHC los sigue estudiando.
+- Biología, ficha 11: la tabla del libro marca como riesgo dormir más de 9 horas, pero a los 13-18 años se recomiendan de 8 a 10 (ficha 4); y para adolescentes la OMS recomienda 60 minutos diarios de actividad física, no 30.
+- Física, ficha 9: "El agua y el aire se mezclan espontáneamente" se reformuló, porque un poco de aire sí se disuelve en el agua.
+
+## Tema Aurora boreal (9-42)
+- Es el tema predeterminado: cielo nocturno con cortinas de aurora, cristal translúcido y pantalla completa (la app también se ve bajo la hora y la batería en iPhone instalado).
+- Quien tenía "Automático" lo estrena una sola vez; en Ajustes, "Cómo se ve", se puede volver a Automático, Crema, Claro o Noche. Alto contraste sigue usando fondo blanco.
+- Letras nuevas incluidas en la app (sin internet): Lexend (títulos y botones) y Atkinson Hyperlegible Next (texto). "Fácil de leer" y "Dislexia" siguen funcionando igual.
+- Las transparencias (desenfoque) solo están en el encabezado, el menú de abajo y los avisos. Se vuelven color sólido si el celular no las admite o pide reducir transparencia.
+- Con "Menos movimiento" activado, las cortinas de aurora no se mueven.
+
+## Aurora viva (9-43)
+- Cuarto "luz de estrella": el cuarto se ve a menos luz y la mascota brilla; en las pantallas Cuarto y Personalizar el cuarto se ve con toda su luz para lucir los objetos.
+- La ciencia se ve moverse (archivo js/aurora_vida.js): Neurina manda un impulso de luz por el axón, Atomina tiene un electrón con cola de cometa en su órbita (desde la etapa 2) y Matracina suelta burbujas y, en la etapa 3, vapor.
+- La mirada sigue al dedo: los ojos miran hacia donde se toca y la mascota se inclina un poco.
+- Reacciones: cada acierto del día enciende una estrella dorada en la ventana del cuarto (hasta 7 por materia; se reinician al otro día); 5, 10 y 20 aciertos seguidos hacen cruzar una cinta de aurora; al fallar se inclina y la envuelve una luz tranquila.
+- Dormir con estrellas: las "z" son estrellitas, el cuarto se oscurece y el brillo respira despacio.
+- Todo se apaga con "Menos movimiento", con otro tema y cuando la mascota duerme o la app no está a la vista.
+
+## Aurora sonora (9-44)
+Todo lo nuevo está en js/aurora_sonido.js (sonidos que responden) y en js/musica.js (capa brillante). Solo suena así con el tema Aurora; con otro tema todo suena como antes. Respeta "Sonidos" y "Música" de Ajustes y la bocina de arriba. Nunca hay más de dos capas a la vez.
+- Acierto: campanita de estrella en la escala de la materia que sube con la racha (a los 5, 10, 15... seguidos suena un arpegio). Fallo: una nota grave y cálida, sin sobresalto. Se usa el sonido anterior en lo que no es una respuesta (botones de Ajustes, sellos, etc.).
+- Dormir: la nana es una cajita de música de unos 26 segundos que se repite hasta 3 veces y se apaga suave al despertar; después solo titilan estrellitas muy bajito (en vez de los ronquidos).
+- Tocar a la mascota: Neurina suena a marimba, Atomina a cristal que cruza de un lado a otro y Matracina a gotitas.
+- Inicio, cuarto y menús: una capa brillante muy baja que cambia con los acordes y, de vez en cuando (casi nunca más de una vez por minuto), una estrella fugaz. No suena al contestar preguntas ni jugar, ni mientras la mascota duerme, ni con "Menos movimiento".
+
+## Versión 9-45
+- Se quitaron 5 preguntas que pedían recordar cifras de una tabla, gráfica o mapa del libro (b10-23, b11-15, b11-16, b11-24, q10-24) y sus explicaciones "por qué no". La q10-16 se reescribió sin mencionar el gráfico. Regla para preguntas nuevas: si el dato viene de una tabla o gráfica, ponlo dentro de la pregunta; no se le pide al alumno recordar cifras que ya no tiene a la vista.
+
+## Versión 9-50: piloto de arte 3D con Neurina
+Neurina (Biología) se ve en 3D, con "piel de aurora": cuerpo de cada etapa (Origen en sus tres niveles, Brote, Joven y Sabiduría), ropa, disfraces, objetos y cuarto son imágenes con fondo transparente en la carpeta img3d/ (unos 650 KB en total). Los ojos siguen siendo dibujo vectorial: sin boca ni mejillas, y la expresión sale de su forma (motivada, contenta, sorprendida, brillante, dormida). Siguen al dedo, y al acertar, alimentar o dormir cambian solos.
+- Todo el código nuevo está en js/arte3d.js; no se tocó el dibujo de Física ni de Química.
+- Ajustes, "Neurina con dibujo clásico": al activarlo vuelve exactamente el dibujo anterior de Neurina y su cuarto.
+- El color elegido para la mascota se aplica como giro de tono sobre la imagen.
+- Disfraces de Neurina en 3D: lucha libre (sin rayo), ushanka con estrella roja, capa y antifaz, ciencia loca, cosmonauta y, nuevos, calavera de azúcar y matrioska (solo para Neurina). Nerd, detective, DJ y chef no se ofrecen a Neurina mientras el arte 3D está activo.
+- Ropa en 3D: gafas, moño, corbatín, gorro, bata (pendiente de rediseño), audífonos, corona y aureola.
+- Cuarto de Biología: pared nocturna con ventana redonda, zócalo con talavera y punto de cruz alternados, plataforma luminosa del color de la materia. Objetos: pizarra de neuronas, microscopio, planta, manzana, corazón sutil, libro, cerebro y trofeo. En este piloto el cuarto 3D reemplaza a las paredes y ambientes anteriores de Biología.
+- Para sumar a Atomina y Matracina se repite el mismo proceso: cuerpo por etapa, ropa, objetos y cuarto.
+
+## Versión 9-51: Atomina en 3D
+Atomina (Física) se suma al arte 3D con el mismo estilo de Neurina: piel de aurora azul que se mueve despacio, ojos grandes que siguen el dedo, sin boca ni mejillas.
+- Cuerpo de cada etapa: Brote (un anillo pequeño con un electrón), Joven (un anillo con dos electrones) y Sabiduría (dos anillos, halo cálido y estrellitas). El Origen es el átomo de hidrógeno en sus tres niveles, con núcleo de protón, neutrón y más órbitas.
+- Los anillos de Atomina pasan por delante de su ropa (van en una imagen aparte, `a1f.webp`, `a2f.webp`, `a3f.webp`) y por detrás de su cuerpo. El electrón que viaja por la órbita cuando contestas bien sigue ese anillo.
+- Ropa y disfraces: las mismas prendas de Neurina, hechas para el cuerpo de Atomina. Calavera de azúcar y matrioska ahora son de Neurina y de Atomina (en el dibujo clásico no existen).
+- Cuarto de Física: pared nocturna con ventana redonda, zócalo de talavera y punto de cruz, plataforma azul. Objetos nuevos en 3D: pizarra del átomo, reloj atómico, imán, foco, planeta, cohete, telescopio; el trofeo es el mismo de Neurina.
+- El color elegido sigue siendo un giro de tono sobre la imagen; para Atomina el azul es su color de origen.
+- `js/arte3d.js` ahora guarda los datos por mascota (`neurona`, `atomo`) y cada una usa los suyos. Para sumar a Matracina se agrega su entrada con los mismos campos.
+- Ajustes: el interruptor ahora se llama "Mascotas con dibujo clásico" y apaga el 3D de Neurina y Atomina.
+- La lista de personajes en 3D solo muestra los que tienen versión 3D (lucha libre, ushanka, capa y antifaz, ciencia loca, cosmonauta, calavera y matrioska); en dibujo clásico vuelven nerd, detective, DJ y chef.
+- Arreglo: el aro de pulso de los efectos de acierto quedaba un poco arriba del cuerpo en 3D; ahora está centrado.
+- Química sigue con su dibujo clásico.
+
+## Versión 9-52: Matracina en 3D
+Matracina (Química) se suma al arte 3D con la misma piel de aurora: un matraz de vidrio transparente con su solución violeta, ojos grandes que siguen el dedo, sin boca ni mejillas.
+- Cuerpo de cada etapa: Brote (el mismo matraz, más chico, con poca solución), Joven (más solución y burbujitas que suben) y Sabiduría (halo suave y estrellitas). El Origen es el matraz con el cristal semilla en sus tres niveles.
+- Las burbujitas que salen de la boca del matraz van en una capa aparte (`mt1.webp`, `mt2.webp`, `mt3.webp`). Se esconden solas cuando Matracina lleva algo en la cabeza (gorro, corona, aureola, monito, audífonos) o un disfraz.
+- Ropa y disfraces: las mismas prendas de Neurina y Atomina, hechas para la forma del matraz (la bata es una banda en la base). Lucha libre, ushanka, capa y antifaz, ciencia loca, cosmonauta, calavera de azúcar y matrioska. Nerd, detective, DJ y chef siguen sin versión 3D y solo están en el dibujo clásico.
+- Cuarto de Química: pared nocturna con ventana redonda, zócalo de talavera y punto de cruz, plataforma violeta. Objetos nuevos en 3D: pizarra de fórmulas, tabla periódica, tubos de ensayo, cristales, modelo de molécula, vaso de precipitados y balanza; el trofeo es el mismo de las otras mascotas.
+- Colores: el violeta es el de origen y los demás se reparten como un giro de tono sobre la imagen.
+- Animación de aciertos: las burbujas de la solución usan un contorno invisible del líquido (`#body`) y el vapor sale de un trazo invisible en la boca; las burbujas se ven más tenues para no tapar los ojos. "Por dentro" apunta a esas mismas piezas.
+- Bienvenida: la vista previa de Matracina se muestra con el matraz entero y con sus ojos en el lugar correcto (las vistas previas ahora piden los ojos de su propia mascota).
+- `js/arte3d.js` ahora guarda también la entrada `matraz`. Ajustes: "Mascotas con dibujo clásico" apaga el 3D de las tres.
+- Ya no queda ninguna mascota solo con dibujo clásico: el interruptor de Ajustes vuelve al dibujo anterior de cualquiera.
+
+## Versión 9-53: lentes y máscaras centrados en los ojos
+Los aros de los lentes y los hoyitos de la máscara de capa y antifaz (y las estrellas de lucha libre) quedaban más abajo y un poco girados respecto a los ojos de Neurina, Atomina y Matracina.
+- Se midió dónde cae cada aro y cada hoyito en las imágenes y se calculó, por mascota, cuánto mover, girar y escalar cada prenda para que queden centrados en los ojos (los datos están en `adj` dentro de `js/arte3d.js`). Los ojos no se movieron.
+- Aplica a lentes, capa y antifaz y lucha libre.
+
+## Versión 9-54: ajustes de diseño tras la revisión
+- **Botones de la escena:** Dormir (arriba a la izquierda) y Por dentro (arriba a la derecha) son ahora círculos de solo icono, de 44 px. Antes tapaban los objetos del cuarto. El texto sigue ahí para lectores de pantalla y como pista al mantener el dedo. Los objetos de pared (ranuras A y C) bajaron un poco en el cuarto 3D. Mientras la mascota duerme se oculta el botón Por dentro.
+- **Se quitó la insignia "Etapa N"** de la esquina de la escena: la etapa ya aparece en el texto de abajo ("Etapa 2 · Joven").
+- **Matracina:** ojos un 18 % más grandes, más solución en cada etapa (los ojos quedan dentro del líquido) y Brote algo más grande (88 % del matraz de Joven en lugar de 78 %). Lentes y máscaras se recalcularon para los ojos nuevos.
+- **Ventana del cuarto:** mismo tamaño y misma posición en los tres cuartos (arriba, a la derecha del centro). Antes cambiaba según la materia y chocaba con las dendritas de Neurina.
+- **Etapa 3 más limpia:** se quitaron las estrellas sueltas (las que van dentro de la imagen y las dos chispas amarillas). Queda el halo.
+- **Colores:** el giro de tono se calculó midiendo el color real de cada mascota, así que azul, menta, coral, uva, sol, dorado, noche y galaxia se ven iguales de una mascota a otra. Sol es naranja y Dorado amarillo; Noche es azul pizarra oscuro; Matracina tiene un poco más de saturación porque su vidrio es más pálido.
+- **Se quitó el disfraz Ciencia loca** (3D y clásico). Si alguien lo traía puesto, vuelve a "Ninguno" al abrir la app.
+- La etiqueta NUEVO no cambió: solo aparece en lo recién desbloqueado y que todavía no se prueba (en la revisión parecía excesiva porque la prueba desbloqueaba todo de golpe).
+
+## Versión 9-55: destellos que no tapan los ojos
+- En 3D, el destello que viaja por Neurina cada par de segundos cruzaba justo por encima de sus ojos, y las burbujas de Matracina también. Ahora los destellos y las burbujas desaparecen al entrar en la zona de los ojos y reaparecen al salir (`arte3dCara` en `js/arte3d.js` y `avCara` en `js/aurora_vida.js`). Se midió en 60 cuadros por mascota: ningún destello cae sobre los ojos.

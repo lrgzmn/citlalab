@@ -1,190 +1,192 @@
-/* QUÍMICA · LECTURAS CIENTÍFICAS (Fichas 1 a 6)
-   Textos muy cortos escritos con palabras nuevas (no copiados del libro) y alineados con cada ficha y su fe de erratas.
+/* BIOLOGÍA · LECTURAS CIENTÍFICAS (Fichas 1 a 6)
+   Textos muy cortos escritos con palabras nuevas (no copiados del libro) y alineados con cada ficha.
    Las instrucciones para escribir más están en data/PLANTILLA_lectura.js */
 
 REPASO.lectura({
-  materia: 'quimica', ficha: 'q1', id: 'q1-l1', tema: 't1',
-  titulo: 'El maíz y la cal',
+  materia: 'biologia', ficha: 'b1', id: 'b1-l1', tema: 't4',
+  titulo: 'La conversación entre neuronas',
   texto: [
-    'La nixtamalización es un saber ancestral para preparar el maíz.',
-    'Primero se obtiene cal apagada: la cal viva (óxido de calcio) se hidrata, es decir, se mezcla con agua.',
-    'Con una disolución de cal de alrededor de 1 % se cuece el maíz.',
-    'El producto se llama nixtamal y la cal apagada le aporta calcio.',
-    'Después el nixtamal se muele y con la masa se cuecen las tortillas.'
+    'Entre una neurona y la siguiente hay un espacio muy pequeño llamado sinapsis.',
+    'Cuando la señal llega al final de la neurona, esta libera neurotransmisores.',
+    'Estas sustancias químicas cruzan el espacio y se unen a receptores de la célula que sigue.',
+    'La célula receptora interpreta el mensaje y produce una respuesta, como un movimiento.',
+    'Todo ocurre muy rápido y sus efectos suelen durar poco.',
+    'La sinapsis también se da entre una neurona y un músculo.'
   ],
   explica: {
-    q: 'Con tus palabras: ¿en qué consiste la nixtamalización?',
-    modelo: 'Se hidrata la cal viva para obtener cal apagada y con una disolución de cal, de alrededor de 1 %, se cuece el maíz. El producto es el nixtamal, que aporta calcio y luego se muele para hacer las tortillas.',
-    falsas: ['El maíz se cuece solo con agua y sal', 'La cal viva se usa directamente sin mezclarla con agua'],
+    q: 'Con tus palabras: ¿cómo se comunican dos neuronas?',
+    modelo: 'Entre dos neuronas hay un espacio llamado sinapsis. La primera neurona libera neurotransmisores, que cruzan el espacio y se unen a receptores de la célula siguiente. Esa célula interpreta el mensaje y produce una respuesta.',
+    falsas: ['Las neuronas se tocan y el impulso pasa directo de una a otra', 'Los neurotransmisores viajan por la sangre hasta llegar al cerebro'],
     claves: [
-      { t: 'El maíz se cuece con una disolución de cal', k: ['cal', 'cuece', 'cocer', 'cocimiento'], min: 2 },
-      { t: 'El producto se llama nixtamal', k: ['nixtamal'], min: 1 },
-      { t: 'La cal aporta calcio y después se muele para las tortillas', k: ['calcio', 'muele', 'moler', 'tortilla', 'masa'], min: 1 }
+      { t: 'Hay un espacio entre las neuronas: la sinapsis', k: ['sinapsis', 'espacio'], min: 1 },
+      { t: 'La neurona libera neurotransmisores', k: ['neurotransmisor', 'sustancias', 'quimic'], min: 1 },
+      { t: 'Se unen a receptores y la célula siguiente responde', k: ['receptor', 'respuesta', 'responde', 'recibe'], min: 1 }
     ]
   },
   items: [
-    LO('literal', '¿Cómo se llama el producto que se obtiene al cocer el maíz con cal?', ['Nixtamal', 'Cal viva', 'Cal apagada', 'Masa de adobe'], [3], 'Se llama nixtamal. La cal apagada es la disolución que se usa para cocerlo.'),
-    LO('vocabulario', 'En el texto, "hidratar" la cal viva significa…', ['Mezclarla con agua', 'Calentarla hasta que se seque', 'Molerla hasta hacerla polvo', 'Mezclarla con maíz'], [1], 'Hidratar es agregar agua: la cal viva con agua da cal apagada.'),
-    LV('literal', 'La cal apagada le aporta calcio al maíz.', 'v', [3], 'Así lo dice el texto.'),
-    LO('inferencia', '¿Qué pasaría si el maíz se cociera solo con agua, sin cal?', ['Se perdería el aporte de calcio de la cal apagada', 'Se obtendría más calcio que con cal', 'Se obtendría cal viva', 'Se formaría adobe'], [3], 'El texto dice que la cal apagada aporta calcio; sin ella, ese aporte no estaría.'),
-    LV('literal', 'El pozol se prepara con maíz nixtamalizado.', 'n', [], 'Es cierto en la materia, pero este texto no menciona el pozol.'),
-    LE('Toca la oración que dice cómo se obtiene la cal apagada.', [1], 'La cal viva se hidrata, es decir, se mezcla con agua.'),
-    LS('Ordena el proceso.', ['Se hidrata la cal viva y se obtiene cal apagada', 'Se cuece el maíz en la disolución de cal', 'Se muele el nixtamal', 'Se cuecen las tortillas'], 'Primero se prepara la cal, luego se cuece el maíz, se muele el nixtamal y al final se cuecen las tortillas.')
+    LO('literal', '¿Qué libera la neurona cuando la señal llega a su final?', ['Neurotransmisores', 'Receptores', 'Mielina', 'Hormonas'], [1], 'Libera neurotransmisores. Los receptores están en la célula que recibe el mensaje.'),
+    LO('vocabulario', 'En el texto, "receptores" son…', ['Estructuras de la célula siguiente a las que se une el neurotransmisor', 'Mensajes eléctricos que viajan por el axón', 'Espacios que separan dos músculos', 'Células que producen hormonas'], [2], 'Los receptores están en la célula que recibe el mensaje; ahí se une el neurotransmisor.'),
+    LV('literal', 'La sinapsis es el espacio entre una neurona y la siguiente.', 'v', [0], 'Así lo dice la primera oración.'),
+    LO('inferencia', '¿Para qué sirven los receptores de la célula siguiente?', ['Para recibir el neurotransmisor y provocar una respuesta', 'Para devolver la señal eléctrica a la primera neurona', 'Para que las dos neuronas se toquen', 'Para detener el mensaje por completo'], [2, 3], 'El texto lo deja ver: el neurotransmisor se une a los receptores y la célula produce una respuesta.'),
+    LV('literal', 'La acetilcolina es un neurotransmisor que participa en el movimiento.', 'n', [], 'Es cierto en la materia, pero este texto no menciona ningún neurotransmisor en particular.'),
+    LE('Toca la oración que dice qué hace la célula que recibe el mensaje.', [3], 'La célula receptora interpreta el mensaje y produce una respuesta.'),
+    LS('Ordena lo que ocurre en la sinapsis.', ['Llega la señal al final de la neurona', 'La neurona libera neurotransmisores', 'Los neurotransmisores se unen a los receptores', 'La célula siguiente produce una respuesta'], 'Primero llega la señal, luego se libera el mensaje químico y al final la célula siguiente responde.')
   ]
 });
 
 REPASO.lectura({
-  materia: 'quimica', ficha: 'q2', id: 'q2-l1', tema: 't4',
-  titulo: 'Un átomo de cloro contra el ozono',
+  materia: 'biologia', ficha: 'b2', id: 'b2-l1', tema: 't2',
+  titulo: 'Mensajeros que viajan por la sangre',
   texto: [
-    'La mayor parte del ozono (O₃) está en la estratosfera, donde forma una capa que filtra la radiación ultravioleta.',
-    'En 1974 Mario Molina y Sherwood Rowland publicaron en la revista Nature que los clorofluorocarbonos dañaban esa capa.',
-    'Antes se creía que esos gases se acumulaban en la atmósfera sin tener efecto.',
-    'Los átomos de cloro que liberan pueden destruir muchas moléculas de ozono.',
-    'Por estas investigaciones, Molina recibió el Premio Nobel de Química en 1995.'
+    'Las hormonas son mensajeros químicos que producen las glándulas del sistema endocrino.',
+    'No viajan por los nervios: van por la sangre hasta los órganos que deben responder.',
+    'Por eso actúan más despacio que los neurotransmisores, pero sus efectos suelen durar más.',
+    'El páncreas produce insulina y glucagón, que ayudan a controlar el azúcar en la sangre.',
+    'Los ovarios producen estrógenos y progesterona, y los testículos, testosterona.',
+    'Estas hormonas participan en el desarrollo sexual durante la pubertad.'
   ],
   explica: {
-    q: 'Con tus palabras: ¿qué descubrieron Molina y Rowland sobre la capa de ozono?',
-    modelo: 'Descubrieron que los clorofluorocarbonos, que antes se creía que no hacían nada, liberan átomos de cloro. Esos átomos pueden destruir muchas moléculas de ozono y dañan la capa que nos protege de la radiación ultravioleta.',
-    falsas: ['Descubrieron que el ozono es un elemento que produce los clorofluorocarbonos', 'Descubrieron que el cloro protege a la capa de ozono'],
+    q: 'Con tus palabras: ¿en qué se diferencian las hormonas de los neurotransmisores?',
+    modelo: 'Las hormonas las producen las glándulas y viajan por la sangre hasta los órganos que deben responder. Por eso actúan más despacio que los neurotransmisores, aunque sus efectos suelen durar más.',
+    falsas: ['Las hormonas viajan por los nervios y actúan más rápido que los neurotransmisores', 'Las hormonas las producen las neuronas y solo duran un instante'],
     claves: [
-      { t: 'Los clorofluorocarbonos dañan la capa de ozono', k: ['clorofluorocarbono', 'cfc', 'dana', 'destruye', 'destruir'], min: 1 },
-      { t: 'Liberan átomos de cloro que destruyen muchas moléculas de ozono', k: ['cloro', 'moleculas', 'ozono'], min: 2 },
-      { t: 'La capa filtra la radiación ultravioleta', k: ['ultravioleta', 'uv', 'radiacion', 'filtra', 'protege'], min: 1 }
+      { t: 'Las hormonas las producen las glándulas', k: ['glandula', 'endocrin'], min: 1 },
+      { t: 'Viajan por la sangre', k: ['sangre'], min: 1 },
+      { t: 'Actúan más despacio, pero sus efectos duran más', k: ['despacio', 'lent', 'duran mas', 'dura mas', 'tardan'], min: 1 }
     ]
   },
   items: [
-    LO('literal', '¿Qué hace la capa de ozono?', ['Filtra la radiación ultravioleta', 'Produce el oxígeno que respiramos', 'Retiene el calor del Sol', 'Forma las nubes'], [0], 'La capa de ozono filtra la radiación ultravioleta.'),
-    LO('vocabulario', 'En el texto, "se acumulaban" significa que esos gases…', ['Se juntaban y permanecían en la atmósfera', 'Se destruían de inmediato', 'Se convertían en agua', 'Bajaban hasta el suelo'], [2], 'Acumularse es juntarse y quedarse en un lugar.'),
-    LV('literal', 'Antes de 1974 ya se sabía que los clorofluorocarbonos dañaban el ozono.', 'f', [2], 'Se creía que no tenían efecto. Molina y Rowland mostraron lo contrario.'),
-    LO('inferencia', '¿Por qué un solo átomo de cloro es tan dañino para la capa de ozono?', ['Porque puede destruir muchas moléculas de ozono', 'Porque forma nuevas moléculas de ozono', 'Porque filtra la radiación ultravioleta', 'Porque se destruye al tocar el ozono'], [3], 'El texto dice que los átomos de cloro pueden destruir muchas moléculas de ozono.'),
-    LV('literal', 'Molina hizo un posgrado en la Universidad de California en Berkeley.', 'n', [], 'Es cierto en la materia, pero este texto no habla de sus estudios.'),
-    LE('Toca la oración que dice qué se pensaba antes sobre estos gases.', [2], 'Se creía que se acumulaban sin tener efecto.'),
-    LS('Ordena lo que explica el texto.', ['Los clorofluorocarbonos se acumulan en la atmósfera', 'Liberan átomos de cloro', 'El cloro destruye muchas moléculas de ozono'], 'Primero se acumulan los gases, liberan cloro y este destruye ozono.')
+    LO('literal', '¿Por dónde viajan las hormonas?', ['Por la sangre', 'Por los nervios', 'Por la médula espinal', 'Por los pulmones'], [1], 'Viajan por la sangre hasta los órganos que deben responder.'),
+    LO('vocabulario', 'En el texto, "glándulas" son…', ['Órganos que producen y liberan sustancias, como las hormonas', 'Cables que llevan la señal eléctrica', 'Huesos que protegen el cerebro', 'Células que reciben neurotransmisores'], [0], 'Las glándulas del sistema endocrino producen las hormonas.'),
+    LV('literal', 'Las hormonas actúan más rápido que los neurotransmisores.', 'f', [2], 'Es al revés: actúan más despacio, aunque sus efectos suelen durar más.'),
+    LO('inferencia', '¿Por qué las hormonas tardan más en actuar?', ['Porque viajan por la sangre hasta llegar al órgano', 'Porque no son mensajeros químicos', 'Porque salen de los nervios', 'Porque solo actúan de noche'], [1, 2], 'El texto lo deja ver: el viaje por la sangre toma más tiempo que cruzar el pequeño espacio de una sinapsis.'),
+    LV('literal', 'El hipotálamo y la glándula pituitaria están en el cerebro.', 'n', [], 'Es cierto en la materia, pero este texto no habla de esas glándulas.'),
+    LE('Toca la oración que dice qué hormonas ayudan a controlar el azúcar en la sangre.', [3], 'La insulina y el glucagón, del páncreas, ayudan a controlar el azúcar en la sangre.'),
+    LS('Ordena el viaje de una hormona.', ['Una glándula produce la hormona', 'La hormona pasa a la sangre', 'La sangre la lleva al órgano que debe responder', 'El órgano responde'], 'La hormona se produce, viaja por la sangre y llega al órgano que responde.')
   ]
 });
 
 REPASO.lectura({
-  materia: 'quimica', ficha: 'q3', id: 'q3-l1', tema: 't3',
-  titulo: 'Qué dice el código de un envase',
+  materia: 'biologia', ficha: 'b3', id: 'b3-l1', tema: 't1',
+  titulo: 'De un hábito a una adicción',
   texto: [
-    'Casi todos los envases de plástico traen un número o unas siglas dentro del símbolo de reciclaje.',
-    'Ese código indica de qué tipo de plástico está hecho el objeto.',
-    'Por ejemplo, PET es el polietilentereftalato, con el que se fabrican botellas de agua y de refresco.',
-    'El PVC es el policloruro de vinilo, y el PP, el polipropileno, que es resistente y flexible.',
-    'Que un plástico sea reciclable no significa que sea biodegradable.',
-    'Por eso conviene separarlos y llevarlos a un centro de acopio.'
+    'Un hábito es una conducta que repetimos hasta que se vuelve automática, como lavarse los dientes.',
+    'Cuando aparece una necesidad compulsiva de una sustancia o actividad, hay dependencia.',
+    'Si esa conducta daña la salud o el equilibrio emocional, se llama adicción.',
+    'Una señal de alarma es que interfiera con las actividades diarias o con la relación con la familia y los amigos.',
+    'Las adicciones no son solo de sustancias: apostar dinero o jugar durante horas también puede volverse una adicción.'
   ],
   explica: {
-    q: 'Con tus palabras: ¿para qué sirve el código de un envase y qué debemos hacer con los plásticos?',
-    modelo: 'El código indica de qué tipo de plástico está hecho el objeto, por ejemplo PET o PP. Aunque sea reciclable, un plástico no es biodegradable, así que conviene separarlo y llevarlo a un centro de acopio.',
-    falsas: ['El código indica cuánto tarda el plástico en degradarse', 'Los plásticos reciclables se degradan solos en poco tiempo'],
+    q: 'Con tus palabras: ¿en qué se diferencian un hábito y una adicción?',
+    modelo: 'Un hábito es una conducta que se repite hasta volverse automática. La adicción aparece cuando hay una necesidad compulsiva y la conducta daña la salud o interfiere con la familia y las actividades diarias.',
+    falsas: ['Un hábito siempre es dañino y una adicción nunca lo es', 'Las adicciones solo existen con drogas ilegales'],
     claves: [
-      { t: 'El código indica el tipo de plástico', k: ['tipo', 'codigo', 'numero', 'siglas', 'pet', 'pp', 'pvc'], min: 1 },
-      { t: 'Reciclable no es lo mismo que biodegradable', k: ['reciclable', 'biodegradable', 'no se degrada', 'tarda'], min: 1 },
-      { t: 'Hay que separarlos y llevarlos a un centro de acopio', k: ['separar', 'separarlos', 'acopio'], min: 1 }
+      { t: 'El hábito es una conducta repetida y automática', k: ['repite', 'repeti', 'automatic', 'costumbre'], min: 1 },
+      { t: 'En la adicción hay necesidad compulsiva o dependencia', k: ['compulsiv', 'dependencia', 'necesidad', 'no puede dejar'], min: 1 },
+      { t: 'Daña la salud o interfiere con la vida diaria y la familia', k: ['dana', 'salud', 'familia', 'diari', 'amigos'], min: 1 }
     ]
   },
   items: [
-    LO('literal', '¿Qué indica el código de un envase de plástico?', ['De qué tipo de plástico está hecho', 'Cuántas veces se puede reciclar', 'Cuánto cuesta fabricarlo', 'Dónde se fabricó'], [1], 'El código indica el tipo de plástico.'),
-    LO('vocabulario', 'En el texto, "biodegradable" se refiere a un material que…', ['Se degrada por procesos naturales', 'Se puede volver a fabricar', 'Resiste mucho calor', 'Se identifica con siglas'], [4], 'Biodegradable es lo que la naturaleza puede degradar. Que sea reciclable es otra cosa.'),
-    LV('literal', 'El PET se usa para fabricar botellas de agua y de refresco.', 'v', [2], 'Así lo dice el texto.'),
-    LO('inferencia', '¿Por qué conviene llevar los plásticos a un centro de acopio?', ['Porque son reciclables pero no biodegradables, y hay que procesarlos', 'Porque se degradan solos en pocos días', 'Porque el código desaparece con el tiempo', 'Porque son lo mismo que el papel'], [4, 5], 'El texto lo deja ver: al no ser biodegradables, se recicla procesándolos.'),
-    LV('literal', 'El unicel es poliestireno expandido.', 'n', [], 'Es cierto en la materia, pero este texto no menciona el unicel.'),
-    LE('Toca la oración que dice qué significa el código.', [1], 'Ese código indica de qué tipo de plástico está hecho el objeto.'),
-    LS('Ordena lo que haces con un envase.', ['Revisas el código del envase', 'Identificas el tipo de plástico', 'Lo separas con los demás plásticos', 'Lo llevas a un centro de acopio'], 'Primero lees el código, luego identificas el plástico, lo separas y lo llevas al centro de acopio.')
+    LO('literal', '¿Cuál es una señal de alarma de que una conducta se volvió problemática?', ['Interfiere con las actividades diarias o con la familia y los amigos', 'Se hace una sola vez', 'Se hace en compañía de amigos', 'Dura menos de un minuto'], [3], 'Esa es la señal de alarma que describe el texto.'),
+    LO('vocabulario', 'En el texto, una necesidad "compulsiva" es una necesidad…', ['Muy difícil de controlar', 'Que se siente muy poco', 'Que se olvida pronto', 'Que solo ocurre de día'], [1], 'Compulsiva quiere decir que cuesta mucho controlarla.'),
+    LV('literal', 'Un hábito es una conducta que se repite hasta volverse automática.', 'v', [0], 'Así lo dice la primera oración.'),
+    LO('inferencia', 'Según el texto, ¿cuál de estas conductas podría volverse una adicción?', ['Jugar durante horas y descuidar a la familia y las tareas', 'Lavarse los dientes después de comer', 'Hacer la tarea con anticipación', 'Dormir las horas que el cuerpo necesita'], [3, 4], 'Jugar durante horas y descuidar lo importante encaja con la señal de alarma y con los ejemplos del texto.'),
+    LV('literal', 'El tabaco aumenta el riesgo de cáncer y de enfermedades del corazón.', 'n', [], 'Es cierto en la materia, pero este texto no habla del tabaco.'),
+    LE('Toca la oración que dice que las adicciones no son solo de sustancias.', [4], 'Esa oración da ejemplos de adicciones a conductas: apostar y jugar durante horas.'),
+    LS('Ordena el proceso que describe el texto.', ['Una conducta se repite y se vuelve hábito', 'Aparece una necesidad compulsiva: dependencia', 'La conducta daña la salud o el equilibrio emocional: adicción'], 'Es el orden del texto. Pero ojo: no todo hábito termina en adicción.')
   ]
 });
 
 REPASO.lectura({
-  materia: 'quimica', ficha: 'q4', id: 'q4-l1', tema: 't2',
-  titulo: 'La densidad, una huella del material',
+  materia: 'biologia', ficha: 'b4', id: 'b4-l1', tema: 't1',
+  titulo: 'Cómo engañan las drogas al cerebro',
   texto: [
-    'La densidad relaciona la masa de un material con el volumen que ocupa: d = m ÷ V.',
-    'Se expresa en g/mL, g/cm³ o kg/m³.',
-    'El agua tiene una densidad de aproximadamente 1 g/mL.',
-    'Un objeto se hunde en un líquido si su densidad es mayor que la del líquido, y flota si es menor.',
-    'La densidad depende del material y no de la cantidad: un cubo grande y uno pequeño del mismo material tienen la misma densidad.',
-    'Por eso es una propiedad intensiva que ayuda a identificar sustancias.'
+    'Las sustancias adictivas actúan en el cerebro porque alteran la producción y la liberación de neurotransmisores.',
+    'Algunas provocan una liberación masiva de dopamina, y la persona siente euforia y placer.',
+    'Con el tiempo, el cerebro se adapta a esos cambios.',
+    'Entonces necesita más cantidad de la sustancia para sentir lo mismo.',
+    'Ese círculo lleva a la adicción.',
+    'El alcohol, por ejemplo, es un depresor: vuelve más lenta la actividad del cerebro.'
   ],
   explica: {
-    q: 'Con tus palabras: ¿qué es la densidad y por qué es una propiedad intensiva?',
-    modelo: 'La densidad es la masa de un material entre el volumen que ocupa. Es intensiva porque depende del material y no de la cantidad, así que un cubo grande y uno pequeño del mismo material tienen la misma densidad. Sirve para identificar sustancias.',
-    falsas: ['La densidad es extensiva porque aumenta cuando hay más material', 'La densidad es el volumen que ocupa un material'],
+    q: 'Con tus palabras: ¿cómo puede una droga llevar a una adicción?',
+    modelo: 'La droga altera los neurotransmisores y libera mucha dopamina, lo que produce placer. Con el tiempo el cerebro se adapta y necesita más sustancia para sentir lo mismo, y así se llega a la adicción.',
+    falsas: ['La droga fortalece al cerebro y por eso la persona quiere más', 'El cerebro nunca cambia, solo el cuerpo se acostumbra'],
     claves: [
-      { t: 'La densidad es masa entre volumen', k: ['masa', 'volumen', 'entre', 'm/v'], min: 2 },
-      { t: 'Depende del material y no de la cantidad', k: ['material', 'cantidad', 'no depende', 'sustancia'], min: 1 },
-      { t: 'Sirve para identificar sustancias', k: ['identifica', 'identificar', 'distingue', 'distinguir', 'reconocer'], min: 1 }
+      { t: 'Altera los neurotransmisores y libera dopamina', k: ['neurotransmisor', 'dopamina', 'altera'], min: 1 },
+      { t: 'Produce euforia o placer', k: ['placer', 'euforia', 'bienestar'], min: 1 },
+      { t: 'El cerebro se adapta y necesita más cantidad', k: ['adapta', 'mas cantidad', 'mas droga', 'mas sustancia', 'necesita mas'], min: 1 }
     ]
   },
   items: [
-    LO('literal', '¿Cuál es la densidad aproximada del agua?', ['1 g/mL', '10 g/mL', '0.1 g/mL', '100 g/mL'], [2], 'El agua tiene una densidad aproximada de 1 g/mL.'),
-    LO('vocabulario', 'En el texto, "propiedad intensiva" es una propiedad que…', ['No depende de la cantidad de materia', 'Aumenta al duplicar la cantidad', 'Solo se mide en kg/m³', 'Cambia si el objeto es grande'], [4, 5], 'Una propiedad intensiva no depende de cuánta materia haya.'),
-    LV('literal', 'La densidad es una propiedad extensiva porque depende de la cantidad de materia.', 'f', [4, 5], 'Es intensiva: depende del material y no de la cantidad.'),
-    LO('inferencia', 'Una piedra se hunde en el agua. ¿Qué puedes concluir?', ['Que su densidad es mayor que 1 g/mL', 'Que su densidad es menor que 1 g/mL', 'Que su masa es muy pequeña', 'Que su volumen es muy grande'], [2, 3], 'El texto dice que se hunde si es más densa que el líquido; el agua tiene unos 1 g/mL.'),
-    LV('literal', 'El mercurio tiene una densidad de aproximadamente 13.55 g/mL.', 'n', [], 'Es cierto en la materia, pero este texto no menciona el mercurio.'),
-    LE('Toca la oración que explica por qué un cubo grande y uno pequeño del mismo material tienen la misma densidad.', [4], 'La densidad depende del material y no de la cantidad.'),
-    LS('Ordena los pasos para calcular la densidad de un objeto.', ['Se mide la masa', 'Se mide el volumen', 'Se divide la masa entre el volumen'], 'Con la masa y el volumen medidos, se aplica d = m ÷ V.')
+    LO('literal', '¿Qué altera una sustancia adictiva en el cerebro?', ['La producción y liberación de neurotransmisores', 'La cantidad de huesos del cráneo', 'La cantidad de sangre del cuerpo', 'El tamaño de la médula espinal'], [0], 'Altera la producción y la liberación de neurotransmisores.'),
+    LO('vocabulario', 'En el texto, "se adapta" significa que el cerebro…', ['Se ajusta a los cambios que ocurren', 'Deja de funcionar por completo', 'Se hace más grande de inmediato', 'Se cura de manera rápida'], [2], 'Adaptarse es ajustarse a los cambios.'),
+    LV('literal', 'Con el tiempo, el cerebro necesita más sustancia para sentir lo mismo.', 'v', [3], 'Así lo dice el texto.'),
+    LO('inferencia', '¿Por qué una persona puede ir aumentando la cantidad que consume?', ['Porque su cerebro se adaptó y el mismo efecto requiere más cantidad', 'Porque la sustancia se vuelve más barata', 'Porque su cerebro deja de producir neurotransmisores para siempre', 'Porque el efecto dura cada vez más tiempo'], [2, 3], 'Lo deja ver el texto: al adaptarse el cerebro, hace falta más sustancia para sentir lo mismo.'),
+    LV('literal', 'La marihuana altera la percepción, la memoria y el juicio.', 'n', [], 'Es cierto en la materia, pero este texto no menciona la marihuana.'),
+    LE('Toca la oración que explica por qué se necesita más cantidad cada vez.', [3], 'Después de que el cerebro se adapta, se necesita más cantidad para sentir lo mismo.'),
+    LS('Ordena lo que ocurre en el cerebro.', ['La sustancia libera dopamina de forma masiva', 'La persona siente euforia y placer', 'El cerebro se adapta a los cambios', 'Se necesita más sustancia para sentir lo mismo'], 'Primero se libera dopamina, luego se siente placer, el cerebro se adapta y hace falta más.')
   ]
 });
 
 REPASO.lectura({
-  materia: 'quimica', ficha: 'q5', id: 'q5-l1', tema: 't3',
-  titulo: 'El densímetro flota para medir',
+  materia: 'biologia', ficha: 'b5', id: 'b5-l1', tema: 't3',
+  titulo: 'Una sexualidad con respeto y cuidado',
   texto: [
-    'El densímetro es una varilla graduada con un bulbo hueco que le permite flotar.',
-    'Se coloca en el líquido y se lee la escala a la altura de la superficie.',
-    'En un líquido más denso, el densímetro flota más alto; en uno menos denso, se hunde más.',
-    'Con él se mide la densidad de un líquido, sin medir por separado su masa y su volumen.',
-    'Hay versiones especializadas, como la que se usa en el control de calidad de la leche.'
+    'La sexualidad forma parte de todas las personas a lo largo de su vida.',
+    'Para vivirla con bienestar debe ser responsable: conocer las consecuencias, los beneficios y los riesgos.',
+    'También debe ser segura, con higiene y prevención de infecciones de transmisión sexual.',
+    'Nadie puede presionarte física ni emocionalmente: debe ser voluntaria y de mutuo acuerdo.',
+    'Tampoco nadie puede discriminarte ni someterte a violencia.',
+    'Informarte en fuentes confiables te ayuda a despejar dudas y evitar miedos.'
   ],
   explica: {
-    q: 'Con tus palabras: ¿cómo funciona un densímetro?',
-    modelo: 'El densímetro es una varilla graduada con un bulbo hueco que flota. Se coloca en el líquido y se lee la escala: en un líquido más denso flota más alto y en uno menos denso se hunde más. Así mide la densidad del líquido.',
-    falsas: ['El densímetro mide la masa de un sólido', 'El densímetro se hunde más en el líquido más denso'],
+    q: 'Con tus palabras: ¿qué significa vivir la sexualidad con respeto y cuidado?',
+    modelo: 'Significa que sea responsable, con información sobre consecuencias y riesgos, y segura, con prevención de infecciones. También debe ser voluntaria y de mutuo acuerdo, sin presión, discriminación ni violencia.',
+    falsas: ['Significa hacer lo que decide el grupo de amigos', 'No hace falta informarse si uno ya se cuida solo'],
     claves: [
-      { t: 'Es una varilla con un bulbo hueco que flota', k: ['varilla', 'bulbo', 'flota', 'flotar'], min: 1 },
-      { t: 'Se lee la escala en la superficie del líquido', k: ['escala', 'lee', 'leer', 'graduada', 'superficie'], min: 1 },
-      { t: 'En un líquido más denso flota más alto', k: ['mas alto', 'mas denso', 'menos denso', 'se hunde'], min: 1 }
+      { t: 'Debe ser responsable: conocer consecuencias y riesgos', k: ['responsable', 'consecuencia', 'riesgo', 'informa'], min: 1 },
+      { t: 'Debe ser segura: prevención de infecciones', k: ['segura', 'infeccion', 'its', 'cuidar', 'cuidarse'], min: 1 },
+      { t: 'Debe ser voluntaria, sin presión, discriminación ni violencia', k: ['voluntaria', 'mutuo acuerdo', 'presion', 'violencia', 'discrimina', 'respeto'], min: 1 }
     ]
   },
   items: [
-    LO('literal', '¿Qué mide el densímetro?', ['La densidad de un líquido', 'La masa de un sólido', 'La temperatura del aire', 'El volumen de un gas'], [3], 'El densímetro mide la densidad de un líquido.'),
-    LO('vocabulario', 'En el texto, "graduada" significa que la varilla tiene…', ['Una escala marcada para medir', 'Un peso muy grande', 'Una punta muy afilada', 'Un color distinto en cada parte'], [0], 'Una varilla graduada tiene una escala marcada.'),
-    LV('literal', 'En un líquido más denso, el densímetro flota más alto.', 'v', [2], 'Así lo dice el texto.'),
-    LO('inferencia', 'El densímetro se hunde más en el líquido A que en el B. ¿Cuál es más denso?', ['El líquido B', 'El líquido A', 'Los dos tienen la misma densidad', 'No se puede saber'], [2], 'Flota más alto en el más denso; como en B flota más alto, B es más denso.'),
-    LV('literal', 'Para usar el densímetro hay que medir antes la masa y el volumen del líquido.', 'f', [3], 'El texto dice que se mide la densidad sin medir por separado masa y volumen.'),
-    LV('literal', 'El termómetro infrarrojo mide la temperatura sin tocar la superficie.', 'n', [], 'Es cierto en la materia, pero este texto habla del densímetro.'),
-    LE('Toca la oración que dice cómo se lee el resultado.', [1], 'Se lee la escala a la altura de la superficie del líquido.')
+    LO('literal', 'Según el texto, ¿qué significa que la sexualidad sea voluntaria y de mutuo acuerdo?', ['Que nadie puede presionarte física ni emocionalmente', 'Que la decide el grupo de amigos', 'Que la decide solo una de las personas', 'Que se acepta por miedo a perder la relación'], [3], 'Voluntaria y de mutuo acuerdo quiere decir que nadie puede presionarte.'),
+    LO('vocabulario', 'En el texto, "presionar" significa…', ['Empujar a alguien a hacer algo que no quiere', 'Cuidar a una persona con cariño', 'Informar a una persona con datos', 'Escuchar con atención a otra persona'], [3], 'Presionar es empujar u obligar a alguien a hacer algo.'),
+    LV('literal', 'Una sexualidad responsable implica conocer las consecuencias, los beneficios y los riesgos.', 'v', [1], 'Así lo dice la segunda oración.'),
+    LO('inferencia', 'Si alguien te pide algo que no quieres, ¿qué principio del texto apoya tu "no"?', ['Debe ser voluntaria y de mutuo acuerdo', 'Debe decidirse con rapidez', 'Debe depender de la opinión del grupo', 'Debe mantenerse en secreto siempre'], [3], 'Tu "no" está respaldado porque nadie puede presionarte: debe ser voluntaria y de mutuo acuerdo.'),
+    LV('literal', 'Los métodos anticonceptivos se clasifican en permanentes y temporales.', 'n', [], 'Es cierto en la materia, pero este texto no habla de métodos anticonceptivos.'),
+    LE('Toca la oración que dice dónde informarte para despejar dudas.', [5], 'Las fuentes confiables ayudan a despejar dudas y evitar miedos.')
   ]
 });
 
 REPASO.lectura({
-  materia: 'quimica', ficha: 'q6', id: 'q6-l1', tema: 't2',
-  titulo: 'Una fase o varias fases',
+  materia: 'biologia', ficha: 'b6', id: 'b6-l1', tema: 't1',
+  titulo: 'Mitos y estereotipos',
   texto: [
-    'Una mezcla homogénea tiene una sola fase: sus componentes no se distinguen a simple vista.',
-    'En una disolución, el soluto es lo que se disuelve y el disolvente es lo que disuelve.',
-    'En el agua de mar, el agua es el disolvente y las sales son el soluto.',
-    'Una mezcla heterogénea tiene dos o más fases, como el agua de horchata con arroz molido, que se ve turbia.',
-    'Una mezcla homogénea no se separa por filtración, pero una heterogénea de sólido y líquido sí.'
+    'Un estereotipo es una creencia basada en suposiciones y generalizaciones que se arraiga en la sociedad.',
+    'Un mito es una idea falsa o exagerada que puede perpetuar creencias perjudiciales.',
+    'Por ejemplo, se dice que las mujeres son más débiles y necesitan protección constante, pero eso no tiene base científica.',
+    'También hay estereotipos sobre los hombres, como que deben ser altos y fuertes para ser atractivos, y afectan su autoestima.',
+    'La expresión de las emociones no tiene género.',
+    'Cuestionar estas ideas ayuda a crear una sociedad más justa para todas las personas.'
   ],
   explica: {
-    q: 'Con tus palabras: ¿en qué se diferencian una mezcla homogénea y una heterogénea?',
-    modelo: 'La mezcla homogénea tiene una sola fase y sus componentes no se distinguen, como el agua de mar con sales disueltas. La heterogénea tiene dos o más fases, como el agua de horchata con arroz molido, y si es de sólido y líquido se puede separar por filtración.',
-    falsas: ['La homogénea tiene dos fases y la heterogénea una sola', 'La mezcla homogénea siempre se separa por filtración'],
+    q: 'Con tus palabras: ¿qué son los mitos y estereotipos de género y por qué conviene cuestionarlos?',
+    modelo: 'Un estereotipo es una creencia basada en suposiciones sobre cómo son las personas, y un mito es una idea falsa o exagerada. Afectan a mujeres y a hombres, y cuestionarlos ayuda a crear una sociedad más justa.',
+    falsas: ['Los estereotipos son datos comprobados por la ciencia', 'Solo afectan a las mujeres y no a los hombres'],
     claves: [
-      { t: 'La homogénea tiene una sola fase', k: ['una sola fase', 'una fase', 'no se distingu', 'uniforme'], min: 1 },
-      { t: 'La heterogénea tiene dos o más fases', k: ['dos o mas', 'varias fases', 'mas de una', 'se distingu'], min: 1 },
-      { t: 'La heterogénea de sólido y líquido se filtra y la homogénea no', k: ['filtra', 'filtracion', 'colador'], min: 1 }
+      { t: 'El estereotipo es una creencia basada en suposiciones', k: ['creencia', 'suposicion', 'generaliza', 'estereotipo'], min: 1 },
+      { t: 'El mito es una idea falsa o exagerada', k: ['falsa', 'exagerada', 'mito', 'no es cierto'], min: 1 },
+      { t: 'Cuestionarlos ayuda a una sociedad más justa', k: ['justa', 'igualdad', 'cuestionar', 'respeto', 'equidad'], min: 1 }
     ]
   },
   items: [
-    LO('literal', 'Según el texto, ¿qué es el soluto?', ['Lo que se disuelve', 'Lo que disuelve', 'La parte turbia de la mezcla', 'La fase que se filtra'], [1], 'El soluto es lo que se disuelve; el disolvente es lo que disuelve.'),
-    LO('vocabulario', 'En el texto, una "fase" es…', ['Cada parte de una mezcla con propiedades uniformes', 'Un instrumento para filtrar', 'El líquido que disuelve', 'Un tipo de sal'], [0], 'Una fase es una parte de la mezcla con propiedades uniformes.'),
-    LV('literal', 'El agua de horchata con arroz molido es una mezcla homogénea.', 'f', [3], 'Es heterogénea: se ve turbia y tiene más de una fase.'),
-    LO('inferencia', 'Al filtrar una mezcla queda un sólido en el colador. ¿Qué tipo de mezcla era?', ['Heterogénea', 'Homogénea', 'Un compuesto', 'Un elemento'], [4], 'La heterogénea de sólido y líquido se separa por filtración.'),
-    LV('literal', 'El aire es una mezcla homogénea de gases.', 'n', [], 'Es cierto en la materia, pero este texto no menciona el aire.'),
-    LE('Toca la oración que da un ejemplo de soluto y disolvente.', [2], 'En el agua de mar, el agua es el disolvente y las sales son el soluto.')
+    LO('literal', 'Según el texto, ¿qué es un mito?', ['Una idea falsa o exagerada que puede perpetuar creencias perjudiciales', 'Un dato comprobado con experimentos y mediciones', 'Una ley que obliga a todas las personas por igual', 'Una enfermedad que afecta a muchas personas'], [1], 'El texto define el mito como una idea falsa o exagerada.'),
+    LO('vocabulario', 'En el texto, "generalizaciones" son…', ['Ideas que se aplican a todas las personas de un grupo', 'Datos medidos con mucha precisión', 'Leyes escritas por los gobiernos', 'Descubrimientos hechos en laboratorios'], [0], 'Generalizar es aplicar una idea a todos los miembros de un grupo.'),
+    LV('literal', 'Los estereotipos de género afectan solo a las mujeres.', 'f', [3], 'También hay estereotipos sobre los hombres y afectan su autoestima.'),
+    LO('inferencia', '¿Por qué conviene cuestionar los estereotipos?', ['Porque limitan el bienestar y las oportunidades de las personas', 'Porque son siempre ciertos y por eso incomodan', 'Porque ayudan a que todas las personas sean idénticas', 'Porque prohíben que las personas expresen sus emociones'], [3, 5], 'El texto muestra que afectan la autoestima y que cuestionarlos ayuda a una sociedad más justa.'),
+    LV('literal', 'La responsabilidad compartida en la crianza implica repartir las tareas de manera equitativa.', 'n', [], 'Es cierto en la materia, pero este texto no habla de la crianza.'),
+    LE('Toca la oración que da un ejemplo de estereotipo sobre los hombres.', [3], 'Dice que se espera que los hombres sean altos y fuertes para ser atractivos.')
   ]
 });

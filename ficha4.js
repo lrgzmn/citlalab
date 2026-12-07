@@ -1,69 +1,54 @@
-/* FÍSICA · 2.º de secundaria
-   Ficha 4: Unidades básicas y derivadas utilizadas en física (pp. 24 a 30)
-   Correcciones al libro: desde el 20 de mayo de 2019 el kilogramo se define con la constante de Planck (h = 6.62607015 × 10^-34 J·s);
-   el prototipo de platino-iridio de París ya no es la definición. No se usan los ejercicios de dibujo ni los de respuesta libre.
+/* BIOLOGÍA · 1.º de secundaria
+   Ficha 4: Las adicciones y las conductas saludables (pp. 24 a 28)
+   Se omitió del libro: "el tabaco a largo plazo causa depresión del sistema nervioso" (no respaldado) y "dormir mínimo 7 horas"
+   (la AASM recomienda 8 a 10 horas a los 13-18 años). La CONADIC se fusionó en la CONASAMA en 2023.
 */
 REPASO.agregar({
-  materia: 'fisica',
-  ficha: { id: 'f4', titulo: 'Ficha 4 · Unidades básicas y derivadas utilizadas en física', jefe: 'El Metro Rebelde' },
+  materia: 'biologia',
+  ficha: { id: 'b4', titulo: 'Ficha 4 · Adicciones y conductas saludables', jefe: 'El Falso Premio' },
   temas: [
-    { id: "t1", nombre: "Qué debe cumplir un patrón de medida" },
-    { id: "t2", nombre: "Las siete unidades básicas del SI" },
-    { id: "t3", nombre: "Unidades derivadas" },
-    { id: "t4", nombre: "Definiciones del metro, el segundo y el kilogramo" },
-    { id: "t5", nombre: "Instrumentos de las magnitudes básicas" }
+    { id: "t1", nombre: "Neurotransmisores y drogas", icono: "microscopio" },
+    { id: "t2", nombre: "Efectos de algunas sustancias" },
+    { id: "t3", nombre: "Implicaciones en la vida y la sociedad" },
+    { id: "t4", nombre: "Prevención y conductas saludables" }
   ],
   preguntas: [
 
-    /* t1 · Patrones */
-    O("f4-01", "t1", "¿Qué tres condiciones debe cumplir un patrón de medida?", ["Ser universal, invariante y reproducible", "Ser caro, pequeño y bonito", "Ser antiguo, local y secreto", "Ser de metal, redondo y pesado"], "Universal: reconocido en todo el mundo. Invariante: no cambia. Reproducible: se puede elaborar en cualquier parte.", "Ficha 4, p. 24"),
-    O("f4-02", "t1", "¿Qué significa que un patrón sea invariante?", ["Que no cambia, sin importar dónde se use", "Que se puede fabricar en cualquier lugar", "Que lo conoce todo el mundo", "Que es muy grande"], "Un metro debe medir lo mismo en México que en Japón.", "Ficha 4, p. 24"),
-    O("f4-03", "t1", "¿Qué significa que un patrón sea reproducible?", ["Que se puede elaborar en cualquier parte del planeta","Que cambia con la temperatura y con el lugar donde está","Que solo existe en un museo y no puede copiarse","Que depende de quien mida y de su criterio personal"], "Así dos laboratorios pueden tener el mismo patrón.", "Ficha 4, p. 24"),
-    VF("f4-04", "t1", "El pie, el codo y el paso cumplen las tres condiciones de un patrón de medida.", false, "Falso. Cambian de persona a persona: no son universales, invariantes ni reproducibles.", "Ficha 4, p. 26"),
-    O("f4-05", "t1", "¿Qué movimiento histórico impulsó pasar de unidades arbitrarias a patrones universales?", ["La Revolución Industrial", "El Renacimiento", "La Edad Media", "La Conquista"], "La fabricación en serie exigía piezas con medidas estándar.", "Ficha 4, p. 25"),
+    /* t1 · Neurotransmisores y drogas */
+    O("b4-01", "t1", "¿Qué tipo de neurotransmisor es el glutamato?", ["Excitatorio", "Inhibitorio", "Una hormona", "Una vitamina"], "El glutamato es el excitatorio más común: aumenta la actividad de las neuronas, y participa en memoria y aprendizaje.", "Ficha 4, p. 24"),
+    O("b4-02", "t1", "¿Qué tipo de neurotransmisor es el GABA?", ["Inhibitorio", "Excitatorio", "Una proteína de los huesos", "Una enzima de la saliva"], "El GABA es inhibitorio: reduce la actividad neuronal y participa en la relajación, el control de la ansiedad y el sueño.", "Ficha 4, p. 24"),
+    VF("b4-03", "t1", "Las drogas pueden alterar la producción y la liberación de neurotransmisores.", true, "Verdadero. Eso cambia la comunicación entre neuronas, y con ella el ánimo, la percepción y la memoria.", "Ficha 4, p. 25"),
+    O("b4-04", "t1", "¿Qué neurotransmisor, relacionado con la motivación y la recompensa, liberan las drogas en grandes cantidades?", ["Dopamina", "Insulina", "Melatonina", "Testosterona"], "La liberación masiva de dopamina produce euforia y placer, pero el cerebro se adapta.", "Ficha 4, p. 25"),
+    ORD("b4-05", "t1", "Ordena cómo puede llegar a formarse una adicción.", ["Se consume una sustancia", "Se libera mucha dopamina y se siente euforia", "El cerebro se adapta", "Se necesita más sustancia para sentir lo mismo", "Aparece la adicción"], "Con el tiempo, el cerebro se adapta y pide más sustancia para obtener el mismo efecto.", "Ficha 4, p. 25"),
+    CM("b4-06", "t1", "Las drogas no cambian el funcionamiento del cerebro", ["Las drogas alteran la comunicación entre las neuronas", "Las drogas solo cambian el color de la piel", "Las drogas solo afectan al hígado", "Las drogas fortalecen las neuronas"], "Las sustancias adictivas alteran la comunicación entre neuronas y por eso cambian el ánimo, la percepción y la memoria.", "Ficha 4, p. 25"),
+    CMOK("b4-07", "t1", "Con el tiempo el cerebro se adapta y necesita más sustancia para sentir lo mismo", "Es correcto: a eso se le llama tolerancia, y puede llevar a la adicción.", "Ficha 4, p. 25"),
+    VF("b4-08", "t1", "Un neurotransmisor inhibitorio aumenta la actividad de las neuronas.", false, "Falso. Inhibitorio significa que disminuye la actividad de la neurona que lo recibe.", "Ficha 4, p. 24"),
 
-    /* t2 · Unidades básicas */
-    O("f4-06", "t2", "¿Cuál es la unidad básica de longitud en el SI?", ["El metro (m)", "El kilómetro (km)", "La pulgada (in)", "El pie"], "El metro es la unidad básica de longitud.", "Ficha 4, p. 24"),
-    O("f4-07", "t2", "¿Cuál es la unidad básica de masa en el SI?", ["El kilogramo (kg)", "El gramo (g)", "La libra", "El newton (N)"], "Es la única unidad básica que lleva un prefijo (kilo) en su nombre.", "Ficha 4, p. 24"),
-    O("f4-08", "t2", "¿Cuál es la unidad básica de tiempo en el SI?", ["El segundo (s)", "El minuto (min)", "La hora (h)", "El hertz (Hz)"], "El segundo es la unidad básica del tiempo.", "Ficha 4, p. 24"),
-    O("f4-09", "t2", "¿Cuál es la unidad básica de intensidad de corriente eléctrica?", ["El ampere o amperio (A)","El volt (V)","El watt (W)","El ohm"], "El ampere (A) es la unidad básica de intensidad de corriente eléctrica y se mide con un amperímetro. El volt, el watt y el ohm son unidades derivadas.", "Ficha 4, p. 24"),
-    O("f4-10", "t2", "¿Cuál es la unidad básica de temperatura en el SI?", ["El kelvin (K)", "El grado Celsius (°C)", "El grado Fahrenheit (°F)", "El joule (J)"], "El kelvin es la unidad del SI. El grado Celsius se usa en la vida diaria.", "Ficha 4, p. 24"),
-    O("f4-11", "t2", "¿Cuál es la unidad básica de cantidad de sustancia?", ["El mol (mol)", "El gramo (g)", "El litro (L)", "El átomo"], "Mide cuántas partículas hay en una muestra.", "Ficha 4, p. 24"),
-    O("f4-12", "t2", "¿Cuál es la unidad básica de intensidad luminosa?", ["La candela (cd)", "El lumen", "El watt", "El kelvin"], "La candela mide qué tan intensa es la luz que emite una fuente.", "Ficha 4, p. 24"),
-    VF("f4-13", "t2", "El SI tiene cinco unidades básicas.", false, "Falso. Tiene siete: metro, kilogramo, segundo, ampere, kelvin, mol y candela.", "Ficha 4, p. 24"),
+    /* t2 · Efectos de algunas sustancias */
+    O("b4-09", "t2", "El alcohol es un...", ["Depresor del sistema nervioso central", "Estimulante del sistema nervioso central", "Vitamina del cerebro", "Neurotransmisor natural"], "El alcohol disminuye la actividad del sistema nervioso: baja la coordinación motora, la memoria y el juicio.", "Ficha 4, p. 27"),
+    O("b4-10", "t2", "La cocaína es una droga que...", ["Aumenta la actividad del sistema nervioso central", "Disminuye la actividad del sistema nervioso", "Sirve como vitamina", "Solo daña los huesos"], "La cocaína es un estimulante: produce euforia, hiperactividad y puede dañar el corazón.", "Ficha 4, p. 27"),
+    O("b4-11", "t2", "La heroína es una droga que...", ["Deprime el sistema nervioso central y produce sedación", "Estimula el sistema nervioso y quita el sueño", "Fortalece el corazón", "Mejora la memoria"], "La heroína es un depresor: produce sedación y somnolencia, y daña el sistema respiratorio.", "Ficha 4, p. 27"),
+    VF("b4-12", "t2", "La marihuana mejora la memoria y el juicio de quien la consume.", false, "Falso. La marihuana altera la percepción, la memoria y el juicio; además disminuye la coordinación, la atención y la capacidad de aprendizaje.", "Ficha 4, p. 27"),
+    VF("b4-13", "t2", "El alcohol es un estimulante.", false, "Falso. Aunque al principio parezca que da energía, el alcohol deprime el sistema nervioso central.", "Ficha 4, p. 27"),
+    O("b4-14", "t2", "¿Qué droga legal se asocia con daño en los pulmones y cáncer de pulmón?", ["El tabaco", "El café", "El agua mineral", "La vitamina C"], "El tabaco daña los pulmones y el sistema respiratorio.", "Ficha 4, p. 27"),
+    CM("b4-15", "t2", "El alcohol hace que el cerebro trabaje más rápido", ["El alcohol es un depresor: vuelve más lenta la actividad del cerebro","El alcohol aumenta la memoria y la concentración de quien lo toma","El alcohol mejora la coordinación y los reflejos al conducir","El alcohol aumenta el buen juicio para tomar decisiones"], "El alcohol disminuye la coordinación motora, la memoria y el juicio.", "Ficha 4, p. 27"),
+    CMOK("b4-16", "t2", "La nicotina aumenta la dopamina, por eso puede causar dependencia", "Es correcto: la nicotina aumenta la dopamina en los circuitos de recompensa del cerebro, y eso refuerza el deseo de consumirla.", "Ficha 4, p. 27"),
+    VF("b4-17", "t2", "Al dejar la nicotina pueden aparecer irritabilidad, ansiedad y problemas para dormir.", true, "Verdadero. Son síntomas de abstinencia de la nicotina.", "Ficha 4, p. 27"),
 
-    /* t3 · Derivadas */
-    O("f4-14", "t3", "¿Qué magnitud derivada se mide en metros sobre segundo (m/s)?", ["La velocidad o rapidez", "La aceleración", "La densidad", "La fuerza"], "La velocidad indica cuántos metros se recorren en cada segundo.", "Ficha 4, p. 25"),
-    O("f4-15", "t3", "¿Qué magnitud derivada se mide en m/s²?", ["La aceleración", "La velocidad", "La presión", "La frecuencia"], "Indica cuánto cambia la velocidad en cada segundo.", "Ficha 4, p. 25"),
-    O("f4-16", "t3", "¿Qué magnitud derivada se mide en kg/m³?", ["La densidad","El volumen","La masa","La presión"], "La densidad se calcula como masa ÷ volumen, por eso se expresa en kg/m³. Es una magnitud derivada.", "Ficha 4, p. 25"),
-    O("f4-17", "t3", "¿Qué unidad se usa para medir la fuerza?", ["El newton (N)", "El pascal (Pa)", "El hertz (Hz)", "El radián (rad)"], "Un newton equivale a 1 kg·m/s².", "Ficha 4, p. 28"),
-    O("f4-18", "t3", "¿Qué unidad se usa para medir la presión?", ["El pascal (Pa)", "El newton (N)", "El hertz (Hz)", "El metro cúbico"], "Un pascal es una fuerza de 1 N repartida en 1 m².", "Ficha 4, p. 28"),
-    O("f4-19", "t3", "¿Qué magnitud se mide en hertz (Hz)?", ["La frecuencia", "La fuerza", "La presión", "El ángulo"], "1 Hz = 1 ciclo por segundo, es decir, s⁻¹.", "Ficha 4, p. 28"),
-    O("f4-20", "t3", "¿Qué se mide en radianes (rad)?", ["Un ángulo plano", "Una distancia", "Una masa", "Una temperatura"], "El radián es la unidad del ángulo.", "Ficha 4, p. 28"),
-    O("f4-21", "t3", "¿Qué se mide en m² y qué se mide en m³?", ["m² mide superficie y m³ mide volumen", "m² mide volumen y m³ superficie", "Ambos miden longitud", "Ambos miden masa"], "Metro cuadrado: superficie. Metro cúbico: volumen.", "Ficha 4, p. 25"),
-    VF("f4-22", "t3", "La densidad es una unidad básica del SI.", false, "Falso. Es derivada, porque se obtiene combinando masa y volumen.", "Ficha 4, p. 25"),
+    /* t3 · Implicaciones */
+    O("b4-18", "t3", "El consumo de sustancias provoca conflictos, violencia o separaciones en casa. ¿Qué aspecto afecta?", ["La salud familiar", "Solo la economía", "El clima", "Ninguno"], "Las adicciones afectan las relaciones y la dinámica de la familia.", "Ficha 4, p. 26"),
+    VF("b4-19", "t3", "Las adicciones solo afectan a la persona que consume.", false, "Falso. También afectan a la familia, a la economía y a la sociedad.", "Ficha 4, p. 26"),
+    O("b4-20", "t3", "Los costos de atención médica y la pérdida de productividad corresponden a qué aspecto de la vida?", ["La economía", "La salud familiar", "Las relaciones de amistad", "La memoria"], "El tratamiento, el ausentismo laboral y la pérdida de productividad son costos económicos.", "Ficha 4, p. 26"),
+    VF("b4-21", "t3", "Estigmatizar a una persona con adicción puede dificultar que reciba atención médica y tratamiento.", true, "Verdadero. Por eso es importante tratar con respeto y apoyar que busque ayuda.", "Ficha 4, p. 26"),
+    VF("b4-22", "t3", "La CONADIC sigue funcionando hoy como organismo independiente.", false, "Falso. En 2023 se creó la Comisión Nacional de Salud Mental y Adicciones (CONASAMA), que asumió las funciones de la CONADIC. El libro (2023) todavía menciona a la CONADIC.", "Ficha 4, p. 26"),
+    CM("b4-23", "t3", "Una adicción se resuelve solo con fuerza de voluntad", ["Se necesita ayuda profesional y de servicios especializados", "Se resuelve esperando sin hacer nada", "Se resuelve consumiendo menos de manera improvisada", "No tiene solución"], "Las adicciones requieren apoyo: prevención, información, ayuda y tratamiento.", "Ficha 4, p. 26"),
 
-    /* t4 · Definiciones */
-    O("f4-23", "t4", "¿Cómo se define el metro actualmente?", ["A partir de la velocidad de la luz en el vacío, 299 792 458 m/s", "Como la longitud de una barra guardada en París", "Como la distancia de un paso", "Como la diezmillonésima parte del radio de la Tierra"], "Se fija el valor numérico de la velocidad de la luz en el vacío (c) y de ahí se define el metro.", "Ficha 4, p. 26"),
-    O("f4-24", "t4", "¿Cómo se define el segundo?", ["A partir de la frecuencia de transición del átomo de cesio 133: 9 192 631 770 Hz","Como 1/60 de un minuto medido en cualquier reloj de pared de casa","Como el tiempo que dura un latido del corazón de una persona sana","Como la duración promedio de un parpadeo de una persona adulta"], "El segundo cuenta ciclos de una onda de un átomo de cesio.", "Ficha 4, p. 26"),
-    O("f4-25", "t4", "¿Cómo se define el kilogramo desde 2019?", ["A partir de la constante de Planck (h)", "Como la masa de un cilindro de platino-iridio", "Como la masa de un litro de aceite", "Como la masa de un metro cúbico de aire"], "Antes se definía con un cilindro de platino-iridio guardado en París. Desde el 20 de mayo de 2019 se usa la constante de Planck.", "Ficha 4, p. 26"),
-    VF("f4-26", "t4", "La definición actual del segundo se basa en contar ondas (ciclos) de un átomo de cesio.", true, "Verdadero. Es la frecuencia de una transición del cesio 133.", "Ficha 4, p. 26"),
-    CM("f4-27", "t4", "El kilogramo se define con un cilindro de platino-iridio que se guarda en París", ["Esa fue la definición hasta 2018; desde 2019 se define con la constante de Planck","Sigue siendo así, nunca ha cambiado desde que se creó","Se define con la masa de un litro de agua a cualquier temperatura","Se define con la velocidad de la luz en el vacío"], "El libro describe la definición anterior. La actual no depende de ningún objeto físico.", "Ficha 4, p. 26"),
-    O("f4-28", "t4", "Para hacer una regla de madera de 30 cm tomando como base una regla metálica de 1 m, ¿qué puedes hacer?", ["Dividir la regla metálica en 100 partes iguales y cortar la de madera a 30","Cortarla a ojo, comparando su largo con la altura de un lápiz cualquiera","Usar tu codo como unidad y marcar tres veces su largo en la madera","Comparar con un libro y cortar la madera al mismo tamaño que él"], "Para dividir en partes iguales se puede usar el teorema de Tales.", "Ficha 4, p. 26"),
-    O("f4-29", "t4", "¿Qué dice el teorema de Tales?", ["Si varias rectas paralelas cortan a dos rectas, los segmentos que determinan son proporcionales", "Que el cuadrado de la hipotenusa es la suma de los cuadrados de los catetos", "Que la luz viaja a 300 000 km/s", "Que los ángulos suman 180°"], "Sirve para dividir segmentos en partes iguales.", "Ficha 4, p. 26"),
-
-    /* t5 · Instrumentos */
-    O("f4-30", "t5", "¿Qué instrumento mide longitudes con una cinta metálica graduada en centímetros y milímetros?", ["El flexómetro", "El cronómetro", "La balanza", "El amperímetro"], "Algunos traen también una escala en pulgadas.", "Ficha 4, p. 30"),
-    O("f4-31", "t5", "¿Qué instrumento mide la corriente eléctrica?", ["El amperímetro", "El flexómetro", "El cronómetro", "La balanza"], "Tiene una carátula graduada en amperes.", "Ficha 4, p. 30"),
-    O("f4-32", "t5", "¿Qué instrumento mide la masa comparándola con masas conocidas?", ["La balanza", "El cronómetro", "El flexómetro", "El amperímetro"], "La granataria o de triple brazo se usa en el laboratorio.", "Ficha 4, p. 30"),
-    O("f4-33", "t5", "¿Qué instrumento mide el tiempo con minutos, segundos y centésimas?", ["El cronómetro", "La balanza", "El flexómetro", "El amperímetro"], "Los digitales miden hasta centésimas de segundo.", "Ficha 4, p. 30"),
-
-    /* refuerzo · verdadero o falso */
-    VF("f4-34", "t1", "Un patrón de medida debe ser universal, invariante y reproducible.", true, "Verdadero. Esas son las tres condiciones.", "Ficha 4, p. 24"),
-    VF("f4-35", "t2", "El kelvin es la unidad básica de temperatura en el SI.", true, "Verdadero. El grado Celsius se usa en la vida diaria.", "Ficha 4, p. 24"),
-    VF("f4-36", "t2", "El gramo es la unidad básica de masa en el SI.", false, "Falso. La unidad básica de masa en el SI es el kilogramo; el gramo es una unidad menor (1 kg = 1 000 g).", "Ficha 4, p. 24"),
-    VF("f4-37", "t3", "El pascal es la unidad de fuerza.", false, "Falso. El pascal es la unidad de presión (1 Pa = 1 N/m²); la unidad de fuerza es el newton.", "Ficha 4, p. 28"),
-    VF("f4-38", "t3", "El newton es la unidad de frecuencia.", false, "Falso. Es la unidad de fuerza. La frecuencia se mide en hertz.", "Ficha 4, p. 28"),
-    VF("f4-39", "t4", "Hoy el metro se define con una barra de platino guardada en París.", false, "Falso. Se define con la velocidad de la luz en el vacío.", "Ficha 4, p. 26")
+    /* t4 · Prevención */
+    O("b4-24", "t4", "Si tienes dudas sobre las sustancias adictivas, ¿qué conviene hacer?", ["Hablar con alguien de confianza, como un familiar o un adulto responsable", "Probar para saber cómo se siente", "Preguntar a un desconocido en internet y creerle todo", "No pensar en ello"], "Hablar con personas de confianza ayuda a recibir información y apoyo.", "Ficha 4, p. 28"),
+    O("b4-25", "t4", "Un compañero te insiste en probar tabaco para ser parte del grupo. ¿Qué respuesta cuida más tu salud?", ["Decir que no y alejarte de la situación", "Probar solo una vez", "Aceptar para no quedar mal", "Decir que sí, pero a escondidas"], "Decir que no es difícil, pero tu salud es más importante que una presión momentánea.", "Ficha 4, p. 28"),
+    O("b4-26", "t4", "Según la Academia Americana de Medicina del Sueño, ¿cuántas horas deben dormir los adolescentes de 13 a 18 años?", ["De 8 a 10 horas", "Menos de 5 horas", "Con 7 horas basta siempre", "Más de 14 horas"], "El libro dice que basta con un mínimo de 7 horas, pero la recomendación para 13 a 18 años es de 8 a 10 horas cada día. De 6 a 12 años, de 9 a 12 horas.", "Ficha 4, p. 28"),
+    VF("b4-27", "t4", "Hacer ejercicio, alimentarse bien y dormir lo suficiente son decisiones saludables que ayudan a prevenir.", true, "Verdadero. Un estilo de vida saludable protege el cuerpo y el cerebro.", "Ficha 4, p. 28"),
+    VF("b4-28", "t4", "Pedir ayuda profesional cuando alguien tiene una adicción es una señal de debilidad.", false, "Falso. Buscar ayuda es una decisión valiente que mejora las posibilidades de recuperación.", "Ficha 4, p. 28"),
+    CMOK("b4-29", "t4", "Conocer los riesgos de las sustancias ayuda a tomar mejores decisiones", "Es correcto: informarte sobre los daños al sistema nervioso y al cuerpo te ayuda a decidir con claridad.", "Ficha 4, p. 28")
   ]
 });
