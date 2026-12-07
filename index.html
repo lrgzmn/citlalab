@@ -623,6 +623,17 @@
   for (i = 0; i < 26; i++) { sd = (sd * 9301 + 49297) % 233280; var x = sd / 233280 * 100; sd = (sd * 9301 + 49297) % 233280; var y = sd / 233280 * 100; h += '<i style="left:' + x.toFixed(1) + '%;top:' + y.toFixed(1) + '%;animation-delay:-' + ((i * .37) % 2.4).toFixed(2) + 's;opacity:' + (i % 3 ? .45 : .8) + '"></i>'; }
   f.innerHTML = h;
   function quita() { sp.classList.add('fuera'); setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 400); }
+  /* Sonido del destello: suena justo con cada aparición de la estrella. Si el teléfono no deja sonar antes del primer toque (iPhone, por ejemplo),
+     queda en silencio y, si se toca la pantalla, suena un "ting" en ese momento. Respeta "Sonidos" de Ajustes. */
+  var suena = 0, estSvg = sp.querySelector('.est svg');
+  function sonidoOn() { return !!(typeof ST !== 'undefined' && ST && ST.cfg && ST.cfg.snd && typeof SFX !== 'undefined'); }
+  function sonar(fase) {
+    if (!sonidoOn() || (ST.cfg.mov && fase !== 0)) return;
+    try { var a = ac(); if (a && a.state === 'running') { SFX.destello(ST.cfg.mov ? 2 : fase); suena++; } } catch (e) {}
+  }
+  if (sonidoOn()) { try { ac(); } catch (e) {} }
+  if (estSvg) { estSvg.addEventListener('animationstart', function () { sonar(0); }); estSvg.addEventListener('animationiteration', function () { sonar(1); }); }
+  sp.addEventListener('click', function () { if (!suena && sonidoOn()) { try { SFX.destello(2); suena++; } catch (e) {} } });
   sp.addEventListener('click', quita); sp.addEventListener('touchstart', quita, { passive: true });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { if (document.getElementById('splash')) quita(); } });
   setTimeout(function () { if (document.getElementById('splash')) quita(); }, 3200);
