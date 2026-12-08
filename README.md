@@ -308,6 +308,11 @@ Al subir la 9-55 a GitHub en varias partes, en un iPhone no se actualizó y la m
 - **Sonido de destello al abrir** (`SFX.destello` en `js/sfx.js`, enganchado en el script de la pantalla de entrada de `index.html`): suena con cada aparición de la estrella, con unas chispitas agudas que suben y un "ting" justo cuando la estrella llega a su tamaño máximo (la segunda aparición suena más suave). Se dispara con los eventos `animationstart` y `animationiteration` de la propia animación, así que no se desfasa. Respeta "Sonidos" de Ajustes. Los teléfonos que no dejan sonar antes del primer toque (iPhone) quedan en silencio; ahí, tocar la pantalla de entrada hace sonar el "ting".
 - **Matracina en etapa 1** se dibuja un poco más grande (`s1` de 0.88 a 1.12) para que no se vea tan chica junto a Neurina y Atomina.
 
+## Versión 9-63: aurora sin corte
+
+- El encabezado del tema Aurora ya no tiene fondo propio: se ve la aurora de atrás, desde el borde superior (detrás de la hora y la batería) hasta abajo, sin línea de división. La aurora de fondo baja mucho más.
+- Al desplazar la pantalla, el encabezado toma un fondo que se desvanece hacia abajo para que las letras sigan leyéndose.
+
 ## Versión 9-62: la aurora llega hasta arriba
 
 - El encabezado del tema Aurora lleva ahora los colores de la aurora desde el borde superior, así que se ve detrás de la hora y la batería cuando la app se abre a pantalla completa desde el icono de inicio. En una pestaña de Safari o Brave ese espacio lo controla el navegador y no cambia.

@@ -238,6 +238,8 @@ function avCinta() {
 /* 9-59: reposo. Si pasan 25 s sin tocar nada, se detienen los movimientos decorativos (la mascota se queda quieta y el teléfono descansa); al tocar vuelve todo. */
 (function () {
   var ult = Date.now(), R = document.documentElement;
+  var desp = false; function scr() { var d = (window.pageYOffset || document.documentElement.scrollTop || 0) > 6; if (d !== desp) { desp = d; R.classList.toggle('desp', d); } }
+  window.addEventListener('scroll', scr, { passive: true }); document.addEventListener('scroll', scr, { passive: true, capture: true });
   function toca() { ult = Date.now(); if (R.classList.contains('reposo')) { R.classList.remove('reposo'); setTimeout(avArranca, 30); } }
   ['pointerdown', 'pointermove', 'touchstart', 'touchmove', 'keydown', 'scroll', 'wheel'].forEach(function (n) { document.addEventListener(n, toca, { passive: true, capture: true }); });
   setInterval(function () {

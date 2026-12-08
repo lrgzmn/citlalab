@@ -1255,3 +1255,14 @@ html[data-tema=aurora] .top{background:
   radial-gradient(70% 150% at 86% -25%,rgba(167,139,250,.66),rgba(167,139,250,0) 72%),
   radial-gradient(60% 120% at 52% -40%,rgba(56,189,248,.32),rgba(56,189,248,0) 70%),
   linear-gradient(rgba(14,22,84,.92),rgba(12,18,72,.80))}
+
+/* 9-63: sin corte entre la aurora de arriba y la app. El encabezado ya no tiene fondo propio (se ve la aurora de atrás) y la aurora baja mucho más. Al desplazar, el encabezado toma un fondo que se desvanece hacia abajo, sin borde. */
+html[data-tema=aurora] body::after{inset:-6% -12% auto -12%;height:92%;background:
+  radial-gradient(70% 34% at 22% 12%,rgba(52,211,153,.48),transparent 72%),
+  radial-gradient(64% 30% at 82% 10%,rgba(167,139,250,.52),transparent 72%),
+  radial-gradient(62% 26% at 50% 30%,rgba(56,189,248,.26),transparent 72%),
+  radial-gradient(70% 24% at 26% 50%,rgba(94,234,212,.20),transparent 74%),
+  radial-gradient(60% 22% at 80% 62%,rgba(167,139,250,.20),transparent 74%),
+  radial-gradient(70% 20% at 40% 78%,rgba(52,211,153,.12),transparent 74%)}
+html[data-tema=aurora] .top{background:transparent;transition:background .25s}
+html[data-tema=aurora].desp .top{background:linear-gradient(rgba(12,18,72,.95) 0,rgba(12,18,72,.93) 80%,rgba(12,18,72,0) 100%)}
