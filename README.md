@@ -308,6 +308,21 @@ Al subir la 9-55 a GitHub en varias partes, en un iPhone no se actualizó y la m
 - **Sonido de destello al abrir** (`SFX.destello` en `js/sfx.js`, enganchado en el script de la pantalla de entrada de `index.html`): suena con cada aparición de la estrella, con unas chispitas agudas que suben y un "ting" justo cuando la estrella llega a su tamaño máximo (la segunda aparición suena más suave). Se dispara con los eventos `animationstart` y `animationiteration` de la propia animación, así que no se desfasa. Respeta "Sonidos" de Ajustes. Los teléfonos que no dejan sonar antes del primer toque (iPhone) quedan en silencio; ahí, tocar la pantalla de entrada hace sonar el "ting".
 - **Matracina en etapa 1** se dibuja un poco más grande (`s1` de 0.88 a 1.12) para que no se vea tan chica junto a Neurina y Atomina.
 
+## Versión 9-62: la aurora llega hasta arriba
+
+- El encabezado del tema Aurora lleva ahora los colores de la aurora desde el borde superior, así que se ve detrás de la hora y la batería cuando la app se abre a pantalla completa desde el icono de inicio. En una pestaña de Safari o Brave ese espacio lo controla el navegador y no cambia.
+
+## Versión 9-61: audio 3D (lo más cercano a Dolby Atmos que permite una página web)
+
+- Las campanitas son ahora objetos de audio 3D (HRTF, binaural): se colocan alrededor de la cabeza, arriba, a los lados y a veces detrás, y se desplazan despacio. El colchón de acordes se reparte entre izquierda y derecha.
+- Reverberación envolvente (cola corta, distinta en cada oído) solo para esas notas; las estrellas fugaces suenan igual que antes.
+- Dolby Atmos propiamente dicho necesita audio codificado y no se puede generar desde el navegador. Con audífonos se oye el efecto 3D; en iPhone con AirPods, Ajustes de Control Center > Audio espacial puede reforzarlo.
+
+## Versión 9-60: máscara de lucha libre y música envolvente
+
+- La máscara de lucha libre se volvió a ajustar en las tres mascotas: los huecos de estrella quedan detrás de los ojos y la máscara abraza la cabeza en las tres etapas.
+- Música envolvente: las campanitas y las notas del colchón se reparten entre izquierda y derecha, y su eco rebota de un lado a otro. Se nota más con audífonos. Las estrellas fugaces suenan igual que antes.
+
 ## Versión 9-59: correcciones tras probar en el teléfono
 
 - Menos calor: se quitaron los desenfoques de cristal del encabezado, el menú y las ventanas, y el desenfoque del cielo de fondo. Si pasan 25 segundos sin tocar la pantalla, los movimientos decorativos se detienen y vuelven al tocar. Los destellos se dibujan a menos cuadros por segundo.

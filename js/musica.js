@@ -7,7 +7,7 @@
    - No suena hasta que la persona toca la pantalla (los navegadores no lo permiten antes).
    - Se detiene sola al salir de la app, cuando la mascota duerme y baja de volumen mientras se lee en voz alta o se contesta.
    ========================================================= */
-var MUS = { ctx: null, g: null, tim: null, sig: 0, paso: 0, sonando: false, gesto: false, tts: false, nota: 0, lp: null };
+var MUS = { ctx: null, g: null, tim: null, sig: 0, paso: 0, sonando: false, gesto: false, tts: false, nota: 0, lp: null, sp: null };
 function mHz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
 /* acordes (notas MIDI) y notas de melodía (pentatónica de cada ambiente) */
 var MUS_AMB = {
@@ -34,23 +34,66 @@ function musCadena() {
     eco.delayTime.value = .46; fb.gain.value = .38; lp2.type = 'lowpass'; lp2.frequency.value = 1300; hum.gain.value = .42;
     g.connect(lp); lp.connect(a.destination);
     lp.connect(eco); eco.connect(lp2); lp2.connect(fb); fb.connect(eco); lp2.connect(hum); hum.connect(a.destination);
-    MUS.ctx = a; MUS.g = g; MUS.lp = lp; return true;
+    MUS.ctx = a; MUS.g = g; MUS.lp = lp; MUS.sp = null;
+    /* 9-60, sonido envolvente: las notas del colchón y las campanitas se reparten entre izquierda y derecha, y su eco rebota de un lado a otro.
+       Las estrellas fugaces no pasan por aquí: suenan como siempre. Con audífonos se nota más. */
+    try {
+      if (a.createStereoPanner) {
+        var sp = a.createGain(), dL = a.createDelay(1), dR = a.createDelay(1), pL = a.createStereoPanner(), pR = a.createStereoPanner(), wL = a.createGain(), wR = a.createGain(), cr = a.createGain(), fbp = a.createGain();
+        sp.gain.value = .5; dL.delayTime.value = .37; dR.delayTime.value = .41; pL.pan.value = -.85; pR.pan.value = .85; wL.gain.value = .5; wR.gain.value = .5; cr.gain.value = .6; fbp.gain.value = .5;
+        sp.connect(dL); dL.connect(pL); pL.connect(wL); wL.connect(g);
+        dL.connect(cr); cr.connect(dR); dR.connect(pR); pR.connect(wR); wR.connect(g);
+        dR.connect(fbp); fbp.connect(dL);
+        /* reverberación envolvente: cola corta y distinta en cada oído (solo para las notas colocadas, no para las estrellas fugaces) */
+        try {
+          var sr = 22050, len = Math.floor(sr * 2.1), ir = a.createBuffer(2, len, sr);
+          for (var ch = 0; ch < 2; ch++) { var d = ir.getChannelData(ch); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+          var cv = a.createConvolver(), cw = a.createGain(), cl = a.createBiquadFilter(); cv.buffer = ir; cw.gain.value = .32; cl.type = 'lowpass'; cl.frequency.value = 2400;
+          sp.connect(cv); cv.connect(cl); cl.connect(cw); cw.connect(g);
+        } catch (e4) {}
+        MUS.sp = sp;
+      }
+    } catch (e2) { MUS.sp = null; }
+    return true;
   } catch (e) { return false; }
 }
+/* salida de una nota: sin pan va directo (como antes); con pan se coloca a un lado, se acerca poco a poco al centro y manda un poco al eco que rebota */
+function musSale(g, t, dur, pan) {
+  var a = MUS.ctx;
+  if (pan === undefined || !MUS.sp) { g.connect(MUS.g); return; }
+  /* 9-61: con un objeto {az, el, az2} la nota es un "objeto" de audio 3D: se coloca alrededor de la cabeza (ángulo az, altura el, en grados), con HRTF (audio binaural), y se desplaza despacio hasta az2 */
+  if (typeof pan === 'object' && a.createPanner) {
+    try {
+      var P = a.createPanner(), R = 2.4, rd = Math.PI / 180;
+      function xyz(az, el) { return [R * Math.sin(az * rd) * Math.cos(el * rd), R * Math.sin(el * rd), -R * Math.cos(az * rd) * Math.cos(el * rd)]; }
+      var q0 = xyz(pan.az, pan.el), q1 = xyz(pan.az2 === undefined ? pan.az : pan.az2, pan.el);
+      P.panningModel = 'HRTF'; P.distanceModel = 'inverse'; P.refDistance = 1.6; P.rolloffFactor = .5;
+      if (P.positionX && P.positionX.setValueAtTime) {
+        P.positionX.setValueAtTime(q0[0], t); P.positionY.setValueAtTime(q0[1], t); P.positionZ.setValueAtTime(q0[2], t);
+        P.positionX.linearRampToValueAtTime(q1[0], t + dur); P.positionY.linearRampToValueAtTime(q1[1], t + dur); P.positionZ.linearRampToValueAtTime(q1[2], t + dur);
+      } else if (P.setPosition) P.setPosition(q0[0], q0[1], q0[2]);
+      g.connect(P); P.connect(MUS.g); P.connect(MUS.sp); return;
+    } catch (e3) { g.connect(MUS.g); return; }
+  }
+  try {
+    var p = a.createStereoPanner(); p.pan.setValueAtTime(pan, t); p.pan.linearRampToValueAtTime(pan * .35, t + dur);
+    g.connect(p); p.connect(MUS.g); p.connect(MUS.sp);
+  } catch (e) { g.connect(MUS.g); }
+}
 /* una nota larga y suave: ataque lento, caída lenta */
-function musNota(m, t, dur, vol, ataque, tipo, det) {
+function musNota(m, t, dur, vol, ataque, tipo, det, pan) {
   var a = MUS.ctx, o = a.createOscillator(), g = a.createGain();
   o.type = tipo || 'sine'; o.frequency.setValueAtTime(mHz(m), t); if (det) o.detune.value = det;
   g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + ataque); g.gain.setValueAtTime(vol, t + Math.max(ataque, dur - 2.4)); g.gain.linearRampToValueAtTime(0.0001, t + dur);
-  o.connect(g); g.connect(MUS.g); o.start(t); o.stop(t + dur + .1);
+  o.connect(g); musSale(g, t, dur, pan); o.start(t); o.stop(t + dur + .1);
 }
 /* campanita: ataque casi inmediato y caída larga, con un armónico muy suave */
-function musCampana(m, t, vol) {
+function musCampana(m, t, vol, pan) {
   var a = MUS.ctx, o = a.createOscillator(), g = a.createGain(), o2 = a.createOscillator(), g2 = a.createGain();
   o.type = 'sine'; o.frequency.setValueAtTime(mHz(m), t); o2.type = 'sine'; o2.frequency.setValueAtTime(mHz(m) * 2.005, t);
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(0.0001, t + 3.2);
   g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(vol * .22, t + .02); g2.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
-  o.connect(g); g.connect(MUS.g); o2.connect(g2); g2.connect(MUS.g); o.start(t); o.stop(t + 3.3); o2.start(t); o2.stop(t + 1.2);
+  var mx = a.createGain(); o.connect(g); o2.connect(g2); g.connect(mx); g2.connect(mx); musSale(mx, t, 3.3, pan); o.start(t); o.stop(t + 3.3); o2.start(t); o2.stop(t + 1.2);
 }
 /* 9-44, tema Aurora: capa brillante que sube y baja muy despacio y, de vez en cuando, una estrella fugaz. Solo en el inicio, el cuarto y los menús (nunca al contestar) y no con "Menos movimiento". */
 function musAurora() { return document.documentElement.getAttribute('data-tema') === 'aurora' && !ST.cfg.mov && !MUS_VISTAS_FOCO[vistaActual] && !(typeof dormido !== 'undefined' && dormido); }
@@ -78,13 +121,14 @@ function musPaso(t) {
   if (i === 0 && !desc) {                                     /* cada 8 pulsos cambia el acorde */
     var ac4 = amb.prog[Math.floor(MUS.paso / 8) % amb.prog.length], dur = MUS_BEAT * 8 + 2.5;
     musNota(ac4[0] - 12, t, dur, .04, 2.6, 'sine');           /* bajo */
-    for (var k = 0; k < ac4.length; k++) { musNota(ac4[k], t, dur, .014, 3, 'sine', -3); }   /* sin la capa triangular desafinada: el batido molestaba */
+    var PANES = [-.6, .55, -.3, .35, 0]; for (var k = 0; k < ac4.length; k++) { musNota(ac4[k], t, dur, .014, 3, 'sine', -3, PANES[k % PANES.length] * (MUS.paso % 16 === 0 ? 1 : -1)); }   /* el reparto cambia de lado en cada acorde */   /* sin la capa triangular desafinada: el batido molestaba */
   }
   /* melodía escasa: no siempre suena, para que haya silencios y respire */
   if (Math.random() < amb.dens * (desc ? .5 : 1)) {
     var n = amb.mel, j = Math.max(0, Math.min(n.length - 1, MUS.nota + Math.floor(Math.random() * 3) - 1 + (Math.random() < .25 ? 2 * (Math.random() < .5 ? -1 : 1) : 0)));
-    MUS.nota = j; musCampana(n[j], t + (i % 2 ? .12 : 0), .05);
-    if (Math.random() < .22) musCampana(n[Math.max(0, j - 2)], t + MUS_BEAT * .5, .032);
+    MUS.nota = j; var az = (Math.random() * 2 - 1) * (Math.random() < .25 ? 150 : 100), el = 5 + Math.random() * 38;   /* a veces detrás, casi siempre arriba */
+    musCampana(n[j], t + (i % 2 ? .12 : 0), .05, { az: az, el: el, az2: az + (Math.random() - .5) * 70 });
+    if (Math.random() < .22) musCampana(n[Math.max(0, j - 2)], t + MUS_BEAT * .5, .032, { az: -az * .8, el: 10 + Math.random() * 30, az2: -az * .8 + (Math.random() - .5) * 50 });
   }
   MUS.paso++;
 }

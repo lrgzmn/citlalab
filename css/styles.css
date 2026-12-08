@@ -1247,3 +1247,11 @@ html[data-tema=aurora] .qsheet .fb .porque{background:#4a3d1c}
 html.reposo .bob,html.reposo .blink,html.reposo .twinkle,html.reposo .aura,html.reposo .eggidle,html.reposo .respira,html.reposo .spk,html.reposo .rm-tw,html.reposo .rm-sway,html.reposo .rm-up,html.reposo .orb,html.reposo .rise,html.reposo .cgl,html[data-tema=aurora].reposo body::after{animation:none!important}
 html[data-tema=aurora] .fb .lupa{background:#0f3d33;color:#e8fff8;border-color:#7ee0c4}
 html[data-tema=aurora] .fb.nope .lupa{background:#4a1c36;color:#ffe8f1;border-color:#ff9cc0}
+
+/* 9-62: la aurora llega hasta arriba, detrás de la hora y la batería (cuando la app se abre desde el icono de inicio, a pantalla completa) */
+html{background:#0f1b4d}
+html[data-tema=aurora] .top{background:
+  radial-gradient(75% 150% at 18% -20%,rgba(52,211,153,.62),rgba(52,211,153,0) 72%),
+  radial-gradient(70% 150% at 86% -25%,rgba(167,139,250,.66),rgba(167,139,250,0) 72%),
+  radial-gradient(60% 120% at 52% -40%,rgba(56,189,248,.32),rgba(56,189,248,0) 70%),
+  linear-gradient(rgba(14,22,84,.92),rgba(12,18,72,.80))}
