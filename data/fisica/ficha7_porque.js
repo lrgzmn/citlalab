@@ -10,9 +10,9 @@ REPASO.porque({
     'De moléculas de agua': 'Demócrito pensaba en átomos de toda la materia, no solo del agua.'
   },
   'f7-04': {
-    '1897': 'Ese es el año en que Thomson descubrió el electrón.',
-    '1913': 'Ese es el año del modelo de Bohr.',
-    '1932': 'Ese es el año en que Chadwick descubrió el neutrón.'
+    '9 años': 'Restando: 1897 − 1803 = 94, no 9.',
+    '194 años': 'Restando: 1897 − 1803 = 94, no 194.',
+    '1 094 años': 'Restando: 1897 − 1803 = 94, no 1 094.'
   },
   'f7-07': {
     'Dos átomos de hidrógeno y uno de oxígeno': 'Eso es lo que sabemos hoy (H₂O), pero Dalton pensó en la relación más simple: un átomo de cada uno.'
@@ -33,9 +33,9 @@ REPASO.porque({
     'Ninguna partícula pasó, porque la hoja era muy gruesa': 'Al contrario: casi todas pasaron.'
   },
   'f7-35': {
-    'Grande, ligero y neutro': 'Es todo lo contrario: el núcleo es muy pequeño, denso y positivo.',
-    'Con carga negativa': 'La carga negativa es de los electrones. El núcleo tiene protones, que son positivos.',
-    'Hueco y sin masa': 'El núcleo concentra casi toda la masa del átomo.'
+    'Grande, ligero y de carga neutra': 'Es todo lo contrario: el núcleo es muy pequeño, denso y positivo.',
+    'Con carga negativa y muy grande': 'La carga negativa es de los electrones. El núcleo tiene protones, que son positivos.',
+    'Hueco, sin masa y sin carga': 'El núcleo concentra casi toda la masa del átomo.'
   },
   'f7-37': {
     'Bohr': 'Bohr propuso su modelo después, en 1913.',
@@ -43,7 +43,7 @@ REPASO.porque({
     'Demócrito': 'Demócrito vivió más de 2 000 años antes; no había modelo con electrones que desmentir.'
   },
   'f7-49': {
-    'Sí, pero habría tardado más': 'El hidrógeno más común no tiene neutrones, así que no habría nada que descubrir.',
+    'Sí, pero habría tardado muchos más años': 'El hidrógeno más común no tiene neutrones, así que no habría nada que descubrir.',
     'Sí, porque habría sido más fácil detectarlo': 'Sin neutrones en el átomo, no hay neutrones que detectar.',
     'No, porque nadie conocía el hidrógeno': 'El hidrógeno sí se conocía. El motivo es que su átomo más común no tiene neutrones.'
   },
@@ -68,14 +68,14 @@ REPASO.porque({
     '4': 'La tercera órbita admite hasta 8 en el modelo del libro.'
   },
   'f7-68': {
-    'Dentro del núcleo': 'El núcleo tiene protones y neutrones. Los electrones están fuera.',
-    'En línea recta': 'No siguen una línea recta: se mueven alrededor del núcleo, en una nube.',
-    'Sobre una esfera positiva': 'Eso es el modelo de Thomson.'
+    'Dentro del núcleo del átomo': 'El núcleo tiene protones y neutrones. Los electrones están fuera.',
+    'En línea recta y sin desviarse': 'No siguen una línea recta: se mueven alrededor del núcleo, en una nube.',
+    'Sobre una esfera de carga positiva': 'Eso es el modelo de Thomson.'
   },
   'f7-69': {
-    'Su posición exacta': 'En el modelo actual no se puede conocer la posición exacta, solo dónde es más probable.',
-    'Que está quieto': 'Los electrones se mueven todo el tiempo.',
-    'Que está dentro del núcleo': 'Los electrones están fuera del núcleo.'
+    'Su posición exacta en cada instante': 'En el modelo actual no se puede conocer la posición exacta, solo dónde es más probable.',
+    'Que está quieto junto al núcleo': 'Los electrones se mueven todo el tiempo.',
+    'Que siempre está dentro del núcleo': 'Los electrones están fuera del núcleo.'
   },
   'f7-70': {
     'No tiene protones, solo electrones y neutrones': 'Todos los átomos tienen protones.',
@@ -113,9 +113,9 @@ REPASO.porque({
     '10': 'Sumaste en lugar de restar.'
   },
   'f7-80': {
-    '3 en la primera órbita': 'La primera órbita solo admite 2 electrones.',
+    '3 en la primera órbita y 0 en la segunda': 'La primera órbita solo admite 2 electrones.',
     '1 en la primera y 2 en la segunda': 'Primero se llena la primera órbita, con 2 electrones.',
-    '3 en la segunda': 'La primera órbita se llena antes que la segunda.'
+    '3 en la segunda y 0 en la primera': 'La primera órbita se llena antes que la segunda.'
   },
   'f7-82': {
     'Masa atómica más número de protones': 'Sumar da un número mayor que la masa atómica. Hay que restar.',
@@ -162,8 +162,8 @@ REPASO.porque({
     'La mayoría rebotaría y muy pocas pasarían': 'Sin nada duro en el centro no habría rebotes.'
   },
   'f7-104': {
-    '10 en la primera órbita': 'La primera órbita solo admite 2.',
-    '5 en cada una': 'Se llenan en orden: primero 2 y luego 8.',
+    '10 en la primera órbita y 0 en la segunda': 'La primera órbita solo admite 2.',
+    '5 en la primera y 5 en la segunda': 'Se llenan en orden: primero 2 y luego 8.',
     '8 en la primera y 2 en la segunda': 'Está al revés: la primera admite 2 y la segunda 8.'
   },
   'f7-105': {
@@ -207,7 +207,7 @@ REPASO.porque({
     '10 neutrones y 10 electrones': 'En un átomo neutro los electrones son 9, igual que los protones.'
   },
   'f7-113': {
-    '4 en la primera órbita': 'La primera órbita solo admite 2.',
+    '4 en la primera y 0 en la segunda': 'La primera órbita solo admite 2.',
     '3 en la primera y 1 en la segunda': 'La primera se llena con 2 antes de pasar a la siguiente.',
     '1 en la primera y 3 en la segunda': 'La primera se llena con 2 antes de pasar a la siguiente.'
   },
@@ -237,9 +237,9 @@ REPASO.porque({
     'Los libros se actualizan solos cada cierto número de años': 'Los modelos cambian por nuevas pruebas, no por los libros.'
   },
   'f7-122': {
-    'Un resorte muy grande': 'Los relojes atómicos no usan resortes.',
-    'Un motor muy rápido': 'Los relojes atómicos no usan motores.',
-    'La luz del Sol': 'No dependen del Sol.'
+    'Un resorte muy grande y fuerte': 'Los relojes atómicos no usan resortes.',
+    'Un motor eléctrico muy rápido': 'Los relojes atómicos no usan motores.',
+    'La luz del Sol sobre un reloj': 'No dependen del Sol.'
   },
   'f7-123': {
     'Porque los átomos cambian de color según el material': 'El color no es la razón.',

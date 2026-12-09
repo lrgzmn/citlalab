@@ -14,9 +14,9 @@ REPASO.porque({
     "NaOH (sosa)": "NaOH es la sosa, otro compuesto distinto."
   },
   "q1-03": {
-    "Al quemar maíz": "Quemar maíz no produce cal apagada.",
-    "Al evaporar agua de mar": "Evaporar agua de mar produce sal, no cal.",
-    "Al mezclar sal con azúcar": "Mezclar sal con azúcar no da cal."
+    "Quemando maíz en un fogón": "Quemar maíz no produce cal apagada.",
+    "Evaporando agua de mar salada": "Evaporar agua de mar produce sal, no cal.",
+    "Mezclando sal con azúcar fina": "Mezclar sal con azúcar no da cal."
   },
   "q1-04": {
     "Vitamina C": "La cal no aporta vitamina C; aporta calcio.",
@@ -39,14 +39,14 @@ REPASO.porque({
     "Porque se vuelve más dura y más resistente con el agua": "Con mucha humedad la arcilla no se vuelve más dura: se debilita."
   },
   "q1-10": {
-    "Azúcar": "El azúcar no protege al adobe de la humedad.",
-    "Sal": "La sal no protege al adobe de la humedad.",
-    "Aceite de cocina": "El aceite de cocina no se usa para estabilizar el adobe."
+    "Azúcar y piloncillo": "El azúcar no protege al adobe de la humedad.",
+    "Sal de mesa y vinagre": "La sal no protege al adobe de la humedad.",
+    "Aceite de cocina y manteca": "El aceite de cocina no se usa para estabilizar el adobe."
   },
   "q1-11": {
-    "Con el añil": "El añil da tonos azules y morados.",
-    "Con el cempasúchil": "El cempasúchil da tonos amarillos.",
-    "Con la nuez": "La nuez da tonos cafés."
+    "Con el añil, una planta": "El añil da tonos azules y morados.",
+    "Con el cempasúchil seco": "El cempasúchil da tonos amarillos.",
+    "Con la cáscara de nuez": "La nuez da tonos cafés."
   },
   "q1-12": {
     "De un insecto": "La grana cochinilla es un insecto que da el rojo.",
@@ -54,9 +54,9 @@ REPASO.porque({
     "De la cáscara de nuez": "La cáscara de nuez da tonos cafés."
   },
   "q1-13": {
-    "La raíz, para rojos": "La parte usada del cempasúchil es la flor, no la raíz.",
-    "El tronco, para negros": "El tronco no se usa para teñir con cempasúchil.",
-    "La semilla, para azules": "La semilla no se usa para teñir con cempasúchil."
+    "La raíz, para tonos rojos": "La parte usada del cempasúchil es la flor, no la raíz.",
+    "El tronco, para tonos negros": "El tronco no se usa para teñir con cempasúchil.",
+    "La semilla, para tonos azules": "La semilla no se usa para teñir con cempasúchil."
   },
   "q1-14": {
     "Acortando el tiempo de remojo de la materia prima": "Acortar el remojo da tonos más claros, no más intensos.",
@@ -94,14 +94,14 @@ REPASO.porque({
     "Todo lo natural cura cualquier enfermedad sin riesgo alguno para el cuerpo": "Lo natural no cura todo ni está libre de riesgos."
   },
   "q1-23": {
-    "Con aspirina": "La aspirina es un medicamento moderno; el Códice Florentino registra remedios de plantas.",
-    "Con cal": "La cal se usa para nixtamalizar, no para curar quebraduras según el códice.",
-    "Con azúcar": "El azúcar no es el remedio que menciona el códice."
+    "Con aspirina molida y agua": "La aspirina es un medicamento moderno; el Códice Florentino registra remedios de plantas.",
+    "Con cal y agua de lluvia": "La cal se usa para nixtamalizar, no para curar quebraduras según el códice.",
+    "Con azúcar y miel de abeja": "El azúcar no es el remedio que menciona el códice."
   },
   "q1-25": {
-    "Dos partes de maíz por una de cal": "Es al revés: una parte de maíz por dos de disolución de cal.",
-    "Igual cantidad de cada una": "La disolución necesita más líquido que maíz, no igual cantidad.",
-    "Solo cal sin agua": "Sin agua no hay disolución: la cal se usa disuelta."
+    "Dos partes de maíz por una de disolución de cal": "Es al revés: una parte de maíz por dos de disolución de cal.",
+    "Igual cantidad de maíz y de disolución de cal": "La disolución necesita más líquido que maíz, no igual cantidad.",
+    "Solo cal en polvo, sin nada de agua": "Sin agua no hay disolución: la cal se usa disuelta."
   },
   "q1-26": {
     "Para que el nixtamal quede más blanco y más suave": "Retirar el germen y el pericarpio hace perder nutrimentos, no ganar blancura.",
@@ -109,9 +109,9 @@ REPASO.porque({
     "Para que la masa dure menos tiempo sin echarse a perder": "Conservar esas partes no acorta la vida de la masa: aprovecha mejor los nutrimentos."
   },
   "q1-27": {
-    "Hierven en agua": "Los totopos se fríen, no se hierven.",
-    "Congelan": "Los totopos no se congelan.",
-    "Cuecen en vapor": "Los totopos no se cuecen al vapor: se fríen."
+    "Hierven en agua con sal": "Los totopos se fríen, no se hierven.",
+    "Congelan toda la noche": "Los totopos no se congelan.",
+    "Cuecen en vapor de agua": "Los totopos no se cuecen al vapor: se fríen."
   },
   "q1-29": {
     "Porque sustituyen por completo a la ciencia y a la medicina modernas": "Los saberes tradicionales complementan a la ciencia, no la sustituyen.",
@@ -124,9 +124,9 @@ REPASO.porque({
     "Cubrir muros con cal apagada": "Cubrir muros con cal apagada es una práctica tradicional."
   },
   "q1-31": {
-    "Trigo": "El pozol se hace con maíz, no con trigo.",
-    "Arroz": "El pozol no se hace con arroz.",
-    "Soya": "El pozol no se hace con soya."
+    "Trigo integral molido": "El pozol se hace con maíz, no con trigo.",
+    "Arroz cocido": "El pozol no se hace con arroz.",
+    "Soya fermentada": "El pozol no se hace con soya."
   },
   "q1-32": {
     "Café": "El tesgüino no se hace con café.",
@@ -189,9 +189,9 @@ REPASO.porque({
     "La invención del plástico": "No inventó el plástico: sintetizó la noretisterona."
   },
   "q2-14": {
-    "Medicina": "Miramontes no estudió Medicina: se formó en ingeniería química.",
-    "Física": "No se formó en Física.",
-    "Biología": "No se formó en Biología."
+    "Medicina general": "Miramontes no estudió Medicina: se formó en ingeniería química.",
+    "Física nuclear": "No se formó en Física.",
+    "Biología marina": "No se formó en Biología."
   },
   "q2-15": {
     "Los plásticos biodegradables y sus aplicaciones": "No trabajó con plásticos biodegradables.",
@@ -219,9 +219,9 @@ REPASO.porque({
     "H₂O": "H₂O es el agua."
   },
   "q2-21": {
-    "Calienta la Tierra": "La capa de ozono no calienta la Tierra: filtra radiación ultravioleta.",
-    "Produce lluvia": "La capa de ozono no produce lluvia.",
-    "Absorbe CO₂": "Quien absorbe CO₂ no es la capa de ozono."
+    "Calienta la Tierra en invierno": "La capa de ozono no calienta la Tierra: filtra radiación ultravioleta.",
+    "Produce la lluvia de la región": "La capa de ozono no produce lluvia.",
+    "Absorbe el CO₂ del aire": "Quien absorbe CO₂ no es la capa de ozono."
   },
   "q2-22": {
     "El Premio Nobel de la Paz": "El Nobel de la Paz lo ganó otro mexicano, García Robles.",
@@ -259,9 +259,9 @@ REPASO.porque({
     "Del aire": "El aire no es la materia prima principal."
   },
   "q3-07": {
-    "Que se disuelven en agua": "Los plásticos no se disuelven en agua; esa es parte del problema.",
-    "Que se queman solos": "Los plásticos no se queman solos.",
-    "Que son muy pesados": "Los plásticos son ligeros, no pesados."
+    "Que se disuelven en agua con facilidad": "Los plásticos no se disuelven en agua; esa es parte del problema.",
+    "Que se queman solos con el calor": "Los plásticos no se queman solos.",
+    "Que son muy pesados y densos": "Los plásticos son ligeros, no pesados."
   },
   "q3-08": {
     "Son pesados y frágiles, por eso casi no se usan en los envases": "Los plásticos son ligeros y resistentes, no pesados y frágiles.",
@@ -300,8 +300,8 @@ REPASO.porque({
   },
   "q3-17": {
     "Polietileno de baja densidad, de bolsas": "El de baja densidad es el PEBD, usado en bolsas.",
-    "Poliestireno": "El poliestireno es el PS.",
-    "Nailon": "El nailon es otro tipo de polímero."
+    "Poliestireno, como el unicel": "El poliestireno es el PS.",
+    "Nailon, como el de las medias": "El nailon es otro tipo de polímero."
   },
   "q3-18": {
     "Polietilentereftalato, el de las botellas de agua": "El PET es el polietilentereftalato.",
@@ -314,9 +314,9 @@ REPASO.porque({
     "Polipropileno": "El polipropileno es el PP, de contenedores y tapas."
   },
   "q3-20": {
-    "Poliestireno": "El poliestireno es el de los vasos de unicel.",
-    "PVC": "El PVC se usa en tuberías.",
-    "Nailon": "El nailon es una fibra textil."
+    "Poliestireno (PS)": "El poliestireno es el de los vasos de unicel.",
+    "Cloruro de polivinilo": "El PVC se usa en tuberías.",
+    "Nailon (poliamida)": "El nailon es una fibra textil."
   },
   "q3-21": {
     "PVC, unicel y nailon": "El PVC, el unicel y el nailon son más difíciles de reciclar.",
@@ -384,9 +384,9 @@ REPASO.porque({
     "No es una propiedad": "La densidad sí es una propiedad del material."
   },
   "q4-09": {
-    "Volumen entre masa": "Volumen entre masa es lo inverso de la densidad.",
-    "Masa por volumen": "La densidad no se obtiene multiplicando masa por volumen.",
-    "Masa más volumen": "La densidad no se obtiene sumando masa y volumen."
+    "Volumen entre masa (d = v/m)": "Volumen entre masa es lo inverso de la densidad.",
+    "Masa por volumen (d = m·v)": "La densidad no se obtiene multiplicando masa por volumen.",
+    "Masa más volumen (d = m + v)": "La densidad no se obtiene sumando masa y volumen."
   },
   "q4-10": {
     "Aproximadamente 1.04 g/cm³": "1.04 g/cm³ sale de dividir entre 98 mL, el volumen final; el volumen del mármol es 98 − 60 = 38 mL.",
@@ -439,9 +439,9 @@ REPASO.porque({
     "Solo cambia con la masa": "No depende solo de la masa."
   },
   "q4-20": {
-    "260 g": "260 g es lo que se disuelve a 50 °C; sobra lo demás: 300 − 260 = 40 g.",
-    "300 g": "300 g es todo el azúcar; solo se disuelven 260 g.",
-    "0 g": "Sí sobra azúcar sin disolver: 40 g."
+    "Alrededor de 260 g": "260 g es lo que se disuelve a 50 °C; sobra lo demás: 300 − 260 = 40 g.",
+    "Alrededor de 300 g": "300 g es todo el azúcar; solo se disuelven 260 g.",
+    "Alrededor de 0 g": "Sí sobra azúcar sin disolver: 40 g."
   },
   "q4-21": {
     "Porque el hielo se derrite más rápido en el agua con azúcar": "El motivo no es el derretimiento del hielo: es que al bajar la temperatura disminuye la solubilidad.",
@@ -479,9 +479,9 @@ REPASO.porque({
     "0 °C": "0 °C es la temperatura de congelación."
   },
   "q4-29": {
-    "0 °C": "0 °C es la congelación del agua.",
-    "50 °C": "50 °C no es la ebullición.",
-    "212 °C": "212 °F equivalen a 100 °C; 212 °C no es la ebullición del agua."
+    "0 °C a 1 atm (760 mmHg)": "0 °C es la congelación del agua.",
+    "50 °C a 1 atm (760 mmHg)": "50 °C no es la ebullición.",
+    "212 °C a 1 atm (760 mmHg)": "212 °F equivalen a 100 °C; 212 °C no es la ebullición del agua."
   },
   "q4-30": {
     "Ninguna, porque todas tienen una temperatura de fusión menor que 20 °C": "Las tres son sólidas a 20 °C porque funden por encima de esa temperatura.",
@@ -494,9 +494,9 @@ REPASO.porque({
     "Solo el benceno, porque los otros dos son sólidos": "No solo el benceno: las tres son líquidas."
   },
   "q4-32": {
-    "Ninguna": "Sí hay gases: las cuatro hierven por debajo de 20 °C.",
-    "Solo el metano": "No solo el metano: las cuatro son gases.",
-    "Solo el butano": "No solo el butano: las cuatro son gases."
+    "Ninguna de las cuatro": "Sí hay gases: las cuatro hierven por debajo de 20 °C.",
+    "Solo el metano y el etano": "No solo el metano: las cuatro son gases.",
+    "Solo el butano y el propano": "No solo el butano: las cuatro son gases."
   },
   "q4-33": {
     "CH₃–CH₃–CH₃": "CH₃–CH₃–CH₃ no es una fórmula posible: el carbono central no puede tener tantos enlaces.",
@@ -504,14 +504,14 @@ REPASO.porque({
     "CH₄": "CH₄ es el metano."
   },
   "q4-34": {
-    "La temperatura de un líquido": "La temperatura de un líquido no es viscosidad.",
-    "El color": "El color no es viscosidad.",
-    "La cantidad de soluto": "La cantidad de soluto no es viscosidad."
+    "La temperatura de un líquido al hervir": "La temperatura de un líquido no es viscosidad.",
+    "El color que tiene el líquido": "El color no es viscosidad.",
+    "La cantidad de soluto disuelto": "La cantidad de soluto no es viscosidad."
   },
   "q4-35": {
-    "Que es el menos viscoso": "Tardó más, no menos: es el más viscoso.",
-    "Que es el más ligero": "Tardar más no indica que sea más ligero.",
-    "Que es el más caliente": "Tardar más no indica que esté más caliente."
+    "Que es el menos viscoso de todos": "Tardó más, no menos: es el más viscoso.",
+    "Que es el más ligero del grupo": "Tardar más no indica que sea más ligero.",
+    "Que es el más caliente del grupo": "Tardar más no indica que esté más caliente."
   },
   "q4-36": {
     "La glicerina": "La glicerina fue la que tardó más, 14.9 s.",
@@ -614,14 +614,14 @@ REPASO.porque({
     "El sacarómetro": "El sacarómetro mide azúcar."
   },
   "q5-19": {
-    "La cantidad de azúcar": "El azúcar se mide con un sacarómetro.",
-    "La cantidad de sal": "La sal se mide con un salinómetro.",
-    "La acidez": "La acidez no la mide un alcoholímetro."
+    "La cantidad de azúcar que tiene": "El azúcar se mide con un sacarómetro.",
+    "La cantidad de sal en la bebida": "La sal se mide con un salinómetro.",
+    "La acidez o el pH de la bebida": "La acidez no la mide un alcoholímetro."
   },
   "q5-20": {
-    "El nivel de alcohol": "El alcohol se mide con un alcoholímetro.",
-    "La densidad de la leche": "La densidad de la leche se mide con un lactómetro.",
-    "La salinidad": "La salinidad se mide con un salinómetro."
+    "El nivel de alcohol en jarabes": "El alcohol se mide con un alcoholímetro.",
+    "La densidad de la leche entera": "La densidad de la leche se mide con un lactómetro.",
+    "La salinidad de los jarabes": "La salinidad se mide con un salinómetro."
   },
   "q5-21": {
     "Un termómetro y una regla graduada en centímetros": "Un termómetro y una regla no dan masa ni volumen.",
@@ -674,9 +674,9 @@ REPASO.porque({
     "Que es una sustancia pura, porque tiene sal disuelta": "No es sustancia pura: su composición cambia con la profundidad."
   },
   "q6-05": {
-    "Un tipo de reacción": "Una fase no es un tipo de reacción.",
-    "Un instrumento": "Una fase no es un instrumento.",
-    "Una temperatura": "Una fase no es una temperatura."
+    "Un tipo de reacción química": "Una fase no es un tipo de reacción.",
+    "Un instrumento de laboratorio": "Una fase no es un instrumento.",
+    "Una temperatura de cambio de estado": "Una fase no es una temperatura."
   },
   "q6-07": {
     "Soluto: agua; disolvente: sal": "Está invertido: el soluto es la sal y el disolvente es el agua.",
@@ -689,9 +689,9 @@ REPASO.porque({
     "Un elemento": "Una mezcla no es un elemento."
   },
   "q6-09": {
-    "Una": "Hay dos fases: el agua salada y el huevo.",
-    "Tres": "Hay dos fases, no tres: el agua salada es una sola.",
-    "Cuatro": "No son cuatro fases."
+    "Una, porque todo es líquido": "Hay dos fases: el agua salada y el huevo.",
+    "Tres, con la sal aparte": "Hay dos fases, no tres: el agua salada es una sola.",
+    "Cuatro, una por cada partícula": "No son cuatro fases."
   },
   "q6-10": {
     "La homogénea tiene más fases visibles que la heterogénea": "La homogénea tiene una sola fase visible, no más.",
@@ -719,9 +719,9 @@ REPASO.porque({
     "Un elemento": "Una aleación no es un elemento."
   },
   "q6-17": {
-    "Heterogénea": "El acero es una aleación uniforme, no heterogénea.",
-    "Un compuesto": "El acero no es un compuesto.",
-    "Un elemento": "El acero no es un elemento."
+    "Heterogénea (con fases)": "El acero es una aleación uniforme, no heterogénea.",
+    "Un compuesto (fórmula fija)": "El acero no es un compuesto.",
+    "Un elemento (un solo átomo)": "El acero no es un elemento."
   },
   "q6-18": {
     "Heterogénea": "El bronce es una aleación uniforme: homogénea.",
@@ -785,8 +785,8 @@ REPASO.porque({
   },
   "q6-30": {
     "Dispersa: gas; dispersante: sólido": "Está invertido: las partículas sólidas están dispersas en el gas.",
-    "Ambas líquidas": "El humo no es de dos líquidos.",
-    "Ambas gases": "El humo tiene partículas sólidas, no solo gases."
+    "Ambas son fases líquidas": "El humo no es de dos líquidos.",
+    "Ambas son fases gaseosas": "El humo tiene partículas sólidas, no solo gases."
   },
   "q6-31": {
     "Un gas disperso en un sólido, como el pan": "Un gas en un sólido es una espuma sólida, como el pan.",
@@ -815,23 +815,23 @@ REPASO.porque({
   },
   "q7-02": {
     "En la temperatura de ebullición": "La temperatura de ebullición se usa en la destilación.",
-    "En la carga eléctrica": "La carga eléctrica no interviene en el tamizado.",
-    "En el color": "El color no es la base del tamizado."
+    "En la carga eléctrica del polvo": "La carga eléctrica no interviene en el tamizado.",
+    "En el color de las partículas": "El color no es la base del tamizado."
   },
   "q7-03": {
-    "La sal": "La sal no es atraída por un imán.",
-    "Las virutas": "Las virutas de madera no son atraídas por un imán.",
-    "Ninguno": "Sí se separa un componente: los clips."
+    "La sal, que es muy fina": "La sal no es atraída por un imán.",
+    "Las virutas de madera": "Las virutas de madera no son atraídas por un imán.",
+    "Ninguno de los componentes": "Sí se separa un componente: los clips."
   },
   "q7-04": {
-    "Las virutas se disuelven": "Las virutas de madera no se disuelven.",
-    "Todo se disuelve": "No todo se disuelve: solo la sal.",
-    "Nada cambia": "Sí cambia algo: la sal se disuelve."
+    "Las virutas se disuelven, la sal no": "Las virutas de madera no se disuelven.",
+    "Todo se disuelve en el agua": "No todo se disuelve: solo la sal.",
+    "Nada cambia, todo queda igual": "Sí cambia algo: la sal se disuelve."
   },
   "q7-05": {
-    "El agua salada": "El agua salada pasa por el colador.",
-    "La sal disuelta": "La sal disuelta pasa con el agua.",
-    "Los clips": "Los clips ya se habían retirado con el imán."
+    "Toda el agua salada": "El agua salada pasa por el colador.",
+    "La sal ya disuelta": "La sal disuelta pasa con el agua.",
+    "Los clips de hierro": "Los clips ya se habían retirado con el imán."
   },
   "q7-06": {
     "Separar líquidos mezclados usando sus distintos puntos de ebullición": "Eso describe la destilación o la decantación.",
@@ -839,9 +839,9 @@ REPASO.porque({
     "Separar los componentes de una mezcla por su color": "Eso describe la cromatografía."
   },
   "q7-07": {
-    "Imantación": "El imán no atrae ni sal ni virutas.",
-    "Tamizado": "El tamizado separa por tamaño, no por solubilidad.",
-    "Destilación": "La destilación separa líquidos."
+    "Imantación con un imán": "El imán no atrae ni sal ni virutas.",
+    "Tamizado con una malla": "El tamizado separa por tamaño, no por solubilidad.",
+    "Destilación con calor": "La destilación separa líquidos."
   },
   "q7-08": {
     "La destilación": "La destilación separa líquidos.",
@@ -854,9 +854,9 @@ REPASO.porque({
     "Pasar un sólido directamente a gas sin que se vuelva líquido": "Pasar de sólido a gas sin ser líquido es sublimación."
   },
   "q7-12": {
-    "Por imantación": "La sal no es magnética.",
-    "Por tamizado": "El tamizado separa por tamaño; la sal está disuelta.",
-    "Por cromatografía": "La cromatografía no se usa para obtener sal del mar."
+    "Por imantación con un imán": "La sal no es magnética.",
+    "Por tamizado con una malla": "El tamizado separa por tamaño; la sal está disuelta.",
+    "Por cromatografía en papel": "La cromatografía no se usa para obtener sal del mar."
   },
   "q7-13": {
     "La filtración": "La filtración separa sólidos de líquidos.",
@@ -864,34 +864,34 @@ REPASO.porque({
     "La destilación": "La destilación separa líquidos."
   },
   "q7-14": {
-    "Imantación": "El yodo no es atraído por el imán.",
-    "Filtración": "La filtración separa sólidos de líquidos.",
-    "Decantación": "La decantación separa un líquido de un sólido."
+    "Imantación con un imán": "El yodo no es atraído por el imán.",
+    "Filtración con papel": "La filtración separa sólidos de líquidos.",
+    "Decantación con embudo": "La decantación separa un líquido de un sólido."
   },
   "q7-15": {
-    "La destilación": "La destilación separa líquidos.",
-    "La centrifugación": "La centrifugación separa por densidad con giro.",
-    "La sublimación": "La sublimación pasa un sólido a gas."
+    "La destilación simple": "La destilación separa líquidos.",
+    "La centrifugación rápida": "La centrifugación separa por densidad con giro.",
+    "La sublimación del sólido": "La sublimación pasa un sólido a gas."
   },
   "q7-16": {
-    "La destilación": "La destilación no se usa al preparar café o té.",
-    "La imantación": "La imantación no interviene.",
-    "La sublimación": "La sublimación no interviene."
+    "La destilación simple": "La destilación no se usa al preparar café o té.",
+    "La imantación con imán": "La imantación no interviene.",
+    "La sublimación del sólido": "La sublimación no interviene."
   },
   "q7-18": {
-    "La imantación": "La imantación solo atrae materiales con hierro.",
-    "La destilación": "La destilación separa líquidos.",
-    "La sublimación": "La sublimación pasa un sólido a gas."
+    "La imantación con un imán": "La imantación solo atrae materiales con hierro.",
+    "La destilación con alambique": "La destilación separa líquidos.",
+    "La sublimación del extracto": "La sublimación pasa un sólido a gas."
   },
   "q7-19": {
-    "Por filtración": "La filtración no separa dos líquidos.",
-    "Por imantación": "La imantación no separa líquidos.",
-    "Por cromatografía": "La cromatografía no separa agua y aceite."
+    "Por filtración con papel": "La filtración no separa dos líquidos.",
+    "Por imantación con imán": "La imantación no separa líquidos.",
+    "Por cromatografía en papel": "La cromatografía no separa agua y aceite."
   },
   "q7-20": {
-    "El agua": "El agua es más densa que el aceite y queda abajo.",
-    "Ninguno": "Sí queda uno arriba: el aceite.",
-    "Ambos están mezclados": "El agua y el aceite no se mezclan: forman dos capas."
+    "El agua, porque es menos densa": "El agua es más densa que el aceite y queda abajo.",
+    "Ninguno, se mezclan siempre": "Sí queda uno arriba: el aceite.",
+    "Ambos, porque se mezclan bien": "El agua y el aceite no se mezclan: forman dos capas."
   },
   "q7-21": {
     "La destilación": "La destilación separa líquidos por ebullición.",
@@ -904,14 +904,14 @@ REPASO.porque({
     "Por imantación, con un imán sobre el recipiente": "El imán no actúa sobre líquidos."
   },
   "q7-23": {
-    "Heterogénea": "El agua con alcohol es homogénea porque se mezclan por completo.",
-    "Un compuesto": "Una mezcla no es un compuesto.",
-    "Un elemento": "Una mezcla no es un elemento."
+    "Heterogénea, de dos líquidos insolubles": "El agua con alcohol es homogénea porque se mezclan por completo.",
+    "Un compuesto de agua y alcohol": "Una mezcla no es un compuesto.",
+    "Un elemento de dos líquidos": "Una mezcla no es un elemento."
   },
   "q7-24": {
-    "Homogénea": "Agua y aceite no se mezclan: forman fases, es heterogénea.",
-    "Un compuesto": "Una mezcla no es un compuesto.",
-    "Un elemento": "Una mezcla no es un elemento."
+    "Homogénea, de dos líquidos solubles": "Agua y aceite no se mezclan: forman fases, es heterogénea.",
+    "Un compuesto de agua y aceite": "Una mezcla no es un compuesto.",
+    "Un elemento de dos líquidos": "Una mezcla no es un elemento."
   },
   "q7-25": {
     "Sal y agua, que se separan al hervir el petróleo": "En la destilación del petróleo no se separan sal y agua.",
@@ -919,9 +919,9 @@ REPASO.porque({
     "Oxígeno y nitrógeno del aire que se disuelven en el petróleo": "El oxígeno y el nitrógeno se separan del aire, no del petróleo."
   },
   "q7-26": {
-    "La filtración": "La filtración no separa gases.",
-    "La decantación": "La decantación no separa gases.",
-    "La imantación": "La imantación no separa gases."
+    "La filtración con papel poroso": "La filtración no separa gases.",
+    "La decantación con un embudo": "La decantación no separa gases.",
+    "La imantación con un imán": "La imantación no separa gases."
   },
   "q7-27": {
     "En el color únicamente, sin importar el papel ni el disolvente": "La cromatografía no se basa solo en el color.",
@@ -979,9 +979,9 @@ REPASO.porque({
     "2.6 g/mL": "2.6 g/mL es la masa por litro, no por mililitro."
   },
   "q8-06": {
-    "La que disuelve": "La que disuelve es el disolvente.",
-    "El recipiente": "El recipiente no es el soluto.",
-    "El calor": "El calor no es el soluto."
+    "La sustancia que disuelve": "La que disuelve es el disolvente.",
+    "El recipiente que la contiene": "El recipiente no es el soluto.",
+    "El calor que se le aplica": "El calor no es el soluto."
   },
   "q8-07": {
     "(masa del disolvente ÷ masa del soluto) × 100": "Dividir el disolvente entre el soluto no da el porcentaje en masa.",
@@ -1029,9 +1029,9 @@ REPASO.porque({
     "0.048 %": "0.048 % no resulta del cálculo con 150 mL."
   },
   "q8-16": {
-    "Está dentro del rango": "0.00032 % no está dentro del rango de 0.1 % a 0.145 %.",
+    "Está dentro del rango permitido": "0.00032 % no está dentro del rango de 0.1 % a 0.145 %.",
     "Queda por arriba del rango": "No queda por arriba: queda muy por debajo.",
-    "No se puede comparar": "Sí se puede comparar: ambos son porcentajes."
+    "No se puede comparar con el rango": "Sí se puede comparar: ambos son porcentajes."
   },
   "q8-18": {
     "(masa del soluto ÷ masa de la disolución) × 100": "Esa es la fórmula del porcentaje en masa.",
@@ -1064,9 +1064,9 @@ REPASO.porque({
     "Siempre 0 °C": "0 °C es la congelación."
   },
   "q8-24": {
-    "Aumenta": "Al disolver sal baja la temperatura de congelación.",
-    "No cambia": "Sí cambia: disminuye.",
-    "Se vuelve 100 °C": "100 °C es la ebullición."
+    "Aumenta (más de 0 °C)": "Al disolver sal baja la temperatura de congelación.",
+    "No cambia (sigue en 0 °C)": "Sí cambia: disminuye.",
+    "Se vuelve igual a 100 °C": "100 °C es la ebullición."
   },
   "q8-25": {
     "Porque la sal calienta el hielo y acelera que se derrita": "La sal no calienta el hielo: lo derrite y lo enfría más.",
@@ -1115,8 +1115,8 @@ REPASO.porque({
   },
   "q8-40": {
     "Aumenta, porque hay más líquido": "Más agua no aumenta la concentración: la diluye.",
-    "No cambia nunca": "La concentración sí cambia al agregar agua.",
-    "Se vuelve cero de inmediato": "No se vuelve cero: disminuye."
+    "No cambia nunca, aunque se diluya": "La concentración sí cambia al agregar agua.",
+    "Se vuelve cero al instante y sin soluto": "No se vuelve cero: disminuye."
   },
   "q9-01": {
     "Menos de 20 %": "Menos de 20 % no es suficiente para desinfectar.",
@@ -1144,9 +1144,9 @@ REPASO.porque({
     "Agua con jabón y un poco de colorante que se usa para blanquear": "El cloro comercial no es agua con jabón."
   },
   "q9-08": {
-    "Agua pura": "Mezclar cloro con ácidos no produce agua pura.",
-    "Una sal inofensiva": "No se produce una sal inofensiva, sino un gas tóxico.",
-    "Un perfume": "No se produce un perfume."
+    "Agua pura sin riesgos": "Mezclar cloro con ácidos no produce agua pura.",
+    "Una sal inofensiva y soluble": "No se produce una sal inofensiva, sino un gas tóxico.",
+    "Un perfume más fresco": "No se produce un perfume."
   },
   "q9-13": {
     "Es mejor usar el doble siempre, porque así se desinfecta más": "Usar el doble no desinfecta más y aumenta los riesgos.",
@@ -1159,9 +1159,9 @@ REPASO.porque({
     "Porcentaje por masa": "ppm no es porcentaje por masa."
   },
   "q9-15": {
-    "Cuando son muy grandes": "ppm sirve para concentraciones muy pequeñas, no muy grandes.",
-    "Para medir temperaturas": "ppm no se usa para temperaturas.",
-    "Para medir tiempos": "ppm no se usa para tiempos."
+    "Cuando las concentraciones son muy grandes": "ppm sirve para concentraciones muy pequeñas, no muy grandes.",
+    "Para medir temperaturas de líquidos": "ppm no se usa para temperaturas.",
+    "Para medir tiempos de reacción": "ppm no se usa para tiempos."
   },
   "q9-16": {
     "En grados": "Los grados no expresan concentración.",
@@ -1174,14 +1174,14 @@ REPASO.porque({
     "De la forma del recipiente": "La forma del recipiente no determina la eficacia del ozono."
   },
   "q9-18": {
-    "290 ppm": "290 ppm es cien veces más: 290 µg por 100 g son 2.9 mg por kg.",
-    "0.29 ppm": "0.29 ppm es diez veces menos.",
-    "29 ppm": "29 ppm es diez veces más."
+    "290 ppm (290 mg por kg)": "290 ppm es cien veces más: 290 µg por 100 g son 2.9 mg por kg.",
+    "0.29 ppm (0.29 mg por kg)": "0.29 ppm es diez veces menos.",
+    "29 ppm (29 mg por kg)": "29 ppm es diez veces más."
   },
   "q9-19": {
-    "Porcentaje en volumen": "Por cada 100 g de polvo no es porcentaje en volumen.",
-    "ppm": "No son ppm: son gramos por cada 100 g.",
-    "g/mL": "g/mL no aplica a un polvo."
+    "Porcentaje en volumen (mL por 100 mL)": "Por cada 100 g de polvo no es porcentaje en volumen.",
+    "Partes por millón (ppm)": "No son ppm: son gramos por cada 100 g.",
+    "Gramos por mililitro (g/mL)": "g/mL no aplica a un polvo."
   },
   "q9-20": {
     "8.7 %": "8.7 % es diez veces menos.",
@@ -1289,14 +1289,14 @@ REPASO.porque({
     "Ninguna consecuencia, porque son productos naturales y seguros": "Aunque se usen en el campo, pueden dañar el ambiente si son excesivos."
   },
   "q10-13": {
-    "Gasolina": "La gasolina no es un fertilizante.",
-    "Plástico triturado": "El plástico triturado no es un fertilizante.",
-    "Cloro": "El cloro no es un fertilizante."
+    "Gasolina de los autos": "La gasolina no es un fertilizante.",
+    "Plástico triturado y molido": "El plástico triturado no es un fertilizante.",
+    "Cloro de las albercas": "El cloro no es un fertilizante."
   },
   "q10-14": {
-    "Cloro": "El cloro no es un plaguicida natural.",
-    "Gasolina": "La gasolina no es un plaguicida natural.",
-    "Sosa": "La sosa no es un plaguicida natural."
+    "Cloro concentrado de alberca": "El cloro no es un plaguicida natural.",
+    "Gasolina rociada en las hojas": "La gasolina no es un plaguicida natural.",
+    "Sosa cáustica en polvo": "La sosa no es un plaguicida natural."
   },
   "q10-16": {
     "Hidráulica, nuclear y solar": "Hidráulica, nuclear y solar aportaron menos.",
@@ -1324,9 +1324,9 @@ REPASO.porque({
     "No contaminan, porque vienen de la naturaleza y no de fábricas": "Sí contaminan al quemarse."
   },
   "q10-22": {
-    "Solo sonora": "No produce solo sonora.",
-    "Solo magnética": "No produce solo magnética.",
-    "Ninguna": "Sí produce energía al quemarse."
+    "Solo energía sonora": "No produce solo sonora.",
+    "Solo energía magnética": "No produce solo magnética.",
+    "Ninguna energía útil": "Sí produce energía al quemarse."
   },
   "q10-23": {
     "El agua": "El agua no es la materia prima más usada para productos químicos.",
@@ -1354,8 +1354,8 @@ REPASO.porque({
     "Producir solamente plásticos, porque son los más baratos de fabricar": "No es producir solo plásticos."
   },
   "q10-30": {
-    "Tirar todo junto": "Tirar todo junto dificulta el manejo de residuos.",
-    "Quemar la basura": "Quemar la basura contamina.",
-    "Enterrarla sin separar": "Enterrar sin separar no resuelve el problema."
+    "Tirar todo junto en una bolsa": "Tirar todo junto dificulta el manejo de residuos.",
+    "Quemar la basura en el patio": "Quemar la basura contamina.",
+    "Enterrarla toda sin separar": "Enterrar sin separar no resuelve el problema."
   }
 });

@@ -22,9 +22,9 @@ REPASO.porque({
     "Núcleos": "El núcleo es la parte central del átomo, no un agrupamiento de átomos."
   },
   "f7-12": {
-    "No tienen masa": "Las motas sí tienen masa; solo se ven porque la luz las ilumina.",
-    "Son todas distintas": "Lo que muestran es movimiento, no que sean distintas.",
-    "Están quietas": "Si estuvieran quietas no se verían moverse en el haz de luz."
+    "No tienen masa ni volumen": "Las motas sí tienen masa; solo se ven porque la luz las ilumina.",
+    "Son todas de colores distintos": "Lo que muestran es movimiento, no que sean distintas.",
+    "Están quietas todo el tiempo": "Si estuvieran quietas no se verían moverse en el haz de luz."
   },
   "f7-13": {
     "Color y olor": "El color y el olor no son propiedades de toda la materia.",
@@ -42,9 +42,9 @@ REPASO.porque({
     "Con un microscopio": "En esa época no se podían ver partículas con un microscopio."
   },
   "f7-22": {
-    "1803": "1803 es la fecha del modelo de Dalton.",
-    "1913": "1913 es la fecha del modelo de Bohr.",
-    "1932": "1932 es la fecha en que Chadwick descubrió el neutrón."
+    "El neutrón": "El neutrón se descubrió después, en 1932.",
+    "Los dos el mismo año": "No: 1897 y 1932 son años distintos, con 35 años de diferencia.",
+    "No se puede saber": "Sí se puede: 1897 es antes que 1932."
   },
   "f7-23": {
     "Positiva": "El electrón tiene carga negativa; el protón es el positivo.",
@@ -97,19 +97,19 @@ REPASO.porque({
     "Cambia según el átomo": "La carga del neutrón no cambia: siempre es neutro."
   },
   "f7-48": {
-    "1897": "1897 es la fecha en que Thomson descubrió el electrón.",
-    "1803": "1803 es la fecha del modelo de Dalton.",
-    "1913": "1913 es la fecha del modelo de Bohr."
+    "90 años": "Restando: 1932 − 1913 = 19, no 90.",
+    "2 años": "Es más: 1932 − 1913 = 19 años.",
+    "190 años": "Restando: 1932 − 1913 = 19, no 190."
   },
   "f7-102": {
-    "No, todos tienen al menos uno": "Sí existe: el hidrógeno más común tiene un solo protón y ningún neutrón.",
-    "Solo si no tiene electrones": "Tener o no electrones no determina si hay neutrones.",
-    "Solo los átomos muy pesados": "Los átomos pesados suelen tener muchos neutrones."
+    "No, todos tienen al menos uno en el núcleo": "Sí existe: el hidrógeno más común tiene un solo protón y ningún neutrón.",
+    "Solo si no tiene ningún electrón": "Tener o no electrones no determina si hay neutrones.",
+    "Solo los átomos muy pesados y grandes": "Los átomos pesados suelen tener muchos neutrones."
   },
   "f7-56": {
-    "1803": "1803 es la fecha del modelo de Dalton.",
-    "1897": "1897 es la fecha en que Thomson descubrió el electrón.",
-    "1932": "1932 es la fecha en que Chadwick descubrió el neutrón."
+    "10 años": "Restando: 1913 − 1803 = 110, no 10.",
+    "210 años": "Restando: 1913 − 1803 = 110, no 210.",
+    "1 100 años": "Restando: 1913 − 1803 = 110, no 1 100."
   },
   "f7-65": {
     "En una nube alrededor del núcleo": "Los electrones son los que están en una nube alrededor del núcleo.",
@@ -123,8 +123,8 @@ REPASO.porque({
   },
   "f7-67": {
     "En la nube de electrones": "En la nube están los electrones.",
-    "Fuera del átomo": "Los neutrones forman parte del átomo.",
-    "En las órbitas": "Los electrones son los que están en órbitas."
+    "Fuera del átomo, en el aire": "Los neutrones forman parte del átomo.",
+    "En las órbitas de los electrones": "Los electrones son los que están en órbitas."
   },
   "f7-72": {
     "Protones, moléculas y electrones": "Las moléculas no son partículas del átomo: están formadas por átomos.",
@@ -142,9 +142,9 @@ REPASO.porque({
     "Bohr": "Bohr propuso su modelo en 1913."
   },
   "f7-88": {
-    "Unos 20 años": "20 años es muy poco: Demócrito vivió hace más de 2 000 años.",
-    "Unos 200 años": "200 años tampoco alcanza para ese intervalo.",
-    "Unos 10 años": "10 años no corresponde a esa distancia en el tiempo."
+    "Unos veinte años": "20 años es muy poco: Demócrito vivió hace más de 2 000 años.",
+    "Unos doscientos años": "200 años tampoco alcanza para ese intervalo.",
+    "Unos diez años": "10 años no corresponde a esa distancia en el tiempo."
   },
   "f7-90": {
     "La invención de la rueda": "La rueda es muy anterior al conocimiento del átomo.",
@@ -152,14 +152,14 @@ REPASO.porque({
     "Encender fuego con piedras": "Encender fuego con piedras es muy antiguo y no usa el conocimiento atómico."
   },
   "f7-91": {
-    "La rotación de la Luna": "La rotación de la Luna no define el segundo.",
-    "El latido del corazón": "El latido del corazón no es una referencia exacta.",
-    "La caída de una gota": "La caída de una gota no es una referencia exacta."
+    "La rotación de la Luna en su eje": "La rotación de la Luna no define el segundo.",
+    "El latido del corazón humano": "El latido del corazón no es una referencia exacta.",
+    "La caída de una gota de agua": "La caída de una gota no es una referencia exacta."
   },
   "f7-92": {
-    "Pluviómetros": "Los pluviómetros miden lluvia.",
-    "Termómetros": "Los termómetros miden temperatura.",
-    "Microscopios ópticos": "Los microscopios ópticos usan luz y no lanzan partículas."
+    "Pluviómetros del clima": "Los pluviómetros miden lluvia.",
+    "Termómetros de mercurio": "Los termómetros miden temperatura.",
+    "Microscopios ópticos de luz": "Los microscopios ópticos usan luz y no lanzan partículas."
   },
   "f7-93": {
     "Cambiar el color del cielo": "Conocer los átomos no cambia el color del cielo.",

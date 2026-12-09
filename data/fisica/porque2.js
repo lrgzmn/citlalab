@@ -109,9 +109,9 @@ REPASO.porque({
     "El rover Curiosity que explora la superficie de Marte": "Curiosity es otro proyecto; Carmen Félix trabajó en PhoneSat."
   },
   "f2-05": {
-    "Es ingeniera geofísica": "La ingeniera geofísica de la ficha es Xyoli Pérez Campos.",
-    "Es neuroquímica": "La neuroquímica es otro campo; Yilen Gómez Maqueo Chew es astrónoma.",
-    "Es ingeniera aeroespacial": "La ingeniería aeroespacial es el campo de otra científica de la ficha, no de Yilen."
+    "Es ingeniera geofísica petrolera": "La ingeniera geofísica de la ficha es Xyoli Pérez Campos.",
+    "Es neuroquímica y estudia el cerebro": "La neuroquímica es otro campo; Yilen Gómez Maqueo Chew es astrónoma.",
+    "Es ingeniera aeroespacial de cohetes": "La ingeniería aeroespacial es el campo de otra científica de la ficha, no de Yilen."
   },
   "f2-06": {
     "Es astrónoma y se dedica a divulgar la ciencia del universo": "Astrónoma y divulgadora describe a Julieta Fierro.",
@@ -139,9 +139,9 @@ REPASO.porque({
     "El primer satélite mexicano de comunicación para la televisión": "Su aportación fue un adaptador para ver imágenes a color, no un satélite."
   },
   "f2-11": {
-    "La electricidad de las nubes": "Estudió los rayos cósmicos, no la electricidad de las nubes.",
-    "Los quarks": "Los quarks se estudian en física de partículas; él trabajó con rayos cósmicos.",
-    "La tabla periódica": "La tabla periódica es un tema de química; no es su descubrimiento."
+    "La electricidad estática de las nubes": "Estudió los rayos cósmicos, no la electricidad de las nubes.",
+    "Los quarks y su carga eléctrica": "Los quarks se estudian en física de partículas; él trabajó con rayos cósmicos.",
+    "La tabla periódica de elementos": "La tabla periódica es un tema de química; no es su descubrimiento."
   },
   "f2-12": {
     "El descubrimiento del electrón en un tubo de rayos catódicos": "El electrón lo descubrió Thomson en 1897.",
@@ -174,9 +174,9 @@ REPASO.porque({
     "El fundador de la UNAM y creador de su primer observatorio": "Nobel no fundó la UNAM: dejó su fortuna para crear los premios."
   },
   "f2-19": {
-    "Octavio Paz": "Octavio Paz ganó el Nobel de Literatura en 1990.",
-    "Mario Molina": "Mario Molina ganó el Nobel de Química en 1995.",
-    "Luis Miramontes": "Luis Miramontes sintetizó la noretisterona; no ganó el Nobel."
+    "Octavio Paz (escritor)": "Octavio Paz ganó el Nobel de Literatura en 1990.",
+    "Mario Molina (químico)": "Mario Molina ganó el Nobel de Química en 1995.",
+    "Luis Miramontes (químico)": "Luis Miramontes sintetizó la noretisterona; no ganó el Nobel."
   },
   "f2-20": {
     "Alfonso García Robles": "Alfonso García Robles ganó el Nobel de la Paz en 1982.",
@@ -189,9 +189,9 @@ REPASO.porque({
     "Medicina, 2000": "Molina no ganó el Nobel de Medicina: ganó el de Química."
   },
   "f2-24": {
-    "El Premio Nobel de Química": "El Nobel es un premio internacional que no entrega México.",
-    "El Oscar": "El Oscar es un premio de cine.",
-    "El Balón de Oro": "El Balón de Oro es un premio de futbol."
+    "El Premio Nobel de Medicina": "El Nobel es un premio internacional que no entrega México.",
+    "El Premio Óscar de cine": "El Oscar es un premio de cine.",
+    "El Balón de Oro del futbol": "El Balón de Oro es un premio de futbol."
   },
   "f2-26": {
     "El 8 de marzo": "El 8 de marzo es el Día Internacional de la Mujer, otra conmemoración.",
@@ -227,9 +227,9 @@ REPASO.porque({
     "Todos los codos son iguales, sin importar la persona": "Los codos no son todos iguales."
   },
   "f3-07": {
-    "26 km reales": "26 km sería 2 600 000 cm; 26 000 000 cm son 260 km.",
-    "2.6 km reales": "Se corrió mal la coma: 26 000 000 cm son 260 km, no 2.6 km.",
-    "26 000 km reales": "Se pasó de ceros: 26 000 000 cm son 260 km, no 26 000 km."
+    "26 km (o 2 600 000 cm)": "26 km sería 2 600 000 cm; 26 000 000 cm son 260 km.",
+    "2.6 km (o 260 000 cm)": "Se corrió mal la coma: 26 000 000 cm son 260 km, no 2.6 km.",
+    "26 000 km (o 2 600 000 000 cm)": "Se pasó de ceros: 26 000 000 cm son 260 km, no 26 000 km."
   },
   "f3-08": {
     "104 km": "Se corrió la coma: 4 × 260 = 1 040 km, no 104 km.",
@@ -292,24 +292,24 @@ REPASO.porque({
     "La clepsidra": "La clepsidra marca el tiempo con agua, no con sombra."
   },
   "f3-23": {
-    "Un reloj de sol": "El reloj de sol usa la sombra; la clepsidra usa agua.",
-    "Una balanza": "La balanza mide masa, no tiempo.",
-    "Un mapa": "Un mapa no mide el tiempo."
+    "Un reloj de sol antiguo": "El reloj de sol usa la sombra; la clepsidra usa agua.",
+    "Una balanza de dos platos": "La balanza mide masa, no tiempo.",
+    "Un mapa de las estrellas": "Un mapa no mide el tiempo."
   },
   "f3-24": {
-    "Los metros cúbicos": "Los metros cúbicos se usan para el agua, no para la luz.",
-    "Los litros": "Los litros se usan para líquidos; la luz se cobra por kilowatts-hora.",
+    "Los metros cúbicos usados": "Los metros cúbicos se usan para el agua, no para la luz.",
+    "Los litros consumidos": "Los litros se usan para líquidos; la luz se cobra por kilowatts-hora.",
     "Las llamadas realizadas": "Las llamadas se cobran en el recibo del teléfono, no en el de luz."
   },
   "f3-25": {
-    "Los kilowatts-hora": "Los kilowatts-hora son del recibo de luz.",
-    "El tamaño del techo": "El tamaño del techo no determina lo que pagas de agua.",
-    "Los pasos que se dan": "Los pasos no se cobran en ningún recibo."
+    "Los kilowatts-hora gastados": "Los kilowatts-hora son del recibo de luz.",
+    "El tamaño del techo de la casa": "El tamaño del techo no determina lo que pagas de agua.",
+    "Los pasos que se dan al día": "Los pasos no se cobran en ningún recibo."
   },
   "f4-01": {
-    "Ser caro, pequeño y bonito": "Un patrón no se elige por ser caro, pequeño o bonito: debe ser universal, invariante y reproducible.",
-    "Ser antiguo, local y secreto": "Antiguo, local y secreto es lo contrario de universal, invariante y reproducible.",
-    "Ser de metal, redondo y pesado": "El material, la forma o el peso no importan: lo que importa es que sea universal, invariante y reproducible."
+    "Ser caro, pequeño y bonito para exhibirlo": "Un patrón no se elige por ser caro, pequeño o bonito: debe ser universal, invariante y reproducible.",
+    "Ser antiguo, local y secreto de cada país": "Antiguo, local y secreto es lo contrario de universal, invariante y reproducible.",
+    "Ser de metal, redondo y pesado como una pesa": "El material, la forma o el peso no importan: lo que importa es que sea universal, invariante y reproducible."
   },
   "f4-02": {
     "Que se puede fabricar en cualquier lugar": "Eso es ser reproducible; invariante es que no cambia.",
@@ -322,9 +322,9 @@ REPASO.porque({
     "Que depende de quien mida y de su criterio personal": "Si depende de quien mida, no sirve como patrón universal."
   },
   "f4-05": {
-    "El Renacimiento": "El Renacimiento fue antes; la necesidad de piezas y medidas comunes vino con la Revolución Industrial.",
-    "La Edad Media": "La Edad Media usó unidades locales y arbitrarias.",
-    "La Conquista": "La Conquista no impulsó los patrones universales."
+    "El Renacimiento europeo": "El Renacimiento fue antes; la necesidad de piezas y medidas comunes vino con la Revolución Industrial.",
+    "La Edad Media europea": "La Edad Media usó unidades locales y arbitrarias.",
+    "La Conquista de América": "La Conquista no impulsó los patrones universales."
   },
   "f4-06": {
     "El kilómetro (km)": "El kilómetro es un múltiplo del metro; la unidad básica es el metro.",
@@ -342,9 +342,9 @@ REPASO.porque({
     "El hertz (Hz)": "El hertz mide frecuencia."
   },
   "f4-09": {
-    "El volt (V)": "El volt mide tensión eléctrica.",
-    "El watt (W)": "El watt mide potencia.",
-    "El ohm": "El ohm mide resistencia eléctrica."
+    "El volt o voltio (V)": "El volt mide tensión eléctrica.",
+    "El watt o vatio (W)": "El watt mide potencia.",
+    "El ohm u ohmio (Ω)": "El ohm mide resistencia eléctrica."
   },
   "f4-10": {
     "El grado Celsius (°C)": "El grado Celsius se usa a diario, pero la unidad básica del SI es el kelvin.",
@@ -357,14 +357,14 @@ REPASO.porque({
     "El átomo": "El átomo no es la unidad de cantidad de sustancia; esa es el mol."
   },
   "f4-12": {
-    "El lumen": "El lumen mide flujo luminoso, una unidad derivada; la básica es la candela.",
-    "El watt": "El watt mide potencia.",
-    "El kelvin": "El kelvin mide temperatura."
+    "El lumen (lm)": "El lumen mide flujo luminoso, una unidad derivada; la básica es la candela.",
+    "El watt (W)": "El watt mide potencia.",
+    "El kelvin (K)": "El kelvin mide temperatura."
   },
   "f4-14": {
-    "La aceleración": "La aceleración se mide en m/s².",
-    "La densidad": "La densidad se mide en kg/m³.",
-    "La fuerza": "La fuerza se mide en newton."
+    "La aceleración (m/s²)": "La aceleración se mide en m/s².",
+    "La densidad (kg/m³)": "La densidad se mide en kg/m³.",
+    "La fuerza (newton)": "La fuerza se mide en newton."
   },
   "f4-15": {
     "La velocidad": "La velocidad se mide en m/s; m/s² es de aceleración.",
@@ -457,9 +457,9 @@ REPASO.porque({
     "19 cm": "Son 19 mm, no 19 cm."
   },
   "f5-02": {
-    "Kilogramos y gramos": "Kilogramos y gramos son escalas de una balanza.",
-    "Centímetros y milímetros": "Centímetros y milímetros son escalas de un flexómetro.",
-    "Amperes y miliamperes": "Amperes y miliamperes son escalas de un amperímetro."
+    "Kilogramos, gramos y miligramos": "Kilogramos y gramos son escalas de una balanza.",
+    "Centímetros, metros y milímetros": "Centímetros y milímetros son escalas de un flexómetro.",
+    "Amperes, volts y miliamperes": "Amperes y miliamperes son escalas de un amperímetro."
   },
   "f5-03": {
     "Minutos y segundos": "Minutos y segundos son escalas de un cronómetro.",
@@ -657,9 +657,9 @@ REPASO.porque({
     "Plástico delgado, porque se arma muy rápido": "El plástico delgado no es durable ni fresco."
   },
   "f6-03": {
-    "Algodón muy delgado": "El algodón muy delgado no abriga lo suficiente para el frío.",
-    "Lino": "El lino es fresco; sirve para clima cálido.",
-    "Papel": "El papel no abriga y se rompe fácil."
+    "Algodón muy delgado y fresco": "El algodón muy delgado no abriga lo suficiente para el frío.",
+    "Lino fresco y ligero": "El lino es fresco; sirve para clima cálido.",
+    "Papel delgado y ligero": "El papel no abriga y se rompe fácil."
   },
   "f6-04": {
     "El papel, porque es ligero y fácil de conseguir": "El papel se rompe con el calor y la humedad.",
@@ -669,7 +669,7 @@ REPASO.porque({
   "f6-05": {
     "Muy grueso y abrigador": "Lo grueso y abrigador es para clima frío.",
     "Impermeable y sin poros": "Un material impermeable y sin poros no deja transpirar.",
-    "De lana pesada": "La lana pesada abriga demasiado para el calor."
+    "De lana muy pesada": "La lana pesada abriga demasiado para el calor."
   },
   "f6-07": {
     "Papel resistente, porque es ligero y fácil de manejar": "El papel no corta ramas.",
@@ -717,29 +717,29 @@ REPASO.porque({
     "Alambre de cobre": "El alambre de cobre es pesado para una cola."
   },
   "f6-18": {
-    "Acero": "El acero es muy pesado para volar.",
-    "Plástico burbuja": "El plástico burbuja no da rigidez al armazón.",
-    "Piel": "La piel no es adecuada para un armazón ligero."
+    "Acero, porque es muy fuerte": "El acero es muy pesado para volar.",
+    "Plástico burbuja, por flexible": "El plástico burbuja no da rigidez al armazón.",
+    "Piel de animal, porque abriga": "La piel no es adecuada para un armazón ligero."
   },
   "f6-19": {
-    "Acero": "El acero es muy pesado para el cuerpo del papalote.",
-    "Aluminio sólido": "El aluminio sólido es pesado para el cuerpo.",
-    "Piel": "La piel no es ligera para el cuerpo de un papalote."
+    "Acero, porque es muy fuerte": "El acero es muy pesado para el cuerpo del papalote.",
+    "Aluminio sólido, por resistente": "El aluminio sólido es pesado para el cuerpo.",
+    "Piel de animal, porque abriga": "La piel no es ligera para el cuerpo de un papalote."
   },
   "f6-21": {
-    "Solo el color": "No basta el color: hay que considerar tradición, economía y ecología.",
+    "Solo el color del material": "No basta el color: hay que considerar tradición, economía y ecología.",
     "Solo el precio más alto": "El precio más alto no es un criterio.",
-    "Solo la moda": "La moda no es un criterio para elegir materiales."
+    "Solo la moda del momento": "La moda no es un criterio para elegir materiales."
   },
   "f6-22": {
-    "De plástico": "El sombrero tradicional se hace con fibras naturales, no con plástico.",
-    "De fibra de vidrio": "La fibra de vidrio no es un material tradicional.",
-    "De metal": "El metal no es el material de este sombrero."
+    "Plástico y tela sintética": "El sombrero tradicional se hace con fibras naturales, no con plástico.",
+    "Fibra de vidrio y resina": "La fibra de vidrio no es un material tradicional.",
+    "Metal y cuero curtido": "El metal no es el material de este sombrero."
   },
   "f6-23": {
-    "Un pino": "El ixtle no viene del pino, sino de un agave o maguey.",
-    "Un algodón": "El algodón da otra fibra distinta.",
-    "Una oveja": "De la oveja se obtiene lana, no ixtle."
+    "Un pino o un cedro": "El ixtle no viene del pino, sino de un agave o maguey.",
+    "Un arbusto de algodón": "El algodón da otra fibra distinta.",
+    "Una oveja o una cabra": "De la oveja se obtiene lana, no ixtle."
   },
   "f8-01": {
     "Que son indivisibles y no tienen ninguna estructura interna": "Los quarks muestran que sí tienen estructura interna.",
@@ -752,9 +752,9 @@ REPASO.porque({
     "6": "Existen seis tipos de quarks, pero cada protón tiene tres."
   },
   "f8-03": {
-    "Uno arriba y dos abajo": "Un quark arriba y dos abajo forman el neutrón.",
-    "Tres quarks arriba": "Tres quarks arriba darían carga +2, no +1.",
-    "Tres quarks abajo": "Tres quarks abajo darían carga −1."
+    "Un quark arriba y dos abajo": "Un quark arriba y dos abajo forman el neutrón.",
+    "Tres quarks, todos arriba": "Tres quarks arriba darían carga +2, no +1.",
+    "Tres quarks, todos abajo": "Tres quarks abajo darían carga −1."
   },
   "f8-04": {
     "Dos arriba y uno abajo": "Dos quarks arriba y uno abajo forman el protón.",
@@ -779,12 +779,12 @@ REPASO.porque({
   "f8-11": {
     "El número de neutrones": "El número de neutrones se calcula restando al valor de la masa atómica el número atómico.",
     "La masa del átomo en gramos": "La masa del átomo no es el número atómico.",
-    "El número de capas": "El número de capas no lo indica el número atómico."
+    "El número de capas de electrones": "El número de capas no lo indica el número atómico."
   },
   "f8-12": {
     "Solo el número de protones": "Solo los protones es el número atómico.",
     "Solo el número de electrones": "Los electrones casi no aportan masa.",
-    "La carga total": "La carga total de un átomo neutro es cero."
+    "La carga eléctrica total": "La carga total de un átomo neutro es cero."
   },
   "f8-13": {
     "Número atómico menos masa atómica": "Al restar al revés daría un número negativo.",
@@ -857,9 +857,9 @@ REPASO.porque({
     "Un núcleo más grande": "El núcleo no cambia al electrizar un objeto."
   },
   "f8-30": {
-    "Gases nobles": "Los gases nobles son otro grupo de la tabla periódica.",
-    "Halógenos": "Los halógenos son otro grupo de la tabla periódica.",
-    "Alcalinos": "Los alcalinos son otro grupo de la tabla periódica."
+    "Los gases nobles": "Los gases nobles son otro grupo de la tabla periódica.",
+    "Los halógenos": "Los halógenos son otro grupo de la tabla periódica.",
+    "Los alcalinos": "Los alcalinos son otro grupo de la tabla periódica."
   },
   "f8-31": {
     "60 protones y 60 neutrones": "Neutrones = 144 − 60 = 84; no son iguales a los protones.",
@@ -887,18 +887,18 @@ REPASO.porque({
     "El papel que se usa en los cuadernos y en los libros": "El papel de los cuadernos no lleva neodimio."
   },
   "f8-36": {
-    "Antibiótico": "El gadolinio no es un antibiótico.",
-    "Vitamina": "El gadolinio no es una vitamina.",
-    "Anestésico": "El gadolinio no es un anestésico."
+    "Antibiótico para infecciones": "El gadolinio no es un antibiótico.",
+    "Vitamina para los huesos": "El gadolinio no es una vitamina.",
+    "Anestésico para operaciones": "El gadolinio no es un anestésico."
   },
   "f8-37": {
-    "Cable de cobre": "El cable de cobre es otra tecnología; el erbio amplifica la señal en fibra óptica.",
-    "Ondas de radio": "Las ondas de radio no usan erbio.",
-    "Palomas mensajeras": "Las palomas mensajeras no son tecnología de comunicaciones moderna."
+    "Cable de cobre y aluminio": "El cable de cobre es otra tecnología; el erbio amplifica la señal en fibra óptica.",
+    "Ondas de radio y antenas": "Las ondas de radio no usan erbio.",
+    "Palomas mensajeras entrenadas": "Las palomas mensajeras no son tecnología de comunicaciones moderna."
   },
   "f8-38": {
-    "Las pilas de reloj": "Las pilas de reloj no usan cerio.",
-    "Los cables eléctricos": "Los cables eléctricos no usan cerio.",
+    "Las pilas de reloj y juguetes": "Las pilas de reloj no usan cerio.",
+    "Los cables eléctricos de casa": "Los cables eléctricos no usan cerio.",
     "Los imanes de refrigerador": "Los imanes de refrigerador no son de cerio."
   },
   "f9-01": {
@@ -912,9 +912,9 @@ REPASO.porque({
     "Einstein": "Einstein no propuso la idea de átomo."
   },
   "f9-07": {
-    "Isaac Newton": "Isaac Newton no planteó el modelo de partículas.",
-    "Galileo Galilei": "Galileo no planteó el modelo de partículas.",
-    "Niels Bohr": "Bohr propuso un modelo atómico posterior a Dalton."
+    "Isaac Newton (1643-1727)": "Isaac Newton no planteó el modelo de partículas.",
+    "Galileo Galilei (1564-1642)": "Galileo no planteó el modelo de partículas.",
+    "Niels Bohr (1885-1962)": "Bohr propuso un modelo atómico posterior a Dalton."
   },
   "f9-09": {
     "Afirma que los átomos son indivisibles y no tienen partes": "Esa idea de átomos indivisibles es del modelo de Dalton; la ficha añade que las partículas se mueven.",
@@ -957,9 +957,9 @@ REPASO.porque({
     "Se destruyen al chocar y forman una sola sustancia nueva": "Las partículas no se destruyen al mezclarse."
   },
   "f9-21": {
-    "El acero": "El acero es un sólido a temperatura ambiente.",
-    "El mercurio": "El mercurio es un líquido a temperatura ambiente.",
-    "La madera": "La madera es un sólido."
+    "El acero de las vías del tren": "El acero es un sólido a temperatura ambiente.",
+    "El mercurio de un termómetro": "El mercurio es un líquido a temperatura ambiente.",
+    "La madera de una mesa vieja": "La madera es un sólido."
   },
   "f9-22": {
     "El agua es muy pesada y empuja la tinta hacia todos lados": "No es por el peso del agua: es por el movimiento de las partículas.",
@@ -1017,9 +1017,9 @@ REPASO.porque({
     "54.3 L": "54.3 corre la coma un lugar."
   },
   "f9-36": {
-    "El aire ocupa más": "Un litro es un litro: el aire y el plomo ocupan el mismo espacio.",
-    "El plomo ocupa más": "Un litro es un litro, sea de aire o de plomo.",
-    "No se puede saber": "Sí se puede saber: ambos ocupan un litro."
+    "El aire ocupa más espacio": "Un litro es un litro: el aire y el plomo ocupan el mismo espacio.",
+    "El plomo ocupa más espacio": "Un litro es un litro, sea de aire o de plomo.",
+    "No se puede saber sin pesarlos": "Sí se puede saber: ambos ocupan un litro."
   },
   "f9-38": {
     "El agua (1 kg/L)": "El agua (1 kg/L) es menos densa que el mercurio.",
@@ -1062,9 +1062,9 @@ REPASO.porque({
     "Sí, es el cambio de gas a líquido que ocurre al enfriar un vapor": "El cambio de gas a líquido es la condensación, no la cristalización."
   },
   "f10-11": {
-    "Fusión del hielo": "La fusión sería de hielo a agua.",
-    "Sublimación": "La sublimación es de sólido a gas.",
-    "Solidificación": "La solidificación es de líquido a sólido."
+    "Fusión del hielo nocturno": "La fusión sería de hielo a agua.",
+    "Sublimación del agua líquida": "La sublimación es de sólido a gas.",
+    "Solidificación del vapor": "La solidificación es de líquido a sólido."
   },
   "f10-12": {
     "Fusión": "Con la fusión quedaría líquido.",
@@ -1132,8 +1132,8 @@ REPASO.porque({
     "Mixto": "No es una mezcla de estados: está completamente congelada."
   },
   "f10-31": {
-    "Líquido": "A 120 °C el agua ya pasó su punto de ebullición.",
-    "Sólido": "El agua no es sólida a 120 °C.",
-    "Mixto": "No es una mezcla de estados: está completamente en forma de vapor."
+    "Líquido (agua)": "A 120 °C el agua ya pasó su punto de ebullición.",
+    "Sólido (hielo)": "El agua no es sólida a 120 °C.",
+    "Mixto (agua y hielo)": "No es una mezcla de estados: está completamente en forma de vapor."
   }
 });

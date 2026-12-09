@@ -6,7 +6,7 @@
 <title>Citlalab · Cuida, Aprende, Crece</title>
 <meta name="author" content="Uriel Lara Guzmán, docente de Ciencias">
 <meta name="description" content="Repasa Biología, Física y Química cuidando a tu mascota. Sin cuentas, sin anuncios y sin compras.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'; media-src blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'; media-src blob:">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0f1b4d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -96,9 +96,9 @@
     <button class="link" id="lc-back" style="align-self:center">Volver</button>
   </section>
 
-  <!-- Repasar fichas anteriores -->
-  <section class="view" id="v-fichas" aria-label="Repasar fichas anteriores">
-    <div class="h1">Repasar fichas anteriores</div>
+  <!-- Elegir ficha o tema -->
+  <section class="view" id="v-fichas" aria-label="Elegir ficha o tema">
+    <div class="h1">Elegir ficha o tema</div>
     <p class="p" style="margin-top:0">Abre una ficha y elige repasarla completa o un tema en particular.</p>
     <div class="fdets" id="fi-list"></div>
     <button class="link" id="fi-back" style="align-self:center">Volver</button>
@@ -642,7 +642,36 @@ arrancar();
 try { var spl0 = document.getElementById('splash'); if (spl0 && ST && ST.cfg && ST.cfg.mov) spl0.classList.add('quieto'); } catch (e) {}
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   var teniaSW = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.register('sw.js').catch(function () {});
+  /* 9-64: actualización automática. Al abrir la app y cada vez que vuelve a primer plano se busca versión nueva; si la hay y el teléfono no la toma solo, se limpia lo guardado y se recarga (una sola vez por versión). */
+  function forzarActualizar() {
+    var hechos = 0, fin = function () { if (++hechos >= 2) location.reload(); };
+    try { navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }).catch(function () {}).then(fin); } catch (e) { fin(); }
+    try { caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }).catch(function () {}).then(fin); } catch (e) { fin(); }
+  }
+  function buscaNueva(alAbrir) {
+    if (!navigator.onLine) return;
+    fetch('sw.js?c=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+      var m = t.match(/VERSION\s*=\s*'repaso-v([^']+)'/); if (!m || typeof APP_VERSION === 'undefined' || m[1] === APP_VERSION) return;
+      try { navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update(); }); } catch (e) {}
+      var clave = 'upd.' + m[1];
+      setTimeout(function () {
+        if (typeof APP_VERSION !== 'undefined' && m[1] === APP_VERSION) return;
+        var intentado = ''; try { intentado = sessionStorage.getItem(clave) || ''; } catch (e) {}
+        if (alAbrir && !intentado) { try { sessionStorage.setItem(clave, '1'); } catch (e) {} forzarActualizar(); return; }
+        if (document.getElementById('upd')) return;
+        var d = document.createElement('div'); d.id = 'upd'; d.className = 'upd'; d.setAttribute('role', 'status');
+        var sp = document.createElement('span'); sp.textContent = 'Hay una versión nueva de Citlalab.'; d.appendChild(sp);
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Actualizar'; b.onclick = forzarActualizar; d.appendChild(b);
+        document.body.appendChild(d);
+      }, alAbrir ? 6000 : 2500);
+    }).catch(function () {});
+  }
+  navigator.serviceWorker.register('sw.js').then(function (reg) {
+    try { reg.update(); } catch (e) {}
+    buscaNueva(true);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { try { reg.update(); } catch (e) {} buscaNueva(false); } });
+    setInterval(function () { if (!document.hidden) { try { reg.update(); } catch (e) {} } }, 600000);
+  }).catch(function () {});
   /* cuando llega una versión nueva, se avisa con calma y se actualiza solo si la persona lo decide (así no se interrumpe un repaso) */
   navigator.serviceWorker.addEventListener('controllerchange', function () {
     if (!teniaSW || document.getElementById('upd')) return;

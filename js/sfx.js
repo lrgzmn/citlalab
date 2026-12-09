@@ -119,7 +119,24 @@ var SFX = {
     else SFX.pop();
   }
 };
-function vibra(p) { if (ST && ST.cfg.vib && navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} } }
+/* 9-64: vibración. En Android funciona navigator.vibrate. iPhone/iPad (Safari y app instalada) no lo permiten; desde iOS 17.4 un interruptor (input "switch") da un toquecito háptico cuando lo activa un gesto de la persona, y se usa eso. Necesita que "Hápticos del sistema" esté activado en Ajustes > Sonidos y vibración. */
+var HAPT = null;
+function haptIOS() {
+  try {
+    if (!HAPT) {
+      var l = document.createElement('label'); l.setAttribute('aria-hidden', 'true'); l.style.cssText = 'position:fixed;left:-120px;top:-120px;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden';
+      var i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', ''); i.tabIndex = -1; l.appendChild(i); document.body.appendChild(l); HAPT = l;
+    }
+    HAPT.click();
+  } catch (e) {}
+}
+function vibra(p) {
+  if (!(ST && ST.cfg.vib)) return;
+  if (navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} return; }
+  if (!/iPhone|iPad|iPod/.test(navigator.userAgent) && !(navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return;
+  var t = 0, n = 0, seg = Array.isArray(p) ? p : [p];
+  for (var k = 0; k < seg.length && n < 5; k++) { if (k % 2 === 0) { (function (d) { if (d === 0) haptIOS(); else setTimeout(haptIOS, d); })(t); n++; } t += seg[k] + (k % 2 === 0 ? 0 : 0); }
+}
 
 var CF = [], cfRun = false;
 function confeti(n) {
@@ -144,3 +161,6 @@ function confeti(n) {
     });
   }
 }
+
+/* 9-64: toquecito háptico al cambiar de pantalla o de materia (como otras apps); lo demás ya vibra donde corresponde */
+document.addEventListener('click', function (e) { try { var t = e.target && e.target.closest && e.target.closest('.nav button, .seg button'); if (t) vibra(8); } catch (x) {} }, true);

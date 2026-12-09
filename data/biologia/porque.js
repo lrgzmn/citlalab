@@ -125,9 +125,9 @@ REPASO.porque({
     "Una prolongación que conecta una neurona con otra": "Eso describe una sinapsis."
   },
   "b2-13": {
-    "El sistema digestivo": "El sistema digestivo no produce las hormonas sexuales.",
-    "El sistema óseo": "El sistema óseo no desarrolla esas características.",
-    "El sistema respiratorio": "El sistema respiratorio no desarrolla esas características."
+    "El sistema digestivo, mediante enzimas": "El sistema digestivo no produce las hormonas sexuales.",
+    "El sistema óseo, mediante el calcio": "El sistema óseo no desarrolla esas características.",
+    "El sistema respiratorio, mediante el aire": "El sistema respiratorio no desarrolla esas características."
   },
   "b2-15": {
     "El páncreas": "El páncreas regula el azúcar de la sangre.",
@@ -213,9 +213,9 @@ REPASO.porque({
     "Aceptación": "La aceptación es querer encajar sin que te presionen."
   },
   "b3-09": {
-    "Presión social": "La presión social viene de personas que insisten.",
-    "Imitación social": "La imitación es copiar a alguien.",
-    "Un hábito saludable": "Un anuncio que muestra algo dañino no es un hábito saludable."
+    "Presión social de los compañeros": "La presión social viene de personas que insisten.",
+    "Imitación social de un familiar": "La imitación es copiar a alguien.",
+    "Un hábito saludable y constante": "Un anuncio que muestra algo dañino no es un hábito saludable."
   },
   "b3-10": {
     "Presión social": "Aquí nadie presiona: la persona cree que así encajará.",
@@ -266,7 +266,7 @@ REPASO.porque({
     "Las drogas no afectan al cerebro a ninguna edad si se usan poco": "Aun usadas poco, las drogas pueden dañar al cerebro."
   },
   "b3-24": {
-    "La capacidad de ver colores": "Ver colores se desarrolla desde antes.",
+    "La capacidad de ver los colores": "Ver colores se desarrolla desde antes.",
     "El latido del corazón": "El latido del corazón es una función básica.",
     "El reflejo de succión": "El reflejo de succión aparece desde el nacimiento."
   },
@@ -423,9 +423,9 @@ REPASO.porque({
     "Informarme es lo mismo que decidir sin pensar en las consecuencias": "Informarse ayuda a decidir pensando en las consecuencias."
   },
   "b5-22": {
-    "Quedarte callado y aceptar": "Quedarte callado y aceptar no resuelve la presión.",
-    "Ocultarlo a todos": "Ocultarlo a todos te deja sin apoyo.",
-    "Culparte a ti": "Tú no tienes la culpa de que te presionen."
+    "Quedarte callado y aceptar todo": "Quedarte callado y aceptar no resuelve la presión.",
+    "Ocultárselo a todas las personas": "Ocultarlo a todos te deja sin apoyo.",
+    "Culparte a ti mismo por lo ocurrido": "Tú no tienes la culpa de que te presionen."
   },
   "b5-24": {
     "A las costumbres de la familia y a las normas de la comunidad": "Eso se relaciona con la dimensión social y cultural.",
@@ -488,9 +488,9 @@ REPASO.porque({
     "El acoso se arregla con ignorar a todos": "Ignorar a todos no resuelve el acoso."
   },
   "b6-15": {
-    "Aplicar la ley": "Culpar a la víctima no es aplicar la ley.",
-    "Cuidar a la persona": "Culpar a alguien no es cuidar.",
-    "Resolver el problema": "Culpar a la víctima no resuelve el problema."
+    "Aplicar la ley de forma justa y clara": "Culpar a la víctima no es aplicar la ley.",
+    "Cuidar a la persona que fue agredida": "Culpar a alguien no es cuidar.",
+    "Resolver el problema desde la raíz": "Culpar a la víctima no resuelve el problema."
   },
   "b6-16": {
     "Verbales": "Las conductas verbales usan palabras.",
@@ -609,9 +609,9 @@ REPASO.porque({
     "Valoro y respeto las necesidades de otras personas también": "Aquí se valoran las propias necesidades, no las de otros."
   },
   "b7-22": {
-    "Perder la memoria": "Las ITS no causan pérdida de memoria como riesgo directo.",
-    "Un resfriado": "Un resfriado no es riesgo de una relación sexual.",
-    "Ninguno": "Sí hay riesgo: las ITS."
+    "Perder la memoria de lo reciente": "Las ITS no causan pérdida de memoria como riesgo directo.",
+    "Un resfriado común sin gravedad": "Un resfriado no es riesgo de una relación sexual.",
+    "Ninguno, si es solo la primera vez": "Sí hay riesgo: las ITS."
   },
   "b7-23": {
     "Solo cambia el peso corporal durante los meses del embarazo": "Un embarazo cambia mucho más que el peso.",
@@ -629,17 +629,17 @@ REPASO.porque({
     "Un método para aumentar la fertilidad y lograr un embarazo": "Aumentar la fertilidad es lo contrario."
   },
   "b8-02": {
-    "Sigue a la vejez": "La vejez es una etapa muy posterior.",
-    "Es antes del nacimiento": "Antes del nacimiento es la etapa prenatal.",
-    "Es después de la juventud": "Después de la juventud viene la adultez."
+    "Sigue a la vejez y precede a la adultez": "La vejez es una etapa muy posterior.",
+    "Es la etapa antes del nacimiento": "Antes del nacimiento es la etapa prenatal.",
+    "Es el periodo posterior a la juventud": "Después de la juventud viene la adultez."
   },
   "b8-04": {
     "Te equivocas": "Sí tiene razón: un médico especialista orienta mejor."
   },
   "b8-05": {
-    "Naturales": "Los métodos naturales no usan cirugía.",
-    "De barrera": "Los de barrera bloquean el paso de los espermatozoides.",
-    "De emergencia": "Los de emergencia se usan después de la relación."
+    "Naturales (sin cirugía)": "Los métodos naturales no usan cirugía.",
+    "De barrera (como el condón)": "Los de barrera bloquean el paso de los espermatozoides.",
+    "De emergencia (se usan después)": "Los de emergencia se usan después de la relación."
   },
   "b8-06": {
     "Hormonales": "Los hormonales usan hormonas.",
@@ -695,9 +695,9 @@ REPASO.porque({
     "Los bronquios": "Los bronquios son parte de los pulmones."
   },
   "b8-19": {
-    "Vasectomía": "La vasectomía se hace en los hombres.",
-    "Histerectomía": "La histerectomía es la extirpación del útero.",
-    "Cesárea": "La cesárea es una forma de parto."
+    "Vasectomía (en hombres)": "La vasectomía se hace en los hombres.",
+    "Histerectomía (de la matriz)": "La histerectomía es la extirpación del útero.",
+    "Cesárea (para el parto)": "La cesárea es una forma de parto."
   },
   "b8-22": {
     "Se puede usar varias veces si se lava": "El condón no se debe lavar ni reutilizar.",
@@ -710,9 +710,9 @@ REPASO.porque({
     "Es un método natural que no contiene hormonas": "Sí contiene hormonas."
   },
   "b8-24": {
-    "La píldora": "La píldora no protege de las ITS.",
-    "El parche": "El parche no protege de las ITS.",
-    "La inyección": "La inyección no protege de las ITS."
+    "La píldora anticonceptiva": "La píldora no protege de las ITS.",
+    "El parche anticonceptivo": "El parche no protege de las ITS.",
+    "La inyección anticonceptiva": "La inyección no protege de las ITS."
   },
   "b8-27": {
     "El condón masculino (13 embarazos por cada 100 mujeres al año)": "El condón masculino falla 13 veces por cada 100 en uso típico.",
@@ -740,19 +740,19 @@ REPASO.porque({
     "Las ITS no existen en adolescentes": "Las ITS sí existen en adolescentes."
   },
   "b9-07": {
-    "Un virus": "La sífilis la causa una bacteria, no un virus.",
-    "Un piojo": "Un piojo causa las ladillas.",
-    "Un hongo del pan": "La sífilis no la causa un hongo del pan."
+    "Un virus (como el de la gripe)": "La sífilis la causa una bacteria, no un virus.",
+    "Un piojo (parásito del cabello)": "Un piojo causa las ladillas.",
+    "Un hongo (como el del pan)": "La sífilis no la causa un hongo del pan."
   },
   "b9-08": {
-    "Un virus": "La gonorrea es bacteriana.",
-    "Un protista": "Un protista causa la tricomoniasis.",
-    "Un piojo": "Los piojos causan ladillas, no gonorrea."
+    "Un virus (como el de la gripe)": "La gonorrea es bacteriana.",
+    "Un protista (como la ameba)": "Un protista causa la tricomoniasis.",
+    "Un piojo (parásito del cabello)": "Los piojos causan ladillas, no gonorrea."
   },
   "b9-09": {
-    "Caries": "El VPH no causa caries.",
-    "Fracturas": "El VPH no causa fracturas.",
-    "Anemia": "El VPH no causa anemia."
+    "Caries y mal aliento en la boca": "El VPH no causa caries.",
+    "Fracturas en los huesos largos": "El VPH no causa fracturas.",
+    "Anemia por falta de hierro": "El VPH no causa anemia."
   },
   "b9-10": {
     "Una bacteria": "El herpes lo causa un virus, no una bacteria.",
@@ -760,14 +760,14 @@ REPASO.porque({
     "Un parásito del intestino": "No es un parásito del intestino."
   },
   "b9-11": {
-    "Una bacteria del intestino": "El VIH es un virus, no una bacteria.",
-    "Un piojo": "No es un piojo.",
-    "Una vitamina": "No es una vitamina."
+    "Una bacteria del intestino grueso": "El VIH es un virus, no una bacteria.",
+    "Un piojo que vive en el cabello": "No es un piojo.",
+    "Una vitamina que da defensas": "No es una vitamina."
   },
   "b9-12": {
-    "Un virus": "La tricomoniasis la causa un protista, no un virus.",
-    "Una bacteria": "No la causa una bacteria.",
-    "Un hongo": "No la causa un hongo."
+    "Un virus (como el del resfriado)": "La tricomoniasis la causa un protista, no un virus.",
+    "Una bacteria (como la del yogur)": "No la causa una bacteria.",
+    "Un hongo (como el del pan)": "No la causa un hongo."
   },
   "b9-13": {
     "Virus": "Las ladillas no las causa un virus.",
@@ -825,9 +825,9 @@ REPASO.porque({
     "Solo proteínas, como carne, huevo y leguminosas": "La dieta 1 no tiene solo proteínas."
   },
   "b10-04": {
-    "Porque tiene más azúcar": "Más azúcar no hace más balanceada una dieta.",
-    "Porque no tiene proteínas": "La dieta 2 sí tiene proteínas: pollo, leche y yogur.",
-    "Porque solo tiene líquidos": "La dieta 2 tiene alimentos sólidos además de líquidos."
+    "Porque tiene más azúcar añadida": "Más azúcar no hace más balanceada una dieta.",
+    "Porque casi no tiene proteínas": "La dieta 2 sí tiene proteínas: pollo, leche y yogur.",
+    "Porque solo tiene líquidos y jugos": "La dieta 2 tiene alimentos sólidos además de líquidos."
   },
   "b10-06": {
     "Cualquier anuncio": "Un anuncio busca vender, no orientar.",
@@ -865,9 +865,9 @@ REPASO.porque({
     "Porque duermen menos horas y gastan más energía en la noche": "Dormir menos no es la razón del mayor gasto de energía."
   },
   "b10-15": {
-    "El color del cabello": "El color del cabello no influye en la obesidad.",
-    "El tamaño de los zapatos": "El tamaño de los zapatos no influye en la obesidad.",
-    "El idioma": "El idioma no influye en la obesidad."
+    "El color del cabello y los ojos": "El color del cabello no influye en la obesidad.",
+    "El tamaño de los zapatos y la ropa": "El tamaño de los zapatos no influye en la obesidad.",
+    "El idioma que se habla en casa": "El idioma no influye en la obesidad."
   },
   "b10-17": {
     "No produce sangre suficiente para llevar el oxígeno al cuerpo": "Eso describe un problema de la sangre, no la diabetes.",
@@ -910,19 +910,19 @@ REPASO.porque({
     "Tortilla": "La tortilla no es buena fuente de vitamina C."
   },
   "b10-27": {
-    "Frutas": "Las frutas no son la fuente principal de B12.",
-    "Cereales": "Los cereales no son la fuente principal de B12.",
-    "Aceites": "Los aceites no son la fuente principal de B12."
+    "Frutas y verduras frescas": "Las frutas no son la fuente principal de B12.",
+    "Cereales y pan integral": "Los cereales no son la fuente principal de B12.",
+    "Aceites y grasas vegetales": "Los aceites no son la fuente principal de B12."
   },
   "b10-28": {
-    "Sal y azúcar": "La sal y el azúcar no aportan vitamina A.",
-    "Refresco": "El refresco no aporta vitamina A.",
-    "Pan blanco": "El pan blanco no aporta vitamina A."
+    "Sal de mesa y azúcar": "La sal y el azúcar no aportan vitamina A.",
+    "Refresco de cola": "El refresco no aporta vitamina A.",
+    "Pan blanco y harinas": "El pan blanco no aporta vitamina A."
   },
   "b10-29": {
-    "Refrescos": "Los refrescos no aportan vitamina K.",
-    "Aceites refinados": "Los aceites refinados no son buena fuente de vitamina K.",
-    "Pan dulce": "El pan dulce no aporta vitamina K."
+    "Refrescos de sabores": "Los refrescos no aportan vitamina K.",
+    "Aceites refinados de cocina": "Los aceites refinados no son buena fuente de vitamina K.",
+    "Pan dulce y galletas": "El pan dulce no aporta vitamina K."
   },
   "b10-31": {
     "La C": "La vitamina C es el ácido ascórbico.",
@@ -940,9 +940,9 @@ REPASO.porque({
     "No hay ninguna diferencia": "Sí hay diferencia: el azúcar y las calorías."
   },
   "b11-04": {
-    "Huesos más fuertes": "Los refrescos no fortalecen los huesos.",
-    "Mayor estatura": "Los refrescos no aumentan la estatura.",
-    "Mejor digestión": "Los refrescos no mejoran la digestión."
+    "Huesos más fuertes y sanos": "Los refrescos no fortalecen los huesos.",
+    "Mayor estatura en la adolescencia": "Los refrescos no aumentan la estatura.",
+    "Mejor digestión de los alimentos": "Los refrescos no mejoran la digestión."
   },
   "b11-05": {
     "Crecerá más rápido": "Con menos calcio no crecerá más rápido.",
@@ -950,9 +950,9 @@ REPASO.porque({
     "Tendrá más energía": "Los refrescos no dan energía sana."
   },
   "b11-06": {
-    "Mayor estatura": "No aumenta la estatura: aumenta el riesgo de fracturas.",
-    "Más masa muscular": "No aumenta la masa muscular.",
-    "Mejor visión": "No mejora la visión."
+    "Mayor estatura en la vejez": "No aumenta la estatura: aumenta el riesgo de fracturas.",
+    "Más masa muscular y fuerza": "No aumenta la masa muscular.",
+    "Mejor visión y audición": "No mejora la visión."
   },
   "b11-07": {
     "Los refrescos hidratan mejor porque tienen sabor": "Los refrescos no hidratan mejor por tener sabor.",
@@ -993,17 +993,17 @@ REPASO.porque({
     "Qué enfermedades tendrá": "El IMC no predice qué enfermedades tendrá."
   },
   "b11-19": {
-    "El músculo no pesa": "El músculo sí pesa.",
+    "El músculo no tiene ningún peso": "El músculo sí pesa.",
     "El IMC solo mide la estatura": "El IMC usa peso y estatura.",
     "Las personas atléticas no tienen peso": "Las personas atléticas sí tienen peso."
   },
   "b11-20": {
-    "Mirando a la persona": "Mirar a la persona no mide la grasa con precisión.",
-    "Preguntando a los compañeros": "Preguntar a los compañeros no es un método confiable.",
-    "Pesándose cada hora": "Pesarse cada hora no mide el exceso de grasa."
+    "Mirando solo a la persona de lejos": "Mirar a la persona no mide la grasa con precisión.",
+    "Preguntando a los compañeros de clase": "Preguntar a los compañeros no es un método confiable.",
+    "Pesándose cada hora durante el día": "Pesarse cada hora no mide el exceso de grasa."
   },
   "b11-21": {
-    "El IMC siempre acierta": "El IMC no siempre acierta.",
+    "El IMC siempre acierta en todos los casos": "El IMC no siempre acierta.",
     "Si es alto, no hay que hacer nada": "Un IMC alto es motivo de revisión con un especialista.",
     "El IMC mide el músculo y no el peso": "El IMC no mide el músculo en lugar del peso."
   },
@@ -1013,22 +1013,22 @@ REPASO.porque({
     "Ninguna si se come sano": "Comer sano no sustituye la actividad física."
   },
   "b11-25": {
-    "Comer verduras y frutas": "Comer verduras y frutas protege la salud.",
-    "Tomar agua simple": "Tomar agua simple protege la salud.",
-    "Comer porciones moderadas": "Las porciones moderadas protegen la salud."
+    "Comer verduras y frutas variadas todos los días": "Comer verduras y frutas protege la salud.",
+    "Tomar agua simple durante el día": "Tomar agua simple protege la salud.",
+    "Comer porciones moderadas y variadas": "Las porciones moderadas protegen la salud."
   },
   "b11-26": {
-    "El aislamiento social": "El aislamiento es un factor de riesgo.",
-    "El estrés crónico sin control": "El estrés crónico es un factor de riesgo.",
-    "La vida sedentaria": "La vida sedentaria es un factor de riesgo."
+    "El aislamiento social de los amigos": "El aislamiento es un factor de riesgo.",
+    "El estrés crónico y sin control": "El estrés crónico es un factor de riesgo.",
+    "La vida sedentaria y sin juegos": "La vida sedentaria es un factor de riesgo."
   },
   "b11-27": {
-    "Son lo mismo": "No son lo mismo: uno aumenta y el otro disminuye la probabilidad.",
+    "Son lo mismo, solo cambia el nombre": "No son lo mismo: uno aumenta y el otro disminuye la probabilidad.",
     "El de riesgo siempre causa una enfermedad": "Un factor de riesgo no siempre causa la enfermedad.",
-    "El protector solo sirve en adultos": "El factor protector sirve a todas las edades."
+    "El protector solo sirve en las personas adultas": "El factor protector sirve a todas las edades."
   },
   "b11-30": {
-    "Moverse solo sirve para bajar de peso": "Moverse sirve además para la salud del corazón y de los huesos.",
+    "Moverse solo sirve para bajar de peso corporal": "Moverse sirve además para la salud del corazón y de los huesos.",
     "La actividad física hace daño a la salud": "La actividad física protege la salud.",
     "Comer sano reemplaza dormir": "Comer sano no reemplaza dormir."
   },
@@ -1043,14 +1043,14 @@ REPASO.porque({
     "Ninguna": "Sí podía enfermar si no cambiaba sus hábitos."
   },
   "b11-33": {
-    "Dejó de comer por completo": "Dejar de comer no es un cambio sano.",
-    "Solo tomó vitaminas": "Solo tomar vitaminas no cambia los hábitos.",
-    "Se cambió de médico": "Cambiar de médico no es un cambio de hábitos."
+    "Dejó de comer por completo varios días": "Dejar de comer no es un cambio sano.",
+    "Solo tomó vitaminas y suplementos": "Solo tomar vitaminas no cambia los hábitos.",
+    "Se cambió de médico y de escuela": "Cambiar de médico no es un cambio de hábitos."
   },
   "b11-34": {
-    "Frituras y dulces": "Frituras y dulces no son botana saludable.",
-    "Refresco de dieta": "El refresco de dieta no es una botana saludable.",
-    "Pan dulce": "El pan dulce no es una botana saludable."
+    "Frituras y dulces de la tienda": "Frituras y dulces no son botana saludable.",
+    "Refresco de dieta y galletas": "El refresco de dieta no es una botana saludable.",
+    "Pan dulce con azúcar y crema": "El pan dulce no es una botana saludable."
   },
   "b11-35": {
     "Cambiar todo de golpe": "Cambiar todo de golpe es difícil de sostener.",
@@ -1091,8 +1091,8 @@ REPASO.porque({
     "No hablar del tema": "No hablar del tema no promueve hábitos."
   },
   "b11-45": {
-    "Hay que comer solo una vez al día": "Comer una sola vez al día pone en riesgo la salud.",
-    "Basta con tomar un té milagroso": "Un té milagroso no sirve para bajar de peso.",
-    "Hay que evitar el agua": "Evitar el agua es dañino."
+    "Hay que comer solo una vez al día y tomar muy poca agua": "Comer una sola vez al día pone en riesgo la salud.",
+    "Basta con tomar un té milagroso todas las mañanas": "Un té milagroso no sirve para bajar de peso.",
+    "Hay que evitar el agua y todas las frutas": "Evitar el agua es dañino."
   }
 });

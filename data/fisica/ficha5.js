@@ -18,7 +18,7 @@ REPASO.agregar({
 
     /* t1 · Instrumentos */
     O("f5-01", "t1", "Cuando usas un flexómetro y lees 1 cm + 9 mm, ¿cuánto mide el objeto?", ["1.9 cm", "10.9 cm", "1.09 cm", "19 cm"], "9 mm = 0.9 cm, así que 1 cm + 0.9 cm = 1.9 cm.", "Ficha 5, p. 31"),
-    O("f5-02", "t1", "¿Qué escalas tiene un cronómetro?", ["Minutos, segundos y centésimas de segundo", "Kilogramos y gramos", "Centímetros y milímetros", "Amperes y miliamperes"], "Se inicia con un botón, se detiene con otro y se reinicia en cero.", "Ficha 5, p. 31"),
+    O("f5-02", "t1", "¿Qué escalas tiene un cronómetro?", ["Minutos, segundos y centésimas", "Kilogramos, gramos y miligramos", "Centímetros, metros y milímetros", "Amperes, volts y miliamperes"], "Se inicia con un botón, se detiene con otro y se reinicia en cero.", "Ficha 5, p. 31"),
     O("f5-03", "t1", "¿Qué escalas tiene una báscula o balanza común?", ["Kilogramos y gramos", "Minutos y segundos", "Centímetros y milímetros", "Volts y amperes"], "Se coloca el objeto en el plato y se lee la carátula.", "Ficha 5, p. 34"),
     O("f5-04", "t1", "¿Qué son las escalas de un aparato de medición?", ["Las divisiones iguales en las que está graduado","Los botones que tiene para encenderlo y apagarlo","La carcasa del aparato que lo protege de los golpes","Las pilas que usa para funcionar de manera continua"], "Las escalas permiten leer el valor de la medida.", "Ficha 5, p. 30"),
 
@@ -44,19 +44,19 @@ REPASO.agregar({
     VF("f5-21", "t3", "Dos cantidades aproximadamente iguales son del mismo orden de magnitud.", true, "Verdadero. Si dos cantidades son parecidas, el exponente de 10 que las describe es el mismo, y por eso son del mismo orden de magnitud.", "Ficha 5, p. 32"),
 
     /* t4 · Prefijos */
-    O("f5-22", "t4", "¿Qué potencia de diez representa el prefijo kilo (k)?", ["10³","10²","10⁶","10⁻³"], "Kilo (k) = 10³ = 1 000. Por ejemplo, 1 km = 1 000 m.", "Ficha 5, p. 33"),
-    O("f5-23", "t4", "¿Qué potencia de diez representa el prefijo mega (M)?", ["10⁶","10³","10⁹","10⁻⁶"], "Mega (M) = 10⁶ = 1 000 000. Por ejemplo, 1 MHz = 1 000 000 Hz.", "Ficha 5, p. 33"),
-    O("f5-24", "t4", "¿Qué potencia de diez representa el prefijo giga (G)?", ["10⁹","10⁶","10¹²","10⁻⁹"], "Giga (G) = 10⁹ = mil millones. Por ejemplo, 1 GHz = mil millones de hercios.", "Ficha 5, p. 33"),
-    O("f5-25", "t4", "¿Qué potencia de diez representa el prefijo tera (T)?", ["10¹²","10⁹","10¹⁵","10⁻¹²"], "Tera (T) = 10¹², o sea un billón. Es mil veces un giga.", "Ficha 5, p. 33"),
-    O("f5-26", "t4", "¿Qué potencia de diez representa el prefijo peta (P)?", ["10¹⁵","10¹²","10¹⁸","10⁻¹⁵"], "Peta (P) = 10¹⁵, o sea mil billones. Es mil veces un tera.", "Ficha 5, p. 33"),
-    O("f5-27", "t4", "¿Qué potencia de diez representa el prefijo mili (m)?", ["10⁻³","10⁻²","10⁻⁶","10³"], "Mili (m) = 10⁻³ = una milésima. Por ejemplo, 1 mm = 0.001 m.", "Ficha 5, p. 33"),
-    O("f5-28", "t4", "¿Qué potencia de diez representa el prefijo micro (µ)?", ["10⁻⁶", "10⁻³", "10⁻⁹", "10⁶"], "Micro = una millonésima. El símbolo µ es la letra griega \"mu\".", "Ficha 5, p. 33"),
-    O("f5-29", "t4", "¿Qué potencia de diez representa el prefijo nano (n)?", ["10⁻⁹","10⁻⁶","10⁻¹²","10⁹"], "Nano (n) = 10⁻⁹ = una milmillonésima. Por ejemplo, 1 nm = 0.000000001 m.", "Ficha 5, p. 33"),
-    O("f5-30", "t4", "¿Qué potencia de diez representa el prefijo pico (p)?", ["10⁻¹²","10⁻⁹","10⁻¹⁵","10¹²"], "Pico (p) = 10⁻¹² = una billonésima. Es mil veces menor que un nano.", "Ficha 5, p. 33"),
-    O("f5-31", "t4", "¿Qué potencia de diez representa el prefijo femto (f)?", ["10⁻¹⁵","10⁻¹²","10⁻⁹","10¹⁵"], "Femto (f) = 10⁻¹⁵. Es mil veces menor que un pico.", "Ficha 5, p. 33"),
-    O("f5-32", "t4", "¿Qué potencia de diez representan los prefijos hecto (h), deca (da), deci (d) y centi (c)?", ["10², 10¹, 10⁻¹ y 10⁻²", "10³, 10², 10⁻² y 10⁻³", "10¹, 10², 10⁻² y 10⁻¹", "10⁶, 10³, 10⁻³ y 10⁻⁶"], "Hecto = 100, deca = 10, deci = 0.1, centi = 0.01.", "Ficha 5, p. 33"),
+    O("f5-22", "t4", "Un kilómetro (km) equivale a 1 000 m. ¿Qué potencia de diez representa el prefijo kilo (k)?", ["10³","10²","10⁶","10⁻³"], "Kilo (k) = 10³ = 1 000. Por ejemplo, 1 km = 1 000 m.", "Ficha 5, p. 33"),
+    O("f5-23", "t4", "Un megámetro (Mm) equivale a 1 000 000 m. ¿Qué potencia de diez representa el prefijo mega (M)?", ["10⁶","10³","10⁹","10⁻⁶"], "Mega (M) = 10⁶ = 1 000 000. Por ejemplo, 1 MHz = 1 000 000 Hz.", "Ficha 5, p. 33"),
+    O("f5-24", "t4", "Un gigámetro (Gm) equivale a 1 000 000 000 m (mil millones). ¿Qué potencia de diez representa el prefijo giga (G)?", ["10⁹","10⁶","10¹²","10⁻⁹"], "Giga (G) = 10⁹ = mil millones. Por ejemplo, 1 GHz = mil millones de hercios.", "Ficha 5, p. 33"),
+    O("f5-25", "t4", "Un terámetro (Tm) equivale a 1 000 000 000 000 m (un billón). ¿Qué potencia de diez representa el prefijo tera (T)?", ["10¹²","10⁹","10¹⁵","10⁻¹²"], "Tera (T) = 10¹², o sea un billón. Es mil veces un giga.", "Ficha 5, p. 33"),
+    O("f5-26", "t4", "Un petámetro (Pm) equivale a 1 000 000 000 000 000 m (mil billones). ¿Qué potencia de diez representa el prefijo peta (P)?", ["10¹⁵","10¹²","10¹⁸","10⁻¹⁵"], "Peta (P) = 10¹⁵, o sea mil billones. Es mil veces un tera.", "Ficha 5, p. 33"),
+    O("f5-27", "t4", "Un milímetro (mm) equivale a 0.001 m. ¿Qué potencia de diez representa el prefijo mili (m)?", ["10⁻³","10⁻²","10⁻⁶","10³"], "Mili (m) = 10⁻³ = una milésima. Por ejemplo, 1 mm = 0.001 m.", "Ficha 5, p. 33"),
+    O("f5-28", "t4", "Un micrómetro (µm) equivale a 0.000001 m. ¿Qué potencia de diez representa el prefijo micro (µ)?", ["10⁻⁶", "10⁻³", "10⁻⁹", "10⁶"], "Micro = una millonésima. El símbolo µ es la letra griega \"mu\".", "Ficha 5, p. 33"),
+    O("f5-29", "t4", "Un nanómetro (nm) equivale a 0.000000001 m. ¿Qué potencia de diez representa el prefijo nano (n)?", ["10⁻⁹","10⁻⁶","10⁻¹²","10⁹"], "Nano (n) = 10⁻⁹ = una milmillonésima. Por ejemplo, 1 nm = 0.000000001 m.", "Ficha 5, p. 33"),
+    O("f5-30", "t4", "Un picómetro (pm) equivale a 0.000000000001 m. ¿Qué potencia de diez representa el prefijo pico (p)?", ["10⁻¹²","10⁻⁹","10⁻¹⁵","10¹²"], "Pico (p) = 10⁻¹² = una billonésima. Es mil veces menor que un nano.", "Ficha 5, p. 33"),
+    O("f5-31", "t4", "Un femtómetro (fm) equivale a 0.000000000000001 m. ¿Qué potencia de diez representa el prefijo femto (f)?", ["10⁻¹⁵","10⁻¹²","10⁻⁹","10¹⁵"], "Femto (f) = 10⁻¹⁵. Es mil veces menor que un pico.", "Ficha 5, p. 33"),
+    O("f5-32", "t4", "Un hectómetro equivale a 100 m, un decámetro a 10 m, un decímetro a 0.1 m y un centímetro a 0.01 m. ¿Qué potencia de diez representan los prefijos hecto (h), deca (da), deci (d) y centi (c)?", ["10², 10¹, 10⁻¹ y 10⁻²", "10³, 10², 10⁻² y 10⁻³", "10¹, 10², 10⁻² y 10⁻¹", "10⁶, 10³, 10⁻³ y 10⁻⁶"], "Hecto = 100, deca = 10, deci = 0.1, centi = 0.01.", "Ficha 5, p. 33"),
     CM("f5-33", "t4", "El símbolo del megámetro es mm", ["El símbolo del megámetro es Mm; mm es milímetro", "El símbolo del megámetro es mm porque ambos son lo mismo", "Mm es el símbolo del milímetro", "El megámetro no tiene símbolo"], "Las mayúsculas y minúsculas importan: M = mega (10⁶) y m = mili (10⁻³). Una diferencia de mil millones de veces.", "Ficha 5, p. 33"),
-    CM("f5-34", "t4", "El símbolo del petámetro es pm", ["El símbolo del petámetro es Pm; pm es picómetro", "El símbolo es pm porque son iguales", "Pm es el símbolo del picómetro", "El petámetro no existe"], "P = peta (10¹⁵) y p = pico (10⁻¹²). El libro los escribe en minúsculas, pero no son iguales.", "Ficha 5, p. 33"),
+    CM("f5-34", "t4", "El símbolo del petámetro es pm", ["El símbolo es Pm; pm es picómetro", "El símbolo es pm porque son iguales", "Pm es el símbolo del picómetro", "El petámetro no existe"], "P = peta (10¹⁵) y p = pico (10⁻¹²). El libro los escribe en minúsculas, pero no son iguales.", "Ficha 5, p. 33"),
     CM("f5-35", "t4", "El símbolo del hectogramo es Hg", ["El símbolo correcto es hg; Hg es el símbolo químico del mercurio","El símbolo es HG, siempre escrito con mayúsculas","El hectogramo no tiene símbolo, solo se escribe completo","El símbolo es hG, con la g en mayúscula"], "El prefijo hecto se escribe con h minúscula. Hg es mercurio.", "Ficha 5, p. 34"),
 
     /* t5 · Conversiones */
@@ -72,9 +72,9 @@ REPASO.agregar({
     /* refuerzo · verdadero o falso */
     VF("f5-44", "t2", "5.5 × 10⁶ kg equivalen a 55 000 000 kg.", false, "Falso. Equivalen a 5 500 000 kg: el punto se recorre seis lugares.", "Ficha 5, p. 32"),
     VF("f5-45", "t2", "0.0000121 s se escribe 1.21 × 10⁻⁵ s.", true, "Verdadero. El punto se recorre cinco lugares a la derecha.", "Ficha 5, p. 32"),
-    VF("f5-46", "t4", "El prefijo mili representa 10⁻⁶.", false, "Falso. Mili representa 10⁻³ (una milésima); 10⁻⁶ es micro.", "Ficha 5, p. 33"),
-    VF("f5-47", "t4", "El prefijo kilo representa 10⁶.", false, "Falso. Kilo es 10³. Mega es 10⁶.", "Ficha 5, p. 33"),
-    VF("f5-48", "t4", "Un nanómetro es mayor que un micrómetro.", false, "Falso. nano = 10⁻⁹ y micro = 10⁻⁶, así que el nanómetro es menor que el micrómetro.", "Ficha 5, p. 33"),
+    VF("f5-46", "t4", "Un milímetro equivale a 0.001 m, así que el prefijo mili representa 10⁻⁶.", false, "Falso. Mili representa 10⁻³ (una milésima); 10⁻⁶ es micro.", "Ficha 5, p. 33"),
+    VF("f5-47", "t4", "Un kilómetro equivale a 1 000 m, así que el prefijo kilo representa 10⁶.", false, "Falso. Kilo es 10³. Mega es 10⁶.", "Ficha 5, p. 33"),
+    VF("f5-48", "t4", "Un nanómetro equivale a 0.000000001 m y un micrómetro a 0.000001 m, así que el nanómetro es mayor.", false, "Falso. nano = 10⁻⁹ y micro = 10⁻⁶, así que el nanómetro es menor que el micrómetro.", "Ficha 5, p. 33"),
     VF("f5-49", "t5", "1 kg equivale a 10³ g.", true, "Verdadero. Kilo significa 10³, así que 1 kg = 10³ g = 1 000 g.", "Ficha 5, p. 33")
   ]
 });

@@ -99,7 +99,7 @@ En Ajustes, "Descargar mi respaldo" baja un archivo `.json` a **tu propio dispos
 
 ## Privacidad y seguridad para niñas y niños
 - No hay cuentas, anuncios, compras, cookies, rastreadores ni enlaces a otros sitios.
-- La app **no se conecta a internet para nada**: la política de seguridad del navegador (`Content-Security-Policy`, en `index.html` y `maestro.html`) bloquea cualquier conexión externa (`connect-src 'none'`), formularios, marcos y objetos incrustados.
+- La app **no se conecta a ningún servidor externo**: la política de seguridad del navegador (`Content-Security-Policy`, en `index.html` y `maestro.html`) solo permite conexiones a su propio sitio (`connect-src 'self'`, usado únicamente para buscar si hay versión nueva) y bloquea formularios, marcos y objetos incrustados.
 - **Respaldo y archivos**: la app solo guarda un archivo de respaldo (.json) o lee uno que el estudiante elige. Antes de leerlo comprueba que sea .json o .txt y de menos de 1 MB; fotos, videos, audios u otros tipos se rechazan sin abrirse, y la app no puede ver ningún otro archivo del dispositivo.
 - **Quién aloja la página**: GitHub Pages. La app no envía datos a nadie, pero GitHub, como cualquier sitio web, puede registrar visitas técnicas (como la dirección IP); no ve nombres ni avance.
 - **No pide permisos por sí sola**: no usa ubicación, cámara, micrófono, notificaciones, contactos, portapapeles de lectura ni almacenamiento persistente. **Única excepción (desde la versión 9-20)**: el *Laboratorio de bolsillo* (Jugar) puede leer el acelerómetro y el giroscopio (sensores de movimiento; nunca el micrófono), pero solo después de que la persona toca "Activar sensor" y acepta el permiso de su celular. Los datos se muestran al instante y no se envían a ningún lado; lo único que se guarda, en el propio celular, es la mejor marca de cada herramienta (un número y la fecha) y los ajustes de sensibilidad. Los sensores se apagan al salir de esa pantalla, al tocar "Detener" o al cambiar de app. Si se rechaza el permiso, todo lo demás funciona igual. Solo guarda el avance en el propio navegador (`localStorage`). El único acceso a archivos es el que el estudiante inicia al elegir "Restaurar desde archivo".
@@ -307,6 +307,25 @@ Al subir la 9-55 a GitHub en varias partes, en un iPhone no se actualizó y la m
 - **Icono nuevo:** la estrella Citlali (dorada, con volumen y ojitos, como las mascotas) sobre cortinas de aurora. Sustituye a la carita del átomo en `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` y `apple-touch-icon.png`. La estrella queda dentro de la zona segura del icono adaptable. El encabezado de la app usa `icon-192.png`, así que el logo se actualiza solo. En iPhone hay que quitar la app de la pantalla de inicio y volver a agregarla para que cambie el icono.
 - **Sonido de destello al abrir** (`SFX.destello` en `js/sfx.js`, enganchado en el script de la pantalla de entrada de `index.html`): suena con cada aparición de la estrella, con unas chispitas agudas que suben y un "ting" justo cuando la estrella llega a su tamaño máximo (la segunda aparición suena más suave). Se dispara con los eventos `animationstart` y `animationiteration` de la propia animación, así que no se desfasa. Respeta "Sonidos" de Ajustes. Los teléfonos que no dejan sonar antes del primer toque (iPhone) quedan en silencio; ahí, tocar la pantalla de entrada hace sonar el "ting".
 - **Matracina en etapa 1** se dibuja un poco más grande (`s1` de 0.88 a 1.12) para que no se vea tan chica junto a Neurina y Atomina.
+
+## Versión 9-66: respuestas sin pistas de longitud y sin preguntas de memoria pura
+
+- La respuesta correcta ya no se distingue por ser la más larga. Antes lo era en 60 % (Biología), 49 % (Física) y 60 % (Química) de las preguntas de opción múltiple; ahora en 40 %, 33 % y 37 %. Se reescribieron unas 250 preguntas acortando la correcta y alargando las opciones muy cortas; las explicaciones por opción (`porque*.js`) se actualizaron con ellas.
+- Física, ficha 7: las preguntas de años (Dalton, Thomson, Bohr, Chadwick) ahora traen los años en la pregunta y piden razonar (cuál fue primero, cuántos años pasaron).
+- Física, ficha 5: las preguntas de "qué potencia de diez es kilo, mega, nano..." (f5-22 a f5-32) y las de verdadero o falso f5-46 a f5-48 traen la equivalencia en la pregunta (por ejemplo, "1 nm = 0.000000001 m") y piden contar ceros. La tabla de prefijos sigue disponible en las de aplicar (f5-33 a f5-43).
+
+## Versión 9-65: preguntas que no necesitan el libro
+
+- Nueve preguntas dejaron de decir "como se ve en el libro" o "según la ficha" para poder contestarse en cualquier lugar (f7-59, f7-104, f7-105, f8-24, b5-26, b7-06, b10-01, q3-21, q8-34). La q2-06 (número atómico del vanadio) ahora trae el dato en la pregunta. El contenido y la respuesta correcta no cambian.
+- Física, ficha 5: en las preguntas de aplicar prefijos (f5-33 a f5-43) aparece el botón "Ver tabla de prefijos" (`tablaPrefijos()` en `js/app.js`). Las preguntas de memoria pura (f5-22 a f5-32, f5-46, f5-47) no lo llevan, para que sigan siendo de repaso.
+- La tarjeta "Repasar fichas anteriores" se llama ahora "Elegir ficha o tema" (el alumno puede escoger cualquier ficha, no solo las anteriores).
+- La música no cambió: se probaron cuatro opciones de espacialidad y se dejó la actual.
+
+## Versión 9-64: hora del día, vibración y actualización automática
+
+- La ventanita del cuarto muestra el cielo según la hora del dispositivo: amanecer, mañana, tarde, atardecer, anochecer y noche (con volcanes de silueta). Se actualiza sola cada minuto. En el Observatorio sigue el cielo estrellado.
+- Vibración en iPhone: Safari no permite navigator.vibrate, así que se usa el toquecito háptico del interruptor (iOS 17.4 o más; requiere "Hápticos del sistema" activado). En Android sigue vibrando como antes. También vibra ligero al cambiar de pantalla o de materia.
+- Actualización automática: al abrir la app y al volver a ella se busca versión nueva (sw.js sin caché). Si la hay y el teléfono no la toma solo, se limpia lo guardado y se recarga una vez; si no se logra, aparece el aviso "Actualizar". Para esto, la política de seguridad ahora permite conexiones a su propio sitio (`connect-src 'self'`), nada externo.
 
 ## Versión 9-63: aurora sin corte
 

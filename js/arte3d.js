@@ -183,10 +183,55 @@
   /* ---------- cuarto ---------- */
   /* los botones de Dormir (arriba a la izquierda) y Por dentro (arriba a la derecha) quedan en las esquinas: los objetos de pared van más abajo para que no los tapen */
   var SL = { A: [8, 68, 56, 'c'], B: [-6, 182, 44, 'b'], C: [206, 68, 30, 'c'], D: [214, 182, 34, 'b'] };
+  /* ---------- ventanita del cuarto: el cielo sigue la hora del dispositivo ---------- */
+  var WIN3 = { neurona: [661.6, 309.4, 47.8], atomo: [688.5, 291.6, 46.8], matraz: [723.9, 297.4, 59.2] };
+  var CIELO = [   /* hora, color arriba, color abajo (horizonte) */
+    [5.0, [30, 40, 100], [236, 140, 110]], [6.3, [96, 150, 224], [255, 206, 150]], [8.5, [78, 160, 240], [190, 228, 255]],
+    [13, [48, 134, 230], [160, 210, 255]], [16.5, [76, 146, 222], [255, 224, 170]], [18.0, [96, 96, 176], [255, 150, 90]],
+    [19.2, [48, 44, 120], [236, 100, 110]], [20.3, [16, 26, 88], [60, 64, 150]]
+  ];
+  function mezc(a, b, t) { return [Math.round(a[0] + (b[0] - a[0]) * t), Math.round(a[1] + (b[1] - a[1]) * t), Math.round(a[2] + (b[2] - a[2]) * t)]; }
+  function rgbS(c) { return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'; }
+  function horaAhora() { var d = new Date(); return d.getHours() + d.getMinutes() / 60; }
+  /* null = de noche: se queda el cielo estrellado del dibujo */
+  function cieloDe(h) {
+    if (h >= 20.4 || h < 4.9) return null;
+    var i = 0; while (i < CIELO.length - 1 && h >= CIELO[i + 1][0]) i++;
+    var A = CIELO[i], B = CIELO[Math.min(i + 1, CIELO.length - 1)], t = B[0] === A[0] ? 0 : Math.max(0, Math.min(1, (h - A[0]) / (B[0] - A[0])));
+    if (h < CIELO[0][0]) { A = [4.9, [10, 16, 60], [24, 34, 100]]; B = CIELO[0]; t = (h - 4.9) / (CIELO[0][0] - 4.9); }
+    return { top: mezc(A[1], B[1], t), bot: mezc(A[2], B[2], t) };
+  }
+  function fasePorHora(h) { return h >= 20.4 || h < 4.9 ? 'noche' : h < 7 ? 'amanecer' : h < 12 ? 'manana' : h < 17 ? 'tarde' : h < 19.3 ? 'atardecer' : 'anochecer'; }
+  function ventanaCielo(m, r, creat) {
+    var w = WIN3[creat]; if (!w) return '';
+    var h = horaAhora(), c = cieloDe(h); if (!c) return '';
+    var sc = m.k, cx = 100 + (w[0] - r.p[0]) * sc, cy = m.cy + (w[1] - r.p[1]) * sc, s = w[2] * sc / 50;
+    var f = function (v) { return v.toFixed(2); };
+    var sol = '', est = '', nub = '', cerro = rgbS(mezc(c.bot, [20, 30, 80], .62));
+    var tSol = (h - 6) / 12;   /* 0 = sale, 1 = se oculta */
+    var cal = (h > 5.4 && h < 18.8);
+    if (cal) {
+      var ang = Math.max(-.08, Math.min(1.08, tSol)), sx = -38 + ang * 76, sy = 30 - Math.sin(Math.PI * Math.max(0, Math.min(1, ang))) * 62, bajo = Math.abs(ang - .5) > .38;
+      var col = bajo ? '#ffb45a' : '#fff3b0';
+      sol = '<circle cx="' + f(sx) + '" cy="' + f(sy) + '" r="' + (bajo ? 26 : 22) + '" fill="url(#vsG)"/><circle cx="' + f(sx) + '" cy="' + f(sy) + '" r="' + (bajo ? 9 : 7.5) + '" fill="' + col + '"/>';
+    }
+    if (h < 6.3 || h > 18.8) { var ea = h < 6.3 ? Math.max(0, (6.3 - h) / 1.4) : Math.max(0, (h - 18.8) / 1.6); est = [[-30, -28], [-12, -38], [14, -30], [30, -18], [-22, -8], [8, -12], [36, -36]].map(function (p, i) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i % 3 ? .9 : 1.4) + '" fill="#fff" opacity="' + f(Math.min(1, ea) * (i % 2 ? .7 : .95)) + '"/>'; }).join(''); }
+    var tinte = (h < 7 || h > 17) ? rgbS(mezc(c.bot, [255, 255, 255], .45)) : '#ffffff';
+    nub = h > 7 && h < 18 ? '' : '';
+    nub = '<g fill="' + tinte + '" opacity="' + ((h > 7 && h < 17) ? .9 : .7) + '"><ellipse cx="-18" cy="-6" rx="17" ry="5"/><ellipse cx="-8" cy="-11" rx="11" ry="5.5"/><ellipse cx="26" cy="8" rx="15" ry="4.5"/><ellipse cx="33" cy="4" rx="9" ry="4.5"/></g>';
+    return '<defs><clipPath id="vsC"><circle r="50"/></clipPath><linearGradient id="vsL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + rgbS(c.top) + '"/><stop offset="1" stop-color="' + rgbS(c.bot) + '"/></linearGradient>' +
+      '<radialGradient id="vsG"><stop offset="0" stop-color="#fff6c8" stop-opacity=".95"/><stop offset=".35" stop-color="#ffd27a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="vsB" cx="50%" cy="50%" r="50%"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#050a30" stop-opacity=".55"/></radialGradient></defs>' +
+      '<g transform="translate(' + f(cx) + ',' + f(cy) + ') scale(' + f(s) + ')"><g clip-path="url(#vsC)"><rect x="-52" y="-52" width="104" height="104" fill="url(#vsL)"/>' + est + sol + nub +
+      '<path d="M-52 40 L-32 24 L-24 30 L-8 10 L8 32 L18 26 L32 36 L52 30 V52 H-52 Z" fill="' + cerro + '"/><path d="M-10 10 L-4 16 L-12 17 Z" fill="#fff" opacity=".55"/>' +
+      '<circle r="50" fill="url(#vsB)"/><path d="M-34 -22 A41 41 0 0 1 -8 -42" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3.2" stroke-linecap="round"/></g></g>';
+  }
+  window.ventanaFase = function () { return fasePorHora(horaAhora()); };
   var _room = window.roomMk;
   window.roomMk = function (s) {
     if (!on()) return _room(s);
     var m = M(), r = m.room, sc = m.k, h = '<image href="' + BASE + r.f + '" x="' + (100 - r.p[0] * sc).toFixed(2) + '" y="' + (m.cy - r.p[1] * sc).toFixed(2) + '" width="' + (r.w * sc).toFixed(2) + '" height="' + (r.h * sc).toFixed(2) + '"/>';
+    if (s.amb !== 'obs') { try { h += ventanaCielo(m, r, creatureAct()); } catch (e5) {} }
     if (s.amb === 'obs') {
       var ocD = s.decor.D && DECOR.filter(function (d) { return d.id === s.decor.D; })[0];
       h += '<defs><linearGradient id="gObs3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b2a"/><stop offset="1" stop-color="#1d2468"/></linearGradient></defs><rect x="-300" y="-40" width="800" height="173" fill="url(#gObs3)"/>' + obsCieloMk(s) + '<rect x="-300" y="132" width="800" height="90" fill="#0a1040" opacity=".38"/>';
@@ -202,6 +247,9 @@
     });
     return h;
   };
+  var _faseV = '';
+  setInterval(function () { try { if (!on() || document.hidden) return; var f = window.ventanaFase(); if (f !== _faseV) { var ant = _faseV; _faseV = f; if (ant && typeof renderEscena === 'function') renderEscena(); } } catch (e6) {} }, 60000);
+  _faseV = window.ventanaFase();
   var _esc = window.renderEscena;
   window.renderEscena = function () {
     if (!on()) return _esc();

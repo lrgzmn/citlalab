@@ -261,7 +261,7 @@ function renderCards2() {
     } else c.insertBefore(card2('', ICO_RUTA, 'Ruta de hoy', rt.hecha ? '¡Completada! ' + (rt.prox ? 'Lo siguiente toca ' + textoDias(rt.prox) + '.' : 'Vuelve mañana.') : (rt.prox ? 'Hoy no toca repasar. Lo siguiente toca ' + textoDias(rt.prox) + '.' : 'Hoy no hay nada pendiente.'), rt.hecha ? 'Lista' : '', null, true), c.firstChild);
   }
   if (fichasDe(mat).length && preguntasDe(mat).length)
-    c.insertBefore(card2('', ICO_FICHAS, 'Repasar fichas anteriores', 'Elige una ficha o un tema que quieras repasar.', 'Elegir', function () { go('fichas'); }), c.children[rt.total || rt.hecha || rt.prox ? 1 : 0] || null);
+    c.insertBefore(card2('', ICO_FICHAS, 'Elegir ficha o tema', 'Escoge la ficha o el tema que quieras repasar, la que tú quieras.', 'Elegir', function () { go('fichas'); }), c.children[rt.total || rt.hecha || rt.prox ? 1 : 0] || null);
   var sem = REPASO.semanas[mat], semN = sem ? temaNombre(sem) : '';
   if (semN && preguntasDe(mat).some(function (q) { return q.tema === sem; }))
     c.appendChild(card2('', ICO_CAL, 'Tema de la semana', esc(semN) + ' · puntos dobles', 'x2', function () { iniciarQuiz({ tema: sem }); }));
@@ -338,7 +338,19 @@ function ayudas(q, ids, box) {
     b.onclick = function () { hablar(textosPregunta(ids, box)); }; d.appendChild(b);
     if (ST.cfg.voz && hayVozEs()) setTimeout(function () { if (vistaActual && box.isConnected) hablar(textosPregunta(ids, box)); }, 400);
   }
+  if (/^f5-(3[3-9]|4[0-3])$/.test(q.id)) d.appendChild(tablaPrefijos());   /* 9-65: en las preguntas de aplicar prefijos hay una tablita de consulta, para no necesitar el libro */
   if (d.childNodes.length) par.insertBefore(d, box);
+}
+function tablaPrefijos() {
+  var w = el('div', 'tpref'), b = el('button', 'esc-btn', 'Ver tabla de prefijos'); b.type = 'button'; b.setAttribute('aria-expanded', 'false');
+  var t = el('div', 'tpref-t'); t.hidden = true;
+  var F = [['tera', 'T', '10¹²'], ['giga', 'G', '10⁹'], ['mega', 'M', '10⁶'], ['kilo', 'k', '10³'], ['hecto', 'h', '10²'], ['deca', 'da', '10¹'], ['deci', 'd', '10⁻¹'], ['centi', 'c', '10⁻²'], ['mili', 'm', '10⁻³'], ['micro', 'µ', '10⁻⁶'], ['nano', 'n', '10⁻⁹'], ['pico', 'p', '10⁻¹²'], ['peta', 'P', '10¹⁵'], ['femto', 'f', '10⁻¹⁵']];
+  F.sort(function (x, y) { return exp(y[2]) - exp(x[2]); });
+  function exp(z) { var n = z.replace('10', ''), m = '⁰¹²³⁴⁵⁶⁷⁸⁹', v = 0, neg = n.indexOf('⁻') === 0; n.replace('⁻', '').split('').forEach(function (c) { v = v * 10 + m.indexOf(c); }); return neg ? -v : v; }
+  F.sort(function (x, y) { return exp(y[2]) - exp(x[2]); });
+  t.innerHTML = F.map(function (r) { return '<div><span><b>' + r[1] + '</b> ' + r[0] + '</span><span>' + r[2] + '</span></div>'; }).join('');
+  b.onclick = function () { t.hidden = !t.hidden; b.setAttribute('aria-expanded', t.hidden ? 'false' : 'true'); b.textContent = t.hidden ? 'Ver tabla de prefijos' : 'Ocultar tabla de prefijos'; };
+  w.appendChild(b); w.appendChild(t); return w;
 }
 function textosPregunta(ids, box) {
   var r = [$(ids.text).textContent], ops = box.querySelectorAll('.opt');
